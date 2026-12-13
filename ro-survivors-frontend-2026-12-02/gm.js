@@ -603,37 +603,47 @@
     var cycle = Math.min(6, Math.max(1, parseInt(localStorage.getItem("ro-survivors.gm-cycle.v1") || "1", 10) || 1));
     window.__GM.cycle = cycle;
     function inject() {
-      var list = document.getElementById("battle-auto-list");
-      if (!list || list.querySelector("#gm-cycle-btn")) return;
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.id = "gm-cycle-btn";
-      btn.className = "battle-control";
-      btn.title = "週目：怪物生命與傷害隨週目提高，經驗與掉寶率依週目倍增（下一場戰鬥生效）";
-      btn.innerHTML = "<span class=\"battle-control-icon\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 12a9 9 0 1 1-2.64-6.36\"/><path d=\"M21 3v6h-6\"/></svg></span>" +
-        "<span class=\"battle-control-label\"></span>" +
-        "<span class=\"battle-control-check\" aria-hidden=\"true\"></span>";
+      var stages = document.getElementById("stages");
+      if (!stages || stages.querySelector("#gm-cycle-row")) return;
+      var row = stages.querySelector(".btn-row");
+      if (!row) return;
+      var wrap = document.createElement("span");
+      wrap.id = "gm-cycle-row";
+      wrap.style.cssText = "display:inline-flex;align-items:center;gap:4px;margin-left:12px;flex-wrap:wrap";
+      var label = document.createElement("span");
+      label.textContent = "週目";
+      label.style.cssText = "font-weight:700;margin-right:2px";
+      wrap.appendChild(label);
+      var buttons = [];
       function refresh() {
-        btn.querySelector(".battle-control-label").textContent = "週目 " + cycle;
-        btn.querySelector(".battle-control-check").textContent = cycle + "週目";
-        btn.classList.toggle("active", cycle > 1);
-        btn.setAttribute("aria-label", "目前 " + cycle + " 週目，點按切換");
+        buttons.forEach(function (b, i) {
+          var active = i + 1 === cycle;
+          b.classList.toggle("primary", active);
+          b.setAttribute("aria-pressed", String(active));
+          b.style.opacity = active ? "1" : ".65";
+        });
+      }
+      for (var n = 1; n <= 6; n++) {
+        (function (value) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "ro-btn";
+          btn.textContent = value + "週目";
+          btn.title = "怪物生命 x" + (1 + (value - 1) * 2) + "、傷害 x" + (1 + (value - 1) * 0.5) + "、經驗與掉寶 x" + value;
+          btn.addEventListener("click", function () {
+            cycle = value;
+            window.__GM.cycle = cycle;
+            localStorage.setItem("ro-survivors.gm-cycle.v1", String(cycle));
+            refresh();
+          });
+          buttons.push(btn);
+          wrap.appendChild(btn);
+        })(n);
       }
       refresh();
-      btn.addEventListener("click", function (e) {
-        e.stopPropagation();
-        cycle = cycle >= 6 ? 1 : cycle + 1;
-        window.__GM.cycle = cycle;
-        localStorage.setItem("ro-survivors.gm-cycle.v1", String(cycle));
-        refresh();
-      });
-      ["pointerdown", "pointerup", "dblclick"].forEach(function (ev) {
-        btn.addEventListener(ev, function (e) { e.stopPropagation(); });
-      });
-      btn.addEventListener("keydown", function (e) {
-        if (e.key === " " || e.key === "Enter") e.stopPropagation();
-      });
-      list.appendChild(btn);
+      var close = document.getElementById("stg-close");
+      if (close && close.parentNode === row) row.insertBefore(wrap, close.nextSibling);
+      else row.insertBefore(wrap, row.firstChild);
     }
     inject();
     new MutationObserver(inject).observe(document.body, { childList: true, subtree: true });
