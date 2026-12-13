@@ -1,6 +1,6 @@
 # 三人戰鬥房間服務
 
-這是組隊戰鬥原型，隊長可選原版 11 張關卡與組隊難度（驗證規則見 `standalone-party-protocol.js` 的 `validatePartyTrip`），最多三人，至少兩人且全員準備後可出發。南門與一般聊天沿用德國 Supabase；進入戰鬥後，瀏覽器直接連到這個服務的 WebSocket。服務管理房間、成員憑證、主機交接與封包轉送，怪物邏輯仍由一名玩家端主持，角色與獎勵沿用本機存檔。它不是伺服器權威的反作弊或交易後端。
+這是組隊戰鬥原型，隊長可選原版 11 張關卡及金字塔、獸人村、迷宮森林、克雷斯特漢姆古城與吉芬地下密穴 2 樓，並設定組隊難度（驗證規則見 `standalone-party-protocol.js` 的 `validatePartyTrip`），最多三人，至少兩人且全員準備後可出發。南門與一般聊天沿用德國 Supabase；進入戰鬥後，瀏覽器直接連到這個服務的 WebSocket。服務管理房間、成員憑證、主機交接與封包轉送，怪物邏輯仍由一名玩家端主持，角色與獎勵沿用本機存檔。它不是伺服器權威的反作弊或交易後端。
 
 ## 本機試玩
 
@@ -16,6 +16,8 @@ npm run party:server
 ```sh
 python3 serve_local.py --port 0 --party-server http://127.0.0.1:8787
 ```
+
+前端與戰鬥服務共用關卡清單。開放古城與吉芬地下密穴 2 樓時，需同步更新前端及戰鬥服務，舊服務會拒絕這兩張地圖。可用 `npm run test:party:expeditions` 在本機驗證雙人選關、首領技能與通關紀錄。
 
 使用三個不同的瀏覽器設定檔，或讓三個測試端各自選擇不同角色。進入南門後按「組隊」；一人建立隊伍並分享邀請連結，另外兩人開啟連結、選擇自己的角色，再進入南門確認加入。邀請連結欄位與房號收在組隊視窗的「其他加入方式」，展開後可用房號加入。全員按「準備」（也可以直接點南門組隊視窗自己那一列的準備按鈕；視窗的「退出」按兩下即離開隊伍），隊長再按「出發」。同一角色的存檔不應同時由多個分頁修改。
 
@@ -36,6 +38,17 @@ python3 serve_local.py --port 0 --party-server http://127.0.0.1:8787
 `ALLOWED_ORIGINS` 以逗號分隔，可寫完整來源（`https://ro.philforge.com`），或只在最左側一層使用萬用字元：`https://*.github.io` 允許每位玩家的 `<帳號>.github.io` fork，但不包含 `github.io` 本身或更深的子網域。萬用字元會讓任何 GitHub Pages 網站都能建立房間，請依實際流量調整 `MAX_ROOMS` 並搭配反向代理限流。
 
 `--party-server` 只覆寫本機 HTTP 回應與該開發頁面的連線白名單，原始的 `standalone-party-config.json` 保持關閉狀態。`--port 0` 會使用新連接埠，可避免先前的 Service Worker 開發快取。
+
+## 世界王
+
+服務同時提供世界王（`server/world-boss.mjs`）：`GET /world-boss` 回傳目前或最近一場的全服血量、階段、前十名與下次出現時間；`POST /world-boss` 以 `{kind, id}` 查自己的點數，也接受戰鬥中的討伐點回報。限制以玩家為單位：序號去重、每秒 120 點加 1000 點預備量、同一玩家同時只有最新一場計點、每人超過全服血量 10% 後只以 25% 扣血（排行照算）。現在只接受匿名 `kind: "anon"`；帳號登入日後在 `worldBossIdentity` 驗證後回傳 `account:<ID>`，`account` 目前回 401。回報可附 `burrows`（這批回報期間蟻后鑽地的次數，最多 3），只用於動態訊息。狀態回應的 `event.feed` 是最近 12 筆動態（加入、鑽地、階段、剩 10%、最後一擊、時間到），只含名字與職業；帶玩家 ID 時自己的動態標 `mine`。`/health` 的 `worldBoss: true` 表示支援。南門訂閱 `GET /world-boss/stream`（伺服器推送事件）：連上時送目前狀態，之後推送 `soon`（出現前 10 分鐘）、`open` 與階段、剩 10%、擊敗、時間到的公告，狀態變化最多每 5 秒一次；總連線上限 5000、每個 IP 12 條。若前面有反向代理，記得不要緩衝這條回應（服務已送 `X-Accel-Buffering: no`；Caddy 預設會即時轉送）。組隊房間可用 `{stage:"ant_nest", diff:{world:1}}` 的目標打世界王（難度一律改為標準），所以更新協定後要重建服務容器。
+
+- `WORLD_BOSS_TIMES`：每天出現的時間（台灣時間，逗號分隔），預設 `12:30,21:00`；本機試玩可設 `always`。
+- `WORLD_BOSS_MINUTES`：每場時限，預設 30（`always` 時即每半小時一場）。
+- `WORLD_BOSS_FILE`：狀態快照，每 10 秒與關閉時寫入；Compose 使用 `world-boss` volume。
+- `WORLD_BOSS=off`：關閉世界王，路由回 404，前端只提供練習。
+
+下一場的全服血量依上一場結果調整（時限一半內擊敗 ×1.25；沒打完依剩餘比例下修，最多 ×0.8，沒人參加不下修；下限 50,000）。舊版存檔的血量在載入時乘 50 一次。本機試玩：`WORLD_BOSS_TIMES=always npm run party:server`，再用 `python3 serve_local.py --port 0 --party-server http://127.0.0.1:8787` 開遊戲。
 
 ## 測試
 
@@ -65,6 +78,12 @@ docker compose --env-file server/.env -f server/compose.yml up -d --build
 ```
 
 然後在根目錄執行 `npm run check:light`，再依原本發布流程部署遊戲；離線快取版本會在部署時自動計算。沒有戰鬥服務時保留 `enabled: false`，南門不顯示組隊入口。
+
+## 南門在線人數
+
+進入南門時，前端向組隊服務的 `GET /town/stream` 訂閱伺服器發送事件（SSE），離開南門時關閉。每個 `battle-count` 事件只含一個整數，統計已加入戰鬥、房間仍在進行且 WebSocket 連線中的成員。伺服器連線時先送出當前人數，之後每秒檢查變動，每 25 秒重送一次。反向代理需允許串流回應。
+
+南門把戰鬥人數加到廣場人數上。中斷連線、55 秒未收到更新或服務尚未支援此端點時，總數顯示「—」，廣場人數照常更新。發布時需一併更新組隊服務。
 
 ## 房間存續時間查詢
 

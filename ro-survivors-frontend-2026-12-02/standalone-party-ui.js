@@ -1,4 +1,4 @@
-import {openParty, partyErrorText, partyServerURL, savedParty, waitingPartyBattle} from "./standalone-party-client.js";
+import {openParty, partyErrorText, partyServerURL, savedParty, waitingPartyBattle, subscribeBattleCount} from "./standalone-party-client.js";
 import {PARTY_DEFAULT_TRIP, PARTY_LIMIT} from "./standalone-party-protocol.js";
 import {consumePartyInvitation,partyInvitationURL} from "./standalone-party-invite.js";
 
@@ -16,7 +16,7 @@ export async function waitingStandalonePartyBattle(name,{configLoader=null}={}) 
 }
 
 // Extends the native NPC dialog and town action row; no second window system.
-export async function mountStandaloneParty({actions,profile,showDialog,hideDialog,dialogRoot,optionsRoot,canStart,onStart,onError=()=>{},interactionBlocked=()=>false,configLoader,describeTrip=null,stageName=null,chooseTrip=null,pendingRun=()=>null,abandonRun=null,onChange=()=>{},resume=null}) {
+export async function mountStandaloneParty({actions,profile,showDialog,hideDialog,dialogRoot,optionsRoot,canStart,onStart,onError=()=>{},interactionBlocked=()=>false,configLoader,describeTrip=null,stageName=null,chooseTrip=null,pendingRun=()=>null,abandonRun=null,onChange=()=>{},onBattleCount,resume=null}) {
   let config;
   try {config=await loadPartyConfig(configLoader);}
   catch{resume?.close();return null;}
@@ -212,6 +212,7 @@ export async function mountStandaloneParty({actions,profile,showDialog,hideDialo
     if(refocus&&!refocus.disabled)refocus.focus();
   }
   window.addEventListener("hashchange",receiveInvitation);receiveInvitation();
+  const stopCounting = subscribeBattleCount(config.serverUrl,onBattleCount);
   return Object.freeze({
     get room(){return room;},
     get working(){return busy||starting||destroyed;},
@@ -242,6 +243,13 @@ export async function mountStandaloneParty({actions,profile,showDialog,hideDialo
       return client.start()!==false;
     },
     editingCharacter(){if(client&&room?.phase==="lobby")client.ready(false);},
-    destroy(){destroyed=true;changed();window.removeEventListener("hashchange",receiveInvitation);button.remove();actions.classList.remove("has-party");headingObserver?.disconnect();window.removeEventListener("resize",placeActions);actions.style.removeProperty("--town-heading-bottom");if(!starting)client?.close();},
+    // Another NPC (the special dungeon's world boss) sets the party's trip for the
+    // leader. Readiness resets, as with the map picker; the party window opens.
+    setTrip(trip,text="已更新隊伍目標，請所有隊員重新準備。"){
+      if(!client||!room||room.phase!=="lobby"||room.leader!==client.me||connection!=="online"||busy||starting||destroyed)return false;
+      if(!client.setTrip(trip))return false;
+      error="";notice=text;opened=true;render();return true;
+    },
+    destroy(){destroyed=true;stopCounting?.();changed();window.removeEventListener("hashchange",receiveInvitation);button.remove();actions.classList.remove("has-party");headingObserver?.disconnect();window.removeEventListener("resize",placeActions);actions.style.removeProperty("--town-heading-bottom");if(!starting)client?.close();},
   });
 }
