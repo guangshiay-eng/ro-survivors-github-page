@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T02:03:59.660Z",
+  "updatedAt": "2026-12-13T04:30:45.924Z",
   "expMultiplier": 1,
   "jobExpMultiplier": 1,
   "dropMultiplier": 1,
@@ -172,6 +172,20 @@
       "quality": 4,
       "createdAt": "2026-12-13T02:03:59.660Z",
       "note": "加立遜手槍"
+    },
+    {
+      "id": "g-mxlciq3o-8wprm3",
+      "target": "GM",
+      "type": "kafra",
+      "itemId": null,
+      "qty": 9999999,
+      "refine": 0,
+      "slots": 0,
+      "cardTier": 0,
+      "gearTier": 1,
+      "quality": 0,
+      "createdAt": "2026-12-13T04:30:45.924Z",
+      "note": "Kafra 幣"
     }
   ]
 }
