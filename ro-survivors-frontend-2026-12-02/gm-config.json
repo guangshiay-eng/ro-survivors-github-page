@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T04:53:49.401Z",
+  "updatedAt": "2026-12-13T04:54:04.434Z",
   "expMultiplier": 1,
   "jobExpMultiplier": 1,
   "dropMultiplier": 1,
@@ -312,6 +312,20 @@
       "quality": 4,
       "createdAt": "2026-12-13T04:53:49.401Z",
       "note": "共鳴戒指"
+    },
+    {
+      "id": "g-mxldcp76-a17wwl",
+      "target": "GM",
+      "type": "gear",
+      "itemId": 2507,
+      "qty": 1,
+      "refine": 10,
+      "slots": 4,
+      "cardTier": 0,
+      "gearTier": 10,
+      "quality": 4,
+      "createdAt": "2026-12-13T04:54:04.434Z",
+      "note": "伯爵斗篷"
     }
   ]
 }
