@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T06:46:18.584Z",
+  "updatedAt": "2026-12-13T06:47:18.392Z",
   "expMultiplier": 10,
   "jobExpMultiplier": 10,
   "dropMultiplier": 3,
@@ -536,6 +536,20 @@
       "quality": 0,
       "createdAt": "2026-12-13T06:46:18.584Z",
       "note": "白素貞卡片"
+    },
+    {
+      "id": "g-mxlhebg8-kiyw39",
+      "target": "GM",
+      "type": "card",
+      "itemId": 4330,
+      "qty": 6,
+      "refine": 0,
+      "slots": 0,
+      "cardTier": 5,
+      "gearTier": 1,
+      "quality": 0,
+      "createdAt": "2026-12-13T06:47:18.392Z",
+      "note": "墨蛇君卡片"
     }
   ]
 }
