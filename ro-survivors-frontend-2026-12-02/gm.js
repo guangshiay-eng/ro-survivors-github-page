@@ -178,14 +178,14 @@
       btn.type = "button";
       btn.id = "gm-only-legendary-btn";
       btn.className = "battle-control";
-      btn.title = "只撿傳說：結算時只把傳說品質裝備放進背包，卡片照常取得";
+      btn.title = "只撿傳說以上：地面只出現傳說與聖物裝備，結算也只收這兩種品質，卡片照常取得";
       btn.innerHTML = "<span class=\"battle-control-icon\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 3h12l4 6-10 12L2 9z\"/><path d=\"M2 9h20\"/><path d=\"m9 3 3 6 3-6\"/></svg></span>" +
-        "<span class=\"battle-control-label\">只撿傳說</span>" +
+        "<span class=\"battle-control-label\">只撿傳說以上</span>" +
         "<span class=\"battle-control-check\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12 4 4L19 6\"/></svg></span>";
       function refresh() {
         btn.classList.toggle("active", on);
         btn.setAttribute("aria-pressed", String(on));
-        btn.setAttribute("aria-label", "只撿傳說：" + (on ? "開" : "關"));
+        btn.setAttribute("aria-label", "只撿傳說以上：" + (on ? "開" : "關"));
       }
       refresh();
       btn.addEventListener("click", function (e) {
