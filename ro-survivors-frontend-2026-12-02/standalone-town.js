@@ -131,6 +131,10 @@ export async function mountSouthGateTown({ lobby, area, camera, tileSize, name, 
   }).catch(error => { party.resume?.close(); console.warn("[party] Could not mount", error.name); }) : Promise.resolve();
   chatUI.system("歡迎來到南門入口廣場。請在小地圖標示的範圍內活動。");
   spawnVirtualPlayers();
+  const botRespawn = setInterval(() => {
+    if (disposed) { clearInterval(botRespawn); return; }
+    if (![...lobby.others.keys()].some(id => String(id).startsWith("gm-bot-"))) spawnVirtualPlayers();
+  }, 5000);
   const makeMotion = () => {
     const p = lobby.player;
     const base = { x: p.x, y: p.y, at: Date.now(), seq, f: encodeFacing(p) };
@@ -216,17 +220,20 @@ export async function mountSouthGateTown({ lobby, area, camera, tileSize, name, 
     });
     const phrases = ["有人要組隊嗎？", "今天南門好熱鬧", "剛打完一場，休息一下", "賣卡片喔～", "這裡風景不錯", "等等去打王", "補師求組", "有人看到我的寵物嗎？", "精練又爆了…", "新來的嗎？歡迎！"];
     const cell = area.cellSize;
-    const randomPoint = () => {
-      for (let tries = 0; tries < 40; tries++) {
-        const x = (area.bounds.x0 + Math.random() * (area.bounds.x1 - area.bounds.x0)) * cell;
-        const y = (area.bounds.y0 + Math.random() * (area.bounds.y1 - area.bounds.y0)) * cell;
+    const randomPoint = (radiusCells = 22) => {
+      for (let tries = 0; tries < 60; tries++) {
+        const angle = Math.random() * Math.PI * 2;
+        const radius = Math.sqrt(Math.random()) * radiusCells * cell;
+        const x = area.spawn.x + Math.cos(angle) * radius;
+        const y = area.spawn.y + Math.sin(angle) * radius;
         if (area.contains(x, y)) return { x, y };
       }
       return { x: area.spawn.x, y: area.spawn.y };
     };
     bots.forEach((bot, index) => {
       const id = `gm-bot-${index + 1}`;
-      const start = randomPoint();
+      if (lobby.others.has(id)) return;
+      const start = randomPoint(16);
       lobby.addOther({
         id, name: bot.name, x: start.x, y: start.y, f: 0,
         look: { job: jobs?.has(bot.job) ? bot.job : (look?.job ?? "novice"), gender: bot.gender, hair: bot.hair, hairColor: bot.hairColor, cloth: bot.cloth, equip: {} },
