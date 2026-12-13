@@ -598,6 +598,46 @@
       }
     });
   }
-  function mountAll() { mount(); mountFlipToggle(); mountLootToggle(); mountSync(); }
+
+  function mountCycleToggle() {
+    var cycle = Math.min(6, Math.max(1, parseInt(localStorage.getItem("ro-survivors.gm-cycle.v1") || "1", 10) || 1));
+    window.__GM.cycle = cycle;
+    function inject() {
+      var list = document.getElementById("battle-auto-list");
+      if (!list || list.querySelector("#gm-cycle-btn")) return;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "gm-cycle-btn";
+      btn.className = "battle-control";
+      btn.title = "週目：怪物生命與傷害隨週目提高，經驗與掉寶率依週目倍增（下一場戰鬥生效）";
+      btn.innerHTML = "<span class=\"battle-control-icon\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 12a9 9 0 1 1-2.64-6.36\"/><path d=\"M21 3v6h-6\"/></svg></span>" +
+        "<span class=\"battle-control-label\"></span>" +
+        "<span class=\"battle-control-check\" aria-hidden=\"true\"></span>";
+      function refresh() {
+        btn.querySelector(".battle-control-label").textContent = "週目 " + cycle;
+        btn.querySelector(".battle-control-check").textContent = cycle + "週目";
+        btn.classList.toggle("active", cycle > 1);
+        btn.setAttribute("aria-label", "目前 " + cycle + " 週目，點按切換");
+      }
+      refresh();
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        cycle = cycle >= 6 ? 1 : cycle + 1;
+        window.__GM.cycle = cycle;
+        localStorage.setItem("ro-survivors.gm-cycle.v1", String(cycle));
+        refresh();
+      });
+      ["pointerdown", "pointerup", "dblclick"].forEach(function (ev) {
+        btn.addEventListener(ev, function (e) { e.stopPropagation(); });
+      });
+      btn.addEventListener("keydown", function (e) {
+        if (e.key === " " || e.key === "Enter") e.stopPropagation();
+      });
+      list.appendChild(btn);
+    }
+    inject();
+    new MutationObserver(inject).observe(document.body, { childList: true, subtree: true });
+  }
+  function mountAll() { mount(); mountFlipToggle(); mountLootToggle(); mountCycleToggle(); mountSync(); }
   if (document.body) mountAll(); else document.addEventListener("DOMContentLoaded", mountAll);
 })();
