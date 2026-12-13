@@ -12,6 +12,7 @@
   } catch (e) { /* offline / not deployed yet: defaults */ }
   if (!cfg) return;
   Object.assign(window.__GM, cfg);
+  try { window.__GM.cardTiers = JSON.parse(localStorage.getItem("ro-survivors.gm-card-tiers.v1") || "{}") || {}; } catch (e) { window.__GM.cardTiers = {}; }
 
   // --- item grants ---
   try {
@@ -42,6 +43,13 @@
           }
         } else if (g.type === "card" && Number.isSafeInteger(g.itemId)) {
           account.cards[g.itemId] = (account.cards[g.itemId] || 0) + qty;
+          var tier = Math.min(5, Math.max(0, Math.floor(g.cardTier || 0)));
+          if (tier > 0) {
+            var tiers = {};
+            try { tiers = JSON.parse(localStorage.getItem("ro-survivors.gm-card-tiers.v1") || "{}") || {}; } catch (e) {}
+            tiers[g.itemId] = Math.max(tiers[g.itemId] || 0, tier);
+            localStorage.setItem("ro-survivors.gm-card-tiers.v1", JSON.stringify(tiers));
+          }
         } else if (g.type === "material" && Number.isSafeInteger(g.itemId)) {
           account.materials[g.itemId] = (account.materials[g.itemId] || 0) + qty;
         } else if (g.type === "kafra") {
@@ -57,6 +65,7 @@
         localStorage.setItem("ro-survivors.account.v1", JSON.stringify(account));
         localStorage.setItem("ro-survivors.gm-grants.v1", JSON.stringify(applied));
         window.__GM.received = received;
+        try { window.__GM.cardTiers = JSON.parse(localStorage.getItem("ro-survivors.gm-card-tiers.v1") || "{}") || {}; } catch (e) {}
       }
     }
   } catch (e) { /* never block the game */ }
