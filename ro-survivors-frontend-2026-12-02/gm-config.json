@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T00:54:49.980Z",
+  "updatedAt": "2026-12-13T01:00:54.503Z",
   "expMultiplier": 1,
   "jobExpMultiplier": 1,
   "dropMultiplier": 1,
@@ -18,5 +18,16 @@
     20
   ],
   "announcement": "",
-  "grants": []
+  "grants": [
+    {
+      "id": "g-mxl50uhy-7hdvha",
+      "target": "*",
+      "type": "card",
+      "itemId": 4147,
+      "qty": 1,
+      "refine": 0,
+      "createdAt": "2026-12-13T01:00:54.503Z",
+      "note": "巴風特卡片"
+    }
+  ]
 }
