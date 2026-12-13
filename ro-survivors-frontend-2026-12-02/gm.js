@@ -18,34 +18,8 @@
   } catch (e) { /* offline / not deployed yet: defaults */ }
   if (cfg) Object.assign(window.__GM, cfg, { cardTiers: window.__GM.cardTiers });
 
-  // --- new grants -> mailbox ---
-  var received = [];
-  try {
-    var grants = cfg && Array.isArray(cfg.grants) ? cfg.grants : [];
-    if (grants.length) {
-      var chars = readJson("ro-survivors.characters.v1", []);
-      var names = (Array.isArray(chars) ? chars : []).map(function (c) { return c && c.name; }).filter(Boolean);
-      var applied = readJson("ro-survivors.gm-grants.v1", []);
-      var mail = readJson("ro-survivors.gm-mail.v1", []);
-      if (!Array.isArray(mail)) mail = [];
-      grants.forEach(function (g) {
-        if (!g || !g.id || applied.indexOf(g.id) !== -1) return;
-        if (g.target !== "*" && names.indexOf(g.target) === -1) return;
-        mail.push(g);
-        applied.push(g.id);
-        received.push(g.note || g.type);
-      });
-      if (received.length) {
-        localStorage.setItem("ro-survivors.gm-mail.v1", JSON.stringify(mail));
-        localStorage.setItem("ro-survivors.gm-grants.v1", JSON.stringify(applied));
-      }
-    }
-  } catch (e) { /* never block the game */ }
-
-  function claimMail(index) {
-    var mail = readJson("ro-survivors.gm-mail.v1", []);
-    var g = mail[index];
-    if (!g) return;
+  function applyGrant(g) {
+    if (!g) return false;
     var account = readJson("ro-survivors.account.v1", {}) || {};
     account.inventory = Array.isArray(account.inventory) ? account.inventory : [];
     account.cards = account.cards || {};
@@ -77,10 +51,26 @@
       account.dust = (account.dust || 0) + qty;
     }
     localStorage.setItem("ro-survivors.account.v1", JSON.stringify(account));
-    mail.splice(index, 1);
-    localStorage.setItem("ro-survivors.gm-mail.v1", JSON.stringify(mail));
-    location.reload();
+    return true;
   }
+
+  // --- new grants -> directly into stash ---
+  var received = [];
+  try {
+    var grants = cfg && Array.isArray(cfg.grants) ? cfg.grants : [];
+    if (grants.length) {
+      var chars = readJson("ro-survivors.characters.v1", []);
+      var names = (Array.isArray(chars) ? chars : []).map(function (c) { return c && c.name; }).filter(Boolean);
+      var applied = readJson("ro-survivors.gm-grants.v1", []);
+      grants.forEach(function (g) {
+        if (!g || !g.id || applied.indexOf(g.id) !== -1) return;
+        if (g.target !== "*" && names.indexOf(g.target) === -1) return;
+        if (applyGrant(g)) { applied.push(g.id); received.push(g.note || g.type); }
+      });
+      if (received.length) localStorage.setItem("ro-survivors.gm-grants.v1", JSON.stringify(applied));
+    }
+  } catch (e) { /* never block the game */ }
+
 
   function mailLabel(g) {
     var label = g.note || g.type;
@@ -97,7 +87,7 @@
   function mount() {
     var text = (cfg && cfg.announcement) || "";
     if (received.length) {
-      text = (text ? text + "　" : "") + "📬 GM 郵件：" + received.join("、") + "（點右下角郵差領取）";
+      text = (text ? text + "　" : "") + "🎁 GM 發放：" + received.join("、") + "（已直接放進背包/卡冊）";
     }
     if (text) {
       var bar = document.createElement("div");
@@ -110,37 +100,6 @@
       bar.appendChild(close);
       document.body.appendChild(bar);
     }
-    var mail = readJson("ro-survivors.gm-mail.v1", []);
-    if (!Array.isArray(mail) || !mail.length) return;
-    var btn = document.createElement("button");
-    btn.textContent = "📬 郵差 (" + mail.length + ")";
-    btn.style.cssText = "position:fixed;right:12px;bottom:12px;z-index:99999;background:#1a1a2e;color:#ffd76a;border:1px solid #ffd76a;border-radius:999px;padding:10px 16px;font-size:15px;font-family:sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.5)";
-    btn.onclick = function () {
-      var old = document.getElementById("gm-mail-panel");
-      if (old) { old.remove(); return; }
-      var panel = document.createElement("div");
-      panel.id = "gm-mail-panel";
-      panel.style.cssText = "position:fixed;right:12px;bottom:64px;z-index:99999;background:#1a1a2e;color:#fff;border:1px solid #ffd76a;border-radius:12px;padding:12px;font-family:sans-serif;font-size:14px;max-width:min(86vw,340px);box-shadow:0 4px 18px rgba(0,0,0,.6)";
-      var title = document.createElement("div");
-      title.textContent = "📬 GM 郵件";
-      title.style.cssText = "color:#ffd76a;font-weight:bold;margin-bottom:8px";
-      panel.appendChild(title);
-      mail.forEach(function (g, i) {
-        var row = document.createElement("div");
-        row.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-top:1px solid #333";
-        var name = document.createElement("span");
-        name.textContent = mailLabel(g);
-        var claim = document.createElement("button");
-        claim.textContent = "領取";
-        claim.style.cssText = "background:#ffd76a;color:#1a1a2e;border:none;border-radius:8px;padding:6px 14px;font-size:14px;cursor:pointer;flex:none";
-        claim.onclick = function () { claimMail(i); };
-        row.appendChild(name);
-        row.appendChild(claim);
-        panel.appendChild(row);
-      });
-      document.body.appendChild(panel);
-    };
-    document.body.appendChild(btn);
   }
   if (document.body) mount(); else document.addEventListener("DOMContentLoaded", mount);
 })();
