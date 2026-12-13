@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T04:30:49.472Z",
+  "updatedAt": "2026-12-13T04:31:09.122Z",
   "expMultiplier": 1,
   "jobExpMultiplier": 1,
   "dropMultiplier": 1,
@@ -200,6 +200,20 @@
       "quality": 0,
       "createdAt": "2026-12-13T04:30:49.472Z",
       "note": "Dust"
+    },
+    {
+      "id": "g-mxlcj802-iyelkd",
+      "target": "GM",
+      "type": "gear",
+      "itemId": 2110,
+      "qty": 1,
+      "refine": 10,
+      "slots": 4,
+      "cardTier": 0,
+      "gearTier": 10,
+      "quality": 4,
+      "createdAt": "2026-12-13T04:31:09.122Z",
+      "note": "聖耀之盾"
     }
   ]
 }
