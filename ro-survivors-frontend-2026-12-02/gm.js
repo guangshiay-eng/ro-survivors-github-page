@@ -235,7 +235,7 @@
     markSynced(row.updated_at ? Date.parse(row.updated_at) : Date.now());
   }
   function usernameEmail(username) { return username.toLowerCase() + "@ro-survivors.local"; }
-  function validUsername(u) { return /^[A-Za-z0-9_]{3,20}$/.test(u); }
+  function validUsername(u) { return /^[A-Za-z0-9_]{3,16}$/.test(u); }
   function friendlyAuthError(e) {
     var m = String(e && e.message || e);
     if (/already registered|already exists|email_exists|user_already_exists/i.test(m)) return "這個帳號名稱已被註冊，請直接登入";
@@ -244,12 +244,98 @@
     if (/rate limit|too many/i.test(m)) return "嘗試太頻繁，請稍後再試";
     return "失敗：" + m;
   }
+  // Hook the game's built-in 進入 / 建立帳號 tabs to Supabase Auth (standalone has no account server).
+  function hookSplashAuth() {
+    var soon = document.querySelector(".sp-soon");
+    if (soon) soon.classList.add("hidden");
+    var reg = document.getElementById("sp-register");
+    var login = document.getElementById("sp-login");
+    function setMsg(form, text, ok) {
+      var el = form.querySelector(".sp-error");
+      if (el) { el.textContent = text; el.style.color = ok ? "#2e7d32" : ""; }
+    }
+    function setBusy(form, busy) {
+      var b = form.querySelector("button[type=submit]");
+      if (b) b.disabled = busy;
+    }
+    if (reg) {
+      [".rq-head", "#sp-rq-help", "[data-questions]", "#sp-rq-declined"].forEach(function (sel) {
+        var el = reg.querySelector(sel);
+        if (el) el.classList.add("hidden");
+      });
+      var qCheck = reg.querySelector("[name=questions]");
+      if (qCheck) {
+        qCheck.checked = false;
+        var qLabel = qCheck.closest("label");
+        if (qLabel) qLabel.classList.add("hidden");
+      }
+      reg.addEventListener("submit", function (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        var username = reg.querySelector("[name=username]").value.trim();
+        var password = reg.querySelector("[name=password]").value;
+        var password2 = reg.querySelector("[name=password2]").value;
+        if (!validUsername(username)) { setMsg(reg, "帳號名稱限英文、數字、底線，3-16 字"); return; }
+        if (password.length < 8) { setMsg(reg, "密碼至少要 8 個字元"); return; }
+        if (password !== password2) { setMsg(reg, "兩次密碼不一致"); return; }
+        setBusy(reg, true);
+        setMsg(reg, "建立帳號中…", true);
+        authRequest("/auth/v1/signup", { email: usernameEmail(username), password: password })
+          .then(function (resp) {
+            if (!resp.access_token) throw new Error("註冊未完成，請稍後再試");
+            storeSession(resp, username);
+            return uploadSave();
+          })
+          .then(function () {
+            setMsg(reg, "✅ 帳號建立完成，存檔已綁定，重新整理中…", true);
+            setTimeout(function () { location.reload(); }, 800);
+          })
+          .catch(function (err) { setBusy(reg, false); setMsg(reg, friendlyAuthError(err)); });
+      }, true);
+    }
+    if (login) {
+      login.addEventListener("submit", function (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        var username = login.querySelector("[name=username]").value.trim();
+        var password = login.querySelector("[name=password]").value;
+        if (!validUsername(username) || !password) { setMsg(login, "請輸入帳號名稱和密碼"); return; }
+        setBusy(login, true);
+        setMsg(login, "登入中…", true);
+        authRequest("/auth/v1/token?grant_type=password", { email: usernameEmail(username), password: password })
+          .then(function (resp) {
+            storeSession(resp, username);
+            return fetchCloudRow();
+          })
+          .then(function (row) {
+            if (row) {
+              applyCloudRow(row);
+              setMsg(login, "✅ 登入成功，已下載雲端存檔，重新整理中…", true);
+            } else {
+              return uploadSave().then(function () {
+                setMsg(login, "✅ 登入成功，目前存檔已上傳，重新整理中…", true);
+              });
+            }
+          })
+          .then(function () { setTimeout(function () { location.reload(); }, 800); })
+          .catch(function (err) { setBusy(login, false); setMsg(login, friendlyAuthError(err)); });
+      }, true);
+      var forgot = document.getElementById("sp-forgot");
+      if (forgot) forgot.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        setMsg(login, "這個伺服器的帳號沒有密碼找回功能，請記好密碼");
+      }, true);
+    }
+  }
   function mountSync() {
+    hookSplashAuth();
     var btn = document.createElement("button");
     btn.style.cssText = "position:fixed;left:12px;bottom:92px;z-index:99998;background:rgba(26,26,46,.85);color:#ffd76a;border:1px solid #ffd76a;border-radius:999px;padding:8px 14px;font-size:13px;font-family:sans-serif;cursor:pointer";
     function refreshBtn() {
       var s = authSession();
       btn.textContent = s && s.username ? "👤 " + s.username : "👤 帳號登入";
+      btn.style.display = s && s.username ? "" : "none";
     }
     refreshBtn();
     btn.onclick = function () {
@@ -272,7 +358,7 @@
           "<div id='gm-sync-msg' style='margin-top:8px;color:#9f9'></div>";
       } else {
         panel.innerHTML = "<div style='color:#ffd76a;font-weight:bold;margin-bottom:8px'>👤 帳號</div>" +
-          "<input id='gm-auth-user' placeholder='帳號名稱（英文/數字/底線，3-20字）' autocomplete='username' style='" + inputStyle + "'>" +
+          "<input id='gm-auth-user' placeholder='帳號名稱（英文/數字/底線，3-16字）' autocomplete='username' style='" + inputStyle + "'>" +
           "<input id='gm-auth-pass' type='password' placeholder='密碼（至少 6 字元）' autocomplete='current-password' style='" + inputStyle + "'>" +
           "<div style='display:flex;gap:8px'>" +
           "<button id='gm-auth-login' style='" + btnStyle + "'>登入</button>" +
@@ -285,7 +371,7 @@
       function credentials() {
         var u = panel.querySelector("#gm-auth-user").value.trim();
         var p = panel.querySelector("#gm-auth-pass").value;
-        if (!validUsername(u)) { msg.style.color = "#f99"; msg.textContent = "帳號名稱限英文、數字、底線，3-20 字"; return null; }
+        if (!validUsername(u)) { msg.style.color = "#f99"; msg.textContent = "帳號名稱限英文、數字、底線，3-16 字"; return null; }
         if (p.length < 6) { msg.style.color = "#f99"; msg.textContent = "密碼至少要 6 個字元"; return null; }
         msg.style.color = "#9f9";
         return { username: u, email: usernameEmail(u), password: p };
@@ -343,7 +429,7 @@
       };
       var logoutBtn = panel.querySelector("#gm-auth-logout");
       if (logoutBtn) logoutBtn.onclick = function () {
-        clearSession(); refreshBtn(); panel.remove();
+        clearSession(); refreshBtn(); panel.remove(); location.reload();
       };
     };
     document.body.appendChild(btn);
