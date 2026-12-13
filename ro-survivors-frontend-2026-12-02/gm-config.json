@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T06:08:47.012Z",
+  "updatedAt": "2026-12-13T06:08:54.708Z",
   "expMultiplier": 10,
   "jobExpMultiplier": 10,
   "dropMultiplier": 3,
@@ -438,6 +438,20 @@
       "quality": 5,
       "createdAt": "2026-12-13T06:08:47.012Z",
       "note": "邪骸戰士的斗篷"
+    },
+    {
+      "id": "g-mxlg0xx0-86ebh8",
+      "target": "GM",
+      "type": "gear",
+      "itemId": 2424,
+      "qty": 1,
+      "refine": 10,
+      "slots": 4,
+      "cardTier": 0,
+      "gearTier": 10,
+      "quality": 5,
+      "createdAt": "2026-12-13T06:08:54.708Z",
+      "note": "防水長靴"
     }
   ]
 }
