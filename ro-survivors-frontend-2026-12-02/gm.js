@@ -615,9 +615,25 @@
       label.style.cssText = "font-weight:700;margin-right:2px";
       wrap.appendChild(label);
       var buttons = [];
+      function maxUnlocked() {
+        var cleared = parseInt(localStorage.getItem("ro-survivors.gm-cycle-cleared.v1") || "0", 10) || 0;
+        if (!cleared) {
+          try {
+            var chars = JSON.parse(localStorage.getItem("ro-survivors.characters.v1") || "[]");
+            var list = Array.isArray(chars) ? chars : (chars.characters || []);
+            if (list.some(function (c) { return (c.stagesCleared || []).includes("glast_heim") || (c.stagesCleared || []).includes("geffen_dungeon"); })) cleared = 1;
+          } catch (e) {}
+        }
+        return Math.min(6, cleared + 1);
+      }
+      if (cycle > maxUnlocked()) { cycle = maxUnlocked(); window.__GM.cycle = cycle; localStorage.setItem("ro-survivors.gm-cycle.v1", String(cycle)); }
       function refresh() {
+        var unlocked = maxUnlocked();
         buttons.forEach(function (b, i) {
           var active = i + 1 === cycle;
+          b.disabled = i + 1 > unlocked;
+          b.textContent = (i + 1) + "週目" + (i + 1 > unlocked ? "🔒" : "");
+          b.title = i + 1 > unlocked ? "通關" + i + "週目後解鎖" : b.title;
           b.classList.toggle("primary", active);
           b.setAttribute("aria-pressed", String(active));
           b.style.opacity = active ? "1" : ".65";
