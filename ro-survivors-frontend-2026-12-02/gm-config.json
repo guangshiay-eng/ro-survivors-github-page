@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T01:01:03.785Z",
+  "updatedAt": "2026-12-13T01:13:30.654Z",
   "expMultiplier": 1,
   "jobExpMultiplier": 1,
   "dropMultiplier": 1,
@@ -26,7 +26,21 @@
       "itemId": 4147,
       "qty": 1,
       "refine": 0,
+      "slots": 0,
+      "cardTier": 0,
       "createdAt": "2026-12-13T01:00:54.503Z",
+      "note": "巴風特卡片"
+    },
+    {
+      "id": "g-mxl5h1y6-bj5x5x",
+      "target": "*",
+      "type": "card",
+      "itemId": 4147,
+      "qty": 1,
+      "refine": 0,
+      "slots": 0,
+      "cardTier": 5,
+      "createdAt": "2026-12-13T01:13:30.654Z",
       "note": "巴風特卡片"
     }
   ]
