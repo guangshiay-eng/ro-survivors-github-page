@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T06:09:17.330Z",
+  "updatedAt": "2026-12-13T06:33:00.621Z",
   "expMultiplier": 10,
   "jobExpMultiplier": 10,
   "dropMultiplier": 3,
@@ -480,6 +480,20 @@
       "quality": 5,
       "createdAt": "2026-12-13T06:09:17.330Z",
       "note": "火焰國王戒指"
+    },
+    {
+      "id": "g-mxlgvxl9-f770hd",
+      "target": "GM",
+      "type": "gacha",
+      "itemId": null,
+      "qty": 100,
+      "refine": 0,
+      "slots": 0,
+      "cardTier": 0,
+      "gearTier": 1,
+      "quality": 0,
+      "createdAt": "2026-12-13T06:33:00.621Z",
+      "note": "節慶扭蛋"
     }
   ]
 }
