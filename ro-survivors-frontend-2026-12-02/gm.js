@@ -148,11 +148,10 @@
     document.body.appendChild(btn);
   }
 
-  // --- cloud save sync (Supabase, per-player sync code) ---
+  // --- cloud save sync (Supabase Auth, username + password) ---
   var SYNC_URL = "https://ihuxeyxfyfnhwlvamuvd.supabase.co";
   var SYNC_KEY = "sb_publishable_j4XhBisWz32sdryDmVa53g_0CFp-_eK";
   var SAVE_PREFIXES = ["ro-survivors.characters", "ro-survivors.account", "ro-survivors.pets", "ro-survivors.achievements", "ro-survivors.cosmetics", "ro-survivors.run", "ro-survivors.stages-seen", "ro-survivors.gm-card-tiers", "ro-survivors.gm-grants"];
-  function syncCode() { return localStorage.getItem("ro-survivors.gm-sync-code.v1") || ""; }
   function collectSave() {
     var data = {};
     for (var i = 0; i < localStorage.length; i++) {
@@ -161,82 +160,217 @@
     }
     return data;
   }
-  function syncHeaders() { return { "apikey": SYNC_KEY, "Authorization": "Bearer " + SYNC_KEY, "Content-Type": "application/json" }; }
-  function uploadSave() {
-    var code = syncCode(); if (!code) return Promise.reject(new Error("no code"));
-    return fetch(SYNC_URL + "/rest/v1/saves", {
-      method: "POST",
-      headers: Object.assign(syncHeaders(), { "Prefer": "resolution=merge-duplicates" }),
-      body: JSON.stringify({ id: code, data: collectSave(), updated_at: new Date().toISOString() })
-    }).then(function (r) { if (!r.ok) throw new Error(r.status); localStorage.setItem("ro-survivors.gm-sync-at.v1", String(Date.now())); });
+  function saveHash(data) {
+    var s = Object.keys(data).sort().map(function (k) { return k + "=" + data[k]; }).join("|");
+    var h = 5381;
+    for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
+    return h + ":" + s.length;
   }
-  function downloadSave() {
-    var code = syncCode(); if (!code) return Promise.reject(new Error("no code"));
-    return fetch(SYNC_URL + "/rest/v1/saves?id=eq." + encodeURIComponent(code) + "&select=data,updated_at", { headers: syncHeaders() })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (rows) {
-        if (!rows.length) throw new Error("empty");
-        var data = rows[0].data || {};
-        Object.keys(data).forEach(function (k) { localStorage.setItem(k, data[k]); });
-        localStorage.setItem("ro-survivors.gm-sync-at.v1", String(Date.now()));
+  function authSession() {
+    try { return JSON.parse(localStorage.getItem("ro-survivors.gm-auth.v1") || "null"); } catch (e) { return null; }
+  }
+  function storeSession(resp, username) {
+    var s = {
+      access_token: resp.access_token,
+      refresh_token: resp.refresh_token,
+      user_id: resp.user && resp.user.id,
+      username: username || (authSession() || {}).username || "",
+      expires_at: resp.expires_at || Math.floor(Date.now() / 1000) + (resp.expires_in || 3600)
+    };
+    localStorage.setItem("ro-survivors.gm-auth.v1", JSON.stringify(s));
+    return s;
+  }
+  function clearSession() { localStorage.removeItem("ro-survivors.gm-auth.v1"); }
+  function authHeaders(token) {
+    return { "apikey": SYNC_KEY, "Authorization": "Bearer " + (token || SYNC_KEY), "Content-Type": "application/json" };
+  }
+  function authRequest(path, body) {
+    return fetch(SYNC_URL + path, { method: "POST", headers: authHeaders(), body: JSON.stringify(body) })
+      .then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) {
+          if (!r.ok) throw new Error(j.msg || j.message || j.error_description || j.error || ("HTTP " + r.status));
+          return j;
+        });
       });
+  }
+  function ensureSession() {
+    var s = authSession();
+    if (!s || !s.access_token) return Promise.resolve(null);
+    if (s.expires_at && s.expires_at * 1000 > Date.now() + 60000) return Promise.resolve(s);
+    if (!s.refresh_token) { clearSession(); return Promise.resolve(null); }
+    return authRequest("/auth/v1/token?grant_type=refresh_token", { refresh_token: s.refresh_token })
+      .then(function (resp) { return storeSession(resp, s.username); })
+      .catch(function () { clearSession(); return null; });
+  }
+  function markSynced(cloudTime) {
+    localStorage.setItem("ro-survivors.gm-sync-at.v1", String(cloudTime || Date.now()));
+    localStorage.setItem("ro-survivors.gm-sync-hash.v1", saveHash(collectSave()));
+  }
+  function uploadSave() {
+    return ensureSession().then(function (s) {
+      if (!s) throw new Error("not logged in");
+      var data = collectSave();
+      return fetch(SYNC_URL + "/rest/v1/saves", {
+        method: "POST",
+        headers: Object.assign(authHeaders(s.access_token), { "Prefer": "resolution=merge-duplicates" }),
+        body: JSON.stringify({ id: s.user_id, data: data, updated_at: new Date().toISOString() })
+      }).then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        localStorage.setItem("ro-survivors.gm-sync-at.v1", String(Date.now()));
+        localStorage.setItem("ro-survivors.gm-sync-hash.v1", saveHash(data));
+      });
+    });
+  }
+  function fetchCloudRow() {
+    return ensureSession().then(function (s) {
+      if (!s) throw new Error("not logged in");
+      return fetch(SYNC_URL + "/rest/v1/saves?id=eq." + encodeURIComponent(s.user_id) + "&select=data,updated_at", { headers: authHeaders(s.access_token) })
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function (rows) { return rows.length ? rows[0] : null; });
+    });
+  }
+  function applyCloudRow(row) {
+    var data = row.data || {};
+    Object.keys(data).forEach(function (k) { localStorage.setItem(k, data[k]); });
+    markSynced(row.updated_at ? Date.parse(row.updated_at) : Date.now());
+  }
+  function usernameEmail(username) { return username.toLowerCase() + "@ro-survivors.local"; }
+  function validUsername(u) { return /^[A-Za-z0-9_]{3,20}$/.test(u); }
+  function friendlyAuthError(e) {
+    var m = String(e && e.message || e);
+    if (/already registered|already exists|email_exists|user_already_exists/i.test(m)) return "這個帳號名稱已被註冊，請直接登入";
+    if (/invalid login credentials/i.test(m)) return "帳號名稱或密碼錯誤";
+    if (/password/i.test(m) && /6|least|short/i.test(m)) return "密碼至少要 6 個字元";
+    if (/rate limit|too many/i.test(m)) return "嘗試太頻繁，請稍後再試";
+    return "失敗：" + m;
   }
   function mountSync() {
     var btn = document.createElement("button");
-    btn.textContent = "☁️ 同步";
     btn.style.cssText = "position:fixed;left:12px;bottom:92px;z-index:99998;background:rgba(26,26,46,.85);color:#ffd76a;border:1px solid #ffd76a;border-radius:999px;padding:8px 14px;font-size:13px;font-family:sans-serif;cursor:pointer";
+    function refreshBtn() {
+      var s = authSession();
+      btn.textContent = s && s.username ? "👤 " + s.username : "👤 帳號登入";
+    }
+    refreshBtn();
     btn.onclick = function () {
       var old = document.getElementById("gm-sync-panel");
       if (old) { old.remove(); return; }
       var panel = document.createElement("div");
       panel.id = "gm-sync-panel";
       panel.style.cssText = "position:fixed;left:12px;bottom:132px;z-index:99999;background:#1a1a2e;color:#fff;border:1px solid #ffd76a;border-radius:12px;padding:12px;font-family:sans-serif;font-size:14px;width:min(86vw,320px);box-shadow:0 4px 18px rgba(0,0,0,.6)";
-      var code = syncCode();
-      panel.innerHTML = "<div style='color:#ffd76a;font-weight:bold;margin-bottom:8px'>☁️ 雲端同步</div>" +
-        (code ? "<div style='margin-bottom:8px'>你的同步碼：<b style='user-select:all'>" + code + "</b><br><small style='color:#aaa'>換裝置時輸入這組碼拉回存檔</small></div>"
-              : "<div style='margin-bottom:8px'><small style='color:#aaa'>還沒設定同步碼</small></div>") +
-        "<div style='display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px'>" +
-        "<button id='gm-sync-gen' style='background:#ffd76a;color:#1a1a2e;border:none;border-radius:8px;padding:6px 12px;cursor:pointer'>產生同步碼</button>" +
-        "<button id='gm-sync-up' style='background:#ffd76a;color:#1a1a2e;border:none;border-radius:8px;padding:6px 12px;cursor:pointer'>上傳存檔</button>" +
-        "<button id='gm-sync-down' style='background:#ffd76a;color:#1a1a2e;border:none;border-radius:8px;padding:6px 12px;cursor:pointer'>下載存檔</button></div>" +
-        "<div style='display:flex;gap:8px'><input id='gm-sync-input' placeholder='輸入同步碼' style='flex:1;min-width:0;border-radius:8px;border:1px solid #555;background:#111;color:#fff;padding:6px 8px'>" +
-        "<button id='gm-sync-bind' style='background:#ffd76a;color:#1a1a2e;border:none;border-radius:8px;padding:6px 12px;cursor:pointer'>綁定並下載</button></div>" +
-        "<div id='gm-sync-msg' style='margin-top:8px;color:#9f9'></div>";
+      var s = authSession();
+      var inputStyle = "width:100%;box-sizing:border-box;border-radius:8px;border:1px solid #555;background:#111;color:#fff;padding:8px;margin-bottom:8px";
+      var btnStyle = "background:#ffd76a;color:#1a1a2e;border:none;border-radius:8px;padding:7px 14px;cursor:pointer;font-weight:bold";
+      var btnStyle2 = "background:transparent;color:#ffd76a;border:1px solid #ffd76a;border-radius:8px;padding:7px 14px;cursor:pointer";
+      if (s && s.username) {
+        panel.innerHTML = "<div style='color:#ffd76a;font-weight:bold;margin-bottom:8px'>👤 " + s.username + "</div>" +
+          "<div style='margin-bottom:10px'><small style='color:#aaa'>已登入，存檔會自動同步到雲端，換裝置登入同一帳號即可。</small></div>" +
+          "<div style='display:flex;gap:8px;flex-wrap:wrap'>" +
+          "<button id='gm-auth-up' style='" + btnStyle + "'>立即上傳</button>" +
+          "<button id='gm-auth-down' style='" + btnStyle2 + "'>重新下載</button>" +
+          "<button id='gm-auth-logout' style='" + btnStyle2 + "'>登出</button></div>" +
+          "<div id='gm-sync-msg' style='margin-top:8px;color:#9f9'></div>";
+      } else {
+        panel.innerHTML = "<div style='color:#ffd76a;font-weight:bold;margin-bottom:8px'>👤 帳號</div>" +
+          "<input id='gm-auth-user' placeholder='帳號名稱（英文/數字/底線，3-20字）' autocomplete='username' style='" + inputStyle + "'>" +
+          "<input id='gm-auth-pass' type='password' placeholder='密碼（至少 6 字元）' autocomplete='current-password' style='" + inputStyle + "'>" +
+          "<div style='display:flex;gap:8px'>" +
+          "<button id='gm-auth-login' style='" + btnStyle + "'>登入</button>" +
+          "<button id='gm-auth-register' style='" + btnStyle2 + "'>註冊新帳號</button></div>" +
+          "<div style='margin-top:8px'><small style='color:#aaa'>註冊後目前存檔會綁到帳號；換裝置登入就自動同步。密碼忘記無法找回，請記好。</small></div>" +
+          "<div id='gm-sync-msg' style='margin-top:8px;color:#9f9'></div>";
+      }
       document.body.appendChild(panel);
       var msg = panel.querySelector("#gm-sync-msg");
-      panel.querySelector("#gm-sync-gen").onclick = function () {
-        var c = "ro-" + Math.random().toString(36).slice(2, 6) + "-" + Math.random().toString(36).slice(2, 6) + "-" + Math.random().toString(36).slice(2, 6);
-        localStorage.setItem("ro-survivors.gm-sync-code.v1", c);
-        msg.textContent = "同步碼：" + c + "（記下來！）上傳中…";
-        uploadSave().then(function () { msg.textContent = "✅ 已上傳，同步碼：" + c; }).catch(function () { msg.textContent = "上傳失敗，稍後再試"; });
+      function credentials() {
+        var u = panel.querySelector("#gm-auth-user").value.trim();
+        var p = panel.querySelector("#gm-auth-pass").value;
+        if (!validUsername(u)) { msg.style.color = "#f99"; msg.textContent = "帳號名稱限英文、數字、底線，3-20 字"; return null; }
+        if (p.length < 6) { msg.style.color = "#f99"; msg.textContent = "密碼至少要 6 個字元"; return null; }
+        msg.style.color = "#9f9";
+        return { username: u, email: usernameEmail(u), password: p };
+      }
+      var loginBtn = panel.querySelector("#gm-auth-login");
+      if (loginBtn) loginBtn.onclick = function () {
+        var c = credentials(); if (!c) return;
+        msg.textContent = "登入中…";
+        authRequest("/auth/v1/token?grant_type=password", { email: c.email, password: c.password })
+          .then(function (resp) {
+            storeSession(resp, c.username); refreshBtn();
+            msg.textContent = "登入成功，同步存檔中…";
+            return fetchCloudRow();
+          })
+          .then(function (row) {
+            if (row) {
+              applyCloudRow(row);
+              msg.textContent = "✅ 已下載雲端存檔，重新整理中…";
+              setTimeout(function () { location.reload(); }, 600);
+            } else {
+              return uploadSave().then(function () { msg.textContent = "✅ 登入成功，目前存檔已上傳綁定帳號"; });
+            }
+          })
+          .catch(function (e) { msg.style.color = "#f99"; msg.textContent = friendlyAuthError(e); });
       };
-      panel.querySelector("#gm-sync-up").onclick = function () {
+      var regBtn = panel.querySelector("#gm-auth-register");
+      if (regBtn) regBtn.onclick = function () {
+        var c = credentials(); if (!c) return;
+        msg.textContent = "註冊中…";
+        authRequest("/auth/v1/signup", { email: c.email, password: c.password })
+          .then(function (resp) {
+            if (!resp.access_token) throw new Error("註冊未完成（Supabase 的 Confirm email 尚未關閉）");
+            storeSession(resp, c.username); refreshBtn();
+            msg.textContent = "註冊成功，上傳存檔中…";
+            return uploadSave();
+          })
+          .then(function () { msg.textContent = "✅ 註冊完成，存檔已綁定帳號，之後自動同步"; })
+          .catch(function (e) { msg.style.color = "#f99"; msg.textContent = friendlyAuthError(e); });
+      };
+      var upBtn = panel.querySelector("#gm-auth-up");
+      if (upBtn) upBtn.onclick = function () {
         msg.textContent = "上傳中…";
-        uploadSave().then(function () { msg.textContent = "✅ 上傳完成"; }).catch(function () { msg.textContent = "上傳失敗（先產生同步碼）"; });
+        uploadSave().then(function () { msg.textContent = "✅ 上傳完成"; })
+          .catch(function () { msg.style.color = "#f99"; msg.textContent = "上傳失敗，稍後再試"; });
       };
-      panel.querySelector("#gm-sync-down").onclick = function () {
+      var downBtn = panel.querySelector("#gm-auth-down");
+      if (downBtn) downBtn.onclick = function () {
         msg.textContent = "下載中…";
-        downloadSave().then(function () { msg.textContent = "✅ 下載完成，重新整理中…"; setTimeout(function () { location.reload(); }, 600); })
-          .catch(function () { msg.textContent = "下載失敗（雲端沒有存檔？）"; });
+        fetchCloudRow().then(function (row) {
+          if (!row) { msg.style.color = "#f99"; msg.textContent = "雲端還沒有存檔"; return; }
+          applyCloudRow(row);
+          msg.textContent = "✅ 下載完成，重新整理中…";
+          setTimeout(function () { location.reload(); }, 600);
+        }).catch(function () { msg.style.color = "#f99"; msg.textContent = "下載失敗，稍後再試"; });
       };
-      panel.querySelector("#gm-sync-bind").onclick = function () {
-        var v = panel.querySelector("#gm-sync-input").value.trim();
-        if (!v) { msg.textContent = "先輸入同步碼"; return; }
-        localStorage.setItem("ro-survivors.gm-sync-code.v1", v);
-        msg.textContent = "下載中…";
-        downloadSave().then(function () { msg.textContent = "✅ 已同步，重新整理中…"; setTimeout(function () { location.reload(); }, 600); })
-          .catch(function () { msg.textContent = "下載失敗（同步碼正確嗎？）"; });
+      var logoutBtn = panel.querySelector("#gm-auth-logout");
+      if (logoutBtn) logoutBtn.onclick = function () {
+        clearSession(); refreshBtn(); panel.remove();
       };
     };
     document.body.appendChild(btn);
-    // auto-upload every 60s and when leaving, if a code is set
-    setInterval(function () { if (syncCode()) uploadSave().catch(function () {}); }, 60000);
+    // On load with a session: pull a newer cloud save, otherwise push local progress.
+    if (authSession() && !sessionStorage.getItem("gm-auth-checked")) {
+      sessionStorage.setItem("gm-auth-checked", "1");
+      fetchCloudRow().then(function (row) {
+        var lastSync = Number(localStorage.getItem("ro-survivors.gm-sync-at.v1") || 0);
+        var lastHash = localStorage.getItem("ro-survivors.gm-sync-hash.v1") || "";
+        var cloudTime = row && row.updated_at ? Date.parse(row.updated_at) : 0;
+        if (row && cloudTime > lastSync + 5000 && (!lastHash || saveHash(collectSave()) === lastHash)) {
+          applyCloudRow(row);
+          location.reload();
+        } else {
+          uploadSave().catch(function () {});
+        }
+      }).catch(function () {});
+    }
+    // Auto-upload every 60s and when leaving, while logged in.
+    setInterval(function () { if (authSession()) uploadSave().catch(function () {}); }, 60000);
     document.addEventListener("visibilitychange", function () {
-      if (document.visibilityState === "hidden" && syncCode()) {
+      var s = authSession();
+      if (document.visibilityState === "hidden" && s && s.access_token && s.expires_at * 1000 > Date.now()) {
         fetch(SYNC_URL + "/rest/v1/saves", {
           method: "POST", keepalive: true,
-          headers: Object.assign(syncHeaders(), { "Prefer": "resolution=merge-duplicates" }),
-          body: JSON.stringify({ id: syncCode(), data: collectSave(), updated_at: new Date().toISOString() })
+          headers: Object.assign(authHeaders(s.access_token), { "Prefer": "resolution=merge-duplicates" }),
+          body: JSON.stringify({ id: s.user_id, data: collectSave(), updated_at: new Date().toISOString() })
         }).catch(function () {});
       }
     });
