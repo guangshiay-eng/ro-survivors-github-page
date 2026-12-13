@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T01:26:16.896Z",
+  "updatedAt": "2026-12-13T01:27:28.944Z",
   "expMultiplier": 1,
   "jobExpMultiplier": 1,
   "dropMultiplier": 1,
@@ -144,6 +144,20 @@
       "quality": 4,
       "createdAt": "2026-12-13T01:25:38.078Z",
       "note": "巫杖 魂咬"
+    },
+    {
+      "id": "g-mxl5z0s0-0fikbc",
+      "target": "*",
+      "type": "card",
+      "itemId": 4147,
+      "qty": 4,
+      "refine": 0,
+      "slots": 0,
+      "cardTier": 5,
+      "gearTier": 1,
+      "quality": 0,
+      "createdAt": "2026-12-13T01:27:28.944Z",
+      "note": "巴風特卡片"
     }
   ]
 }
