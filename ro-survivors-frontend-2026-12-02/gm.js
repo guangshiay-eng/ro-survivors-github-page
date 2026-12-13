@@ -136,16 +136,41 @@
   function mountLootToggle() {
     var on = localStorage.getItem("ro-survivors.gm-only-legendary.v1") === "1";
     window.__GM.onlyLegendary = on;
-    var btn = document.createElement("button");
-    btn.textContent = "只撿傳說：" + (on ? "開" : "關");
-    btn.style.cssText = "position:fixed;left:12px;bottom:52px;z-index:99998;background:rgba(26,26,46,.85);color:#ffd76a;border:1px solid #ffd76a;border-radius:999px;padding:8px 14px;font-size:13px;font-family:sans-serif;cursor:pointer";
-    btn.onclick = function () {
-      on = !on;
-      window.__GM.onlyLegendary = on;
-      localStorage.setItem("ro-survivors.gm-only-legendary.v1", on ? "1" : "0");
-      btn.textContent = "只撿傳說：" + (on ? "開" : "關");
-    };
-    document.body.appendChild(btn);
+    // Inject into the battle "自動" menu (#battle-auto-list) instead of a floating button.
+    function inject() {
+      var list = document.getElementById("battle-auto-list");
+      if (!list || list.querySelector("#gm-only-legendary-btn")) return;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "gm-only-legendary-btn";
+      btn.className = "battle-control";
+      btn.title = "只撿傳說：結算時只把傳說品質裝備放進背包，卡片照常取得";
+      btn.innerHTML = "<span class=\"battle-control-icon\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 3h12l4 6-10 12L2 9z\"/><path d=\"M2 9h20\"/><path d=\"m9 3 3 6 3-6\"/></svg></span>" +
+        "<span class=\"battle-control-label\">只撿傳說</span>" +
+        "<span class=\"battle-control-check\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12 4 4L19 6\"/></svg></span>";
+      function refresh() {
+        btn.classList.toggle("active", on);
+        btn.setAttribute("aria-pressed", String(on));
+        btn.setAttribute("aria-label", "只撿傳說：" + (on ? "開" : "關"));
+      }
+      refresh();
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        on = !on;
+        window.__GM.onlyLegendary = on;
+        localStorage.setItem("ro-survivors.gm-only-legendary.v1", on ? "1" : "0");
+        refresh();
+      });
+      ["pointerdown", "pointerup", "dblclick"].forEach(function (ev) {
+        btn.addEventListener(ev, function (e) { e.stopPropagation(); });
+      });
+      btn.addEventListener("keydown", function (e) {
+        if (e.key === " " || e.key === "Enter") e.stopPropagation();
+      });
+      list.appendChild(btn);
+    }
+    inject();
+    new MutationObserver(inject).observe(document.body, { childList: true, subtree: true });
   }
 
   // --- cloud save sync (Supabase Auth, username + password) ---
