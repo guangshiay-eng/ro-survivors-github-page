@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T04:32:27.123Z",
+  "updatedAt": "2026-12-13T04:32:39.146Z",
   "expMultiplier": 1,
   "jobExpMultiplier": 1,
   "dropMultiplier": 1,
@@ -228,6 +228,20 @@
       "quality": 0,
       "createdAt": "2026-12-13T04:32:27.123Z",
       "note": "俄塞里斯卡片"
+    },
+    {
+      "id": "g-mxlcl5gq-2hx2y7",
+      "target": "GM",
+      "type": "card",
+      "itemId": 4131,
+      "qty": 4,
+      "refine": 0,
+      "slots": 0,
+      "cardTier": 5,
+      "gearTier": 1,
+      "quality": 0,
+      "createdAt": "2026-12-13T04:32:39.146Z",
+      "note": "月夜貓卡片"
     }
   ]
 }
