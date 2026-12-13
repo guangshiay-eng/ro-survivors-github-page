@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T01:23:27.920Z",
+  "updatedAt": "2026-12-13T01:23:51.826Z",
   "expMultiplier": 1,
   "jobExpMultiplier": 1,
   "dropMultiplier": 1,
@@ -88,6 +88,20 @@
       "quality": 4,
       "createdAt": "2026-12-13T01:23:27.920Z",
       "note": "加立遜手槍"
+    },
+    {
+      "id": "g-mxl5ud8y-663nc4",
+      "target": "*",
+      "type": "gear",
+      "itemId": 1613,
+      "qty": 4,
+      "refine": 10,
+      "slots": 4,
+      "cardTier": 0,
+      "gearTier": 10,
+      "quality": 4,
+      "createdAt": "2026-12-13T01:23:51.826Z",
+      "note": "巫杖 魂咬"
     }
   ]
 }
