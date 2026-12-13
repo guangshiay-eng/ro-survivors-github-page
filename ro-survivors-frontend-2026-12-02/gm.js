@@ -269,6 +269,28 @@
       });
       var forgotBtn = document.getElementById("sp-forgot");
       if (forgotBtn) forgotBtn.onclick = null;
+      showLoginStatus();
+    }
+    function showLoginStatus() {
+      var session = authSession();
+      if (!session || !session.username) return;
+      var guestTab = document.querySelector('[data-sp-tab="guest"]');
+      if (guestTab) guestTab.textContent = session.username;
+      var pane = document.querySelector('[data-sp-pane="guest"]');
+      if (pane && !document.getElementById("gm-login-status")) {
+        var status = document.createElement("div");
+        status.id = "gm-login-status";
+        status.style.cssText = "background:#e8f5e9;border:1px solid #66bb6a;color:#2e7d32;border-radius:10px;padding:10px 12px;margin-bottom:10px;font-weight:bold;text-align:center";
+        status.textContent = "✅ 已登入：" + session.username + "（存檔自動同步中）";
+        var actions = pane.querySelector(".sp-start-actions");
+        if (actions) pane.insertBefore(status, actions); else pane.appendChild(status);
+      }
+      var leave = document.getElementById("sp-leave");
+      if (leave) {
+        leave.classList.remove("hidden");
+        leave.textContent = "登出";
+        leave.onclick = function () { clearSession(); location.reload(); };
+      }
     }
     enableForms();
     var enableTicks = 0;
