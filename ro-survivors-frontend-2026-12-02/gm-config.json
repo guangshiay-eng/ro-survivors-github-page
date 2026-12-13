@@ -1,21 +1,21 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T04:54:52.640Z",
-  "expMultiplier": 1,
-  "jobExpMultiplier": 1,
-  "dropMultiplier": 1,
-  "kafraMultiplier": 1,
+  "updatedAt": "2026-12-13T05:19:49.123Z",
+  "expMultiplier": 10,
+  "jobExpMultiplier": 10,
+  "dropMultiplier": 10,
+  "kafraMultiplier": 10,
   "refineRates": [
     100,
     100,
     100,
     100,
-    90,
-    80,
+    100,
+    100,
+    100,
+    70,
     60,
-    40,
-    30,
-    20
+    50
   ],
   "announcement": "",
   "grants": [
