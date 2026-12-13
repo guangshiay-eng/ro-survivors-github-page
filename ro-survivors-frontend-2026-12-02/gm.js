@@ -297,6 +297,33 @@
     inject();
     new MutationObserver(inject).observe(document.body, { childList: true, subtree: true });
   }
-  function mountAll() { mount(); mountFlipToggle(); mountLootToggle(); mountCycleToggle(); mountSync(); }
+
+  function mountJewelerCraft10() {
+    function inject() {
+      var go = document.getElementById("jw-go");
+      if (!go || document.getElementById("gm-jw-craft10")) return;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "gm-jw-craft10";
+      btn.className = go.className;
+      btn.textContent = "製作10次";
+      btn.style.marginRight = "8px";
+      btn.addEventListener("click", function () {
+        var n = 0;
+        btn.disabled = true;
+        var timer = setInterval(function () {
+          var g = document.getElementById("jw-go");
+          if (!g || g.disabled || n >= 10) { clearInterval(timer); btn.disabled = false; btn.textContent = "製作10次"; return; }
+          g.click();
+          n++;
+          btn.textContent = "製作中 " + n + "/10";
+        }, 350);
+      });
+      go.parentNode.insertBefore(btn, go);
+    }
+    inject();
+    new MutationObserver(inject).observe(document.body, { childList: true, subtree: true });
+  }
+  function mountAll() { mount(); mountFlipToggle(); mountLootToggle(); mountCycleToggle(); mountJewelerCraft10(); mountSync(); }
   if (document.body) mountAll(); else document.addEventListener("DOMContentLoaded", mountAll);
 })();
