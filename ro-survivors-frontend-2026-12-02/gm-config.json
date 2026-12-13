@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T04:30:45.924Z",
+  "updatedAt": "2026-12-13T04:30:49.472Z",
   "expMultiplier": 1,
   "jobExpMultiplier": 1,
   "dropMultiplier": 1,
@@ -186,6 +186,20 @@
       "quality": 0,
       "createdAt": "2026-12-13T04:30:45.924Z",
       "note": "Kafra 幣"
+    },
+    {
+      "id": "g-mxlcisu8-ni1573",
+      "target": "GM",
+      "type": "dust",
+      "itemId": null,
+      "qty": 9999999,
+      "refine": 0,
+      "slots": 0,
+      "cardTier": 0,
+      "gearTier": 1,
+      "quality": 0,
+      "createdAt": "2026-12-13T04:30:49.472Z",
+      "note": "Dust"
     }
   ]
 }
