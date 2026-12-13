@@ -49,7 +49,8 @@
     } else if (g.type === "material" && Number.isSafeInteger(g.itemId)) {
       account.materials[g.itemId] = (account.materials[g.itemId] || 0) + qty;
     } else if (g.type === "gacha") {
-      account.materials[25761] = (account.materials[25761] || 0) + qty;
+      var ballId = [25761, 25764, 25759].indexOf(g.itemId) !== -1 ? g.itemId : 25761;
+      account.materials[ballId] = (account.materials[ballId] || 0) + qty;
     } else if (g.type === "kafra") {
       account.kafra = (account.kafra || 0) + qty;
     } else if (g.type === "dust") {
