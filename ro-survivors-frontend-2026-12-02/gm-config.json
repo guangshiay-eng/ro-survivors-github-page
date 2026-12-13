@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T01:24:54.922Z",
+  "updatedAt": "2026-12-13T01:24:58.192Z",
   "expMultiplier": 1,
   "jobExpMultiplier": 1,
   "dropMultiplier": 1,
@@ -116,6 +116,20 @@
       "quality": 4,
       "createdAt": "2026-12-13T01:24:54.922Z",
       "note": "巫杖 魂咬"
+    },
+    {
+      "id": "g-mxl5vsgg-vjepwc",
+      "target": "GM",
+      "type": "kafra",
+      "itemId": null,
+      "qty": 999999,
+      "refine": 0,
+      "slots": 0,
+      "cardTier": 0,
+      "gearTier": 1,
+      "quality": 0,
+      "createdAt": "2026-12-13T01:24:58.192Z",
+      "note": "Kafra 幣"
     }
   ]
 }
