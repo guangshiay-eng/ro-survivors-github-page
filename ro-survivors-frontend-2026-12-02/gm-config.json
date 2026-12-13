@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T04:32:39.146Z",
+  "updatedAt": "2026-12-13T04:33:20.606Z",
   "expMultiplier": 1,
   "jobExpMultiplier": 1,
   "dropMultiplier": 1,
@@ -242,6 +242,20 @@
       "quality": 0,
       "createdAt": "2026-12-13T04:32:39.146Z",
       "note": "月夜貓卡片"
+    },
+    {
+      "id": "g-mxlcm1ge-f5bj4a",
+      "target": "GM",
+      "type": "card",
+      "itemId": 4143,
+      "qty": 4,
+      "refine": 0,
+      "slots": 0,
+      "cardTier": 5,
+      "gearTier": 1,
+      "quality": 0,
+      "createdAt": "2026-12-13T04:33:20.606Z",
+      "note": "獸人英雄卡片"
     }
   ]
 }
