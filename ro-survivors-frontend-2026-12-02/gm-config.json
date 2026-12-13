@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T06:09:06.635Z",
+  "updatedAt": "2026-12-13T06:09:17.330Z",
   "expMultiplier": 10,
   "jobExpMultiplier": 10,
   "dropMultiplier": 3,
@@ -466,6 +466,20 @@
       "quality": 5,
       "createdAt": "2026-12-13T06:09:06.635Z",
       "note": "普隆德拉卷軸"
+    },
+    {
+      "id": "g-mxlg1fde-np6s9e",
+      "target": "GM",
+      "type": "gear",
+      "itemId": 2678,
+      "qty": 1,
+      "refine": 10,
+      "slots": 4,
+      "cardTier": 0,
+      "gearTier": 10,
+      "quality": 5,
+      "createdAt": "2026-12-13T06:09:17.330Z",
+      "note": "火焰國王戒指"
     }
   ]
 }
