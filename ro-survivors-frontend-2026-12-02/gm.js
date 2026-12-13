@@ -115,23 +115,57 @@
       document.body.appendChild(bar);
     }
   }
-  // --- card flip animation toggle (per player) ---
+  // --- card flip animation toggle (per player, in the battle auto menu) ---
   function mountFlipToggle() {
     var off = localStorage.getItem("ro-survivors.gm-no-flip.v1") === "1";
+    window.__GM.noFlip = off;
     var style = document.createElement("style");
     style.id = "gm-no-flip-style";
-    style.textContent = ".pk-pop,.pk-slot,.pk-card:after,.pk-slot.flip .pk-pop,.pk-slot.chosen .pk-pop,.pk-slot.gone .pk-pop,.pk-head{animation:none!important}";
-    if (off) document.head.appendChild(style);
-    var btn = document.createElement("button");
-    btn.textContent = "翻牌動畫：" + (off ? "關" : "開");
-    btn.style.cssText = "position:fixed;left:12px;bottom:12px;z-index:99998;background:rgba(26,26,46,.85);color:#ffd76a;border:1px solid #ffd76a;border-radius:999px;padding:8px 14px;font-size:13px;font-family:sans-serif;cursor:pointer";
-    btn.onclick = function () {
-      off = !off;
-      localStorage.setItem("ro-survivors.gm-no-flip.v1", off ? "1" : "0");
-      if (off) document.head.appendChild(style); else style.remove();
-      btn.textContent = "翻牌動畫：" + (off ? "關" : "開");
-    };
-    document.body.appendChild(btn);
+    style.textContent =
+      "#picker,#picker *,#picker *:before,#picker *:after{animation:none!important;transition:none!important}" +
+      "#picker .pk-card:hover,#picker .pk-card:focus-visible,#picker .pk-card:active,#picker .pk-act:hover{transform:none!important}" +
+      "#picker .pk-card:after,#picker .pk-flash,#picker .dr-p{display:none!important}" +
+      "#picker .pk-slot.chosen .pk-card{filter:none!important}";
+    function applyStyle() {
+      window.__GM.noFlip = off;
+      if (off) { if (!style.isConnected) document.head.appendChild(style); }
+      else style.remove();
+    }
+    applyStyle();
+    function inject() {
+      var list = document.getElementById("battle-auto-list");
+      if (!list || list.querySelector("#gm-no-flip-btn")) return;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "gm-no-flip-btn";
+      btn.className = "battle-control";
+      btn.title = "翻牌動畫：關閉後選卡畫面完全沒有動畫，點選立即生效";
+      btn.innerHTML = "<span class=\"battle-control-icon\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"13\" height=\"16\" rx=\"2\"/><path d=\"M16 5l5 3-5 13\"/></svg></span>" +
+        "<span class=\"battle-control-label\">翻牌動畫</span>" +
+        "<span class=\"battle-control-check\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12 4 4L19 6\"/></svg></span>";
+      function refresh() {
+        btn.classList.toggle("active", !off);
+        btn.setAttribute("aria-pressed", String(!off));
+        btn.setAttribute("aria-label", "翻牌動畫：" + (off ? "關" : "開"));
+      }
+      refresh();
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        off = !off;
+        localStorage.setItem("ro-survivors.gm-no-flip.v1", off ? "1" : "0");
+        applyStyle();
+        refresh();
+      });
+      ["pointerdown", "pointerup", "dblclick"].forEach(function (ev) {
+        btn.addEventListener(ev, function (e) { e.stopPropagation(); });
+      });
+      btn.addEventListener("keydown", function (e) {
+        if (e.key === " " || e.key === "Enter") e.stopPropagation();
+      });
+      list.appendChild(btn);
+    }
+    inject();
+    new MutationObserver(inject).observe(document.body, { childList: true, subtree: true });
   }
   function mountLootToggle() {
     var on = localStorage.getItem("ro-survivors.gm-only-legendary.v1") === "1";
