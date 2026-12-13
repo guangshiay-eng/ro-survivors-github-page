@@ -140,77 +140,7 @@ export async function mountSouthGateTown({ lobby, area, camera, tileSize, name, 
   }).catch(error => { party.resume?.close(); console.warn("[party] Could not mount", error.name); }) : Promise.resolve();
   chatUI.system("歡迎來到南門入口廣場。請在小地圖標示的範圍內活動。");
   spawnVirtualPlayers();
-  const botRespawn = setInterval(() => {
-    if (disposed) { clearInterval(botRespawn); return; }
-    if (![...lobby.others.keys()].some(id => String(id).startsWith("gm-bot-"))) spawnVirtualPlayers();
-  }, 5000);
-  const makeMotion = () => {
-    const p = lobby.player;
-    const base = { x: p.x, y: p.y, at: Date.now(), seq, f: encodeFacing(p) };
-    const points = lobby.movePath?.slice(0, MAX_PATH_POINTS).map(point => ({ x: point.x, y: point.y }));
-    if (lobby.menuOpen() || document.hidden) return { ...base, type: "stop" };
-    if (points?.length && lobby.movePath.length <= MAX_PATH_POINTS) {
-      const motion = validateMotion({ ...base, type: "path", points }, area);
-      if (motion) return motion;
-    }
-    if (Math.hypot(velocity.x, velocity.y) > 0.01) return { ...base, type: "velocity", vx: velocity.x, vy: velocity.y };
-    return { ...base, type: "stop" };
-  };
-  const metadata = () => {
-    const seeking = quickParty?.presence();
-    return { v: TOWN_VERSION, map: TOWN_MAP, id, name, look: currentLook, lookSeq, motion: makeMotion(), ...(seeking ? { quick: seeking } : {}) };
-  };
-  const nativeSetAvatar = lobby.setAvatar;
-  lobby.setAvatar = (parts, nextLook, profile) => {
-    if (disposed) return;
-    nativeSetAvatar.call(lobby, parts, nextLook, profile);
-    captainUI?.refresh();
-    servicesUI?.refresh();
-    if (nextLook && JSON.stringify(nextLook) !== JSON.stringify(currentLook)) {
-      currentLook = nextLook; lookSeq++;
-      void network?.sendLook(currentLook, lookSeq).catch(() => {});
-    }
-  };
-  function setMotion(peerId, motion) {
-    const peer = remote.get(peerId);
-    if (!peer) return;
-    peer.receive(motion);
-  }
-  function addPeer(peer) {
-    lobby.others.get(peer.id)?.destroy();
-    lobby.others.delete(peer.id);
-    lobby.addOther({ id: peer.id, name: peer.name, look: peer.look, x: peer.motion.x, y: peer.motion.y, f: peer.motion.f });
-    const avatar = lobby.others.get(peer.id);
-    const choose = event => {
-      if (event.type === "keydown" && !["Enter", " "].includes(event.key)) return;
-      event.preventDefault(); event.stopPropagation();
-      lobby.openMenu({id:peer.id,name:peer.name});
-    };
-    avatar.label.classList.add("town-player-name");
-    avatar.label.setAttribute("role", "button");
-    avatar.label.setAttribute("tabindex", "0");
-    avatar.label.setAttribute("aria-label", `選擇玩家 ${peer.name}`);
-    avatar.label.dataset.peerId = peer.id;
-    avatar.label.addEventListener("click", choose);
-    avatar.label.addEventListener("keydown", choose);
-    remote.set(peer.id, createRemoteMotion(peer.motion, area));
-    avatar.update = dt => {
-      const state = remote.get(peer.id);
-      if (!state) return;
-      const position = state.step(performance.now(), dt);
-      avatar.x = position.x; avatar.y = position.y;
-      avatar.pet?.update(dt, position.x, position.y);
-      if (avatar.player) applyPeerPose(avatar.player, position, position.facing, position.dx, position.dy, dt);
-    };
-  }
-  function leave(peerId) {
-    remote.delete(peerId);
-    inspector?.forget(peerId);
-    lobby.others.get(peerId)?.destroy();
-    lobby.others.delete(peerId);
-    const bubble = lobby.bubbles.get(peerId);
-    if (bubble) { bubble.el.remove(); lobby.bubbles.delete(peerId); }
-  }
+  const botRespawn = setInterval(() => { if (disposed) { clearInterval(botRespawn); return; } if (![...lobby.others.keys()].some(id => String(id).startsWith("gm-bot-"))) spawnVirtualPlayers(); }, 5000);
   // Local virtual players wandering the plaza so the town feels alive.
   // They exist only on this device; they are not networked or synced.
   function spawnVirtualPlayers() {
@@ -280,6 +210,119 @@ export async function mountSouthGateTown({ lobby, area, camera, tileSize, name, 
         }
       };
     });
+  }
+  async function boot() {
+    const generation = ++bootGeneration;
+    ui.status("connecting");
+    const old = network; network = null;
+    await old?.close();
+    for (const peerId of [...remote.keys()]) leave(peerId);
+    ui.count(0);
+    if (disposed || generation !== bootGeneration) return;
+    try {
+      const config = await (configLoader ? configLoader() : fetch(new URL("./standalone-town-config.json", import.meta.url)).then(response => {
+        if (!response.ok) throw new Error("Configuration unavailable"); return response.json();
+      }));
+      if (disposed || generation !== bootGeneration) return;
+      if (!config.supabaseUrl?.startsWith("https://") || !config.publishableKey?.startsWith("sb_publishable_") || !/^[a-z0-9-]{1,80}$/.test(config.room)) throw new Error("Invalid town configuration");
+      rooms.connect(config);
+      chatUI.source(config.room);
+      const next = await createTownNetwork({ config, id, metadata, area, jobs, equipment, whisperIdentity, partyInvites: !!partyUI, onParty: message => partyInvites?.receive(message), onInspect: message => inspector?.receive(message), onRelayStatus:chatUI.relayStatus, onPeer: addPeer, onMotion: setMotion, onLeave: leave,
+        onLook: (peerId, nextLook) => { if (!disposed) lobby.others.get(peerId)?.setLook(nextLook); },
+        onStatus: value => { if (!disposed && generation === bootGeneration) ui.status(value); },
+        onCount: number => { if (!disposed && generation === bootGeneration) ui.count(number); },
+        onChat: message => { if (!disposed) { chatUI.message(message); if(message.origin!=="battle"&&remote.has(message.id))lobby.bubble(message.id, message.text); } },
+        onWhisper: message => { if (!disposed) chatUI.whisper(message); },
+        onEmote: (peerId, value) => { if (!disposed) lobby.showEmote(peerId, value); },
+      });
+      if (disposed || generation !== bootGeneration) { await next.close(); return; }
+      network = next;
+      motionGate.reset();
+    } catch (error) {
+      if (disposed || generation !== bootGeneration) return;
+      ui.status("error"); chatUI.system("無法加入廣場，請按「重新連線」再試一次。");
+      console.warn("[south-gate] Could not connect", error.name);
+    }
+  }
+  lobby.sendPosition = dt => {
+    if (disposed) return;
+    const p = lobby.player, duration = Math.max(0.001, dt);
+    velocity = { x: (p.x - previous.x) / duration, y: (p.y - previous.y) / duration };
+    const speed = Math.hypot(velocity.x, velocity.y);
+    if (speed > area.speed) { velocity.x *= area.speed / speed; velocity.y *= area.speed / speed; }
+    previous = { x: p.x, y: p.y };
+    frameMotion = makeMotion();
+    if (network?.online && motionGate.shouldSend(frameMotion)) {
+      seq++; frameMotion.seq = seq;
+      void network.sendMotion(frameMotion).catch(() => {});
+    }
+  };
+  const makeMotion = () => {
+    const p = lobby.player;
+    const base = { x: p.x, y: p.y, at: Date.now(), seq, f: encodeFacing(p) };
+    const points = lobby.movePath?.slice(0, MAX_PATH_POINTS).map(point => ({ x: point.x, y: point.y }));
+    if (lobby.menuOpen() || document.hidden) return { ...base, type: "stop" };
+    if (points?.length && lobby.movePath.length <= MAX_PATH_POINTS) {
+      const motion = validateMotion({ ...base, type: "path", points }, area);
+      if (motion) return motion;
+    }
+    if (Math.hypot(velocity.x, velocity.y) > 0.01) return { ...base, type: "velocity", vx: velocity.x, vy: velocity.y };
+    return { ...base, type: "stop" };
+  };
+  const metadata = () => {
+    const seeking = quickParty?.presence();
+    return { v: TOWN_VERSION, map: TOWN_MAP, id, name, look: currentLook, lookSeq, motion: makeMotion(), ...(seeking ? { quick: seeking } : {}) };
+  };
+  const nativeSetAvatar = lobby.setAvatar;
+  lobby.setAvatar = (parts, nextLook, profile) => {
+    if (disposed) return;
+    nativeSetAvatar.call(lobby, parts, nextLook, profile);
+    captainUI?.refresh();
+    servicesUI?.refresh();
+    if (nextLook && JSON.stringify(nextLook) !== JSON.stringify(currentLook)) {
+      currentLook = nextLook; lookSeq++;
+      void network?.sendLook(currentLook, lookSeq).catch(() => {});
+    }
+  };
+  function setMotion(peerId, motion) {
+    const peer = remote.get(peerId);
+    if (!peer) return;
+    peer.receive(motion);
+  }
+  function addPeer(peer) {
+    lobby.others.get(peer.id)?.destroy();
+    lobby.others.delete(peer.id);
+    lobby.addOther({ id: peer.id, name: peer.name, look: peer.look, x: peer.motion.x, y: peer.motion.y, f: peer.motion.f });
+    const avatar = lobby.others.get(peer.id);
+    const choose = event => {
+      if (event.type === "keydown" && !["Enter", " "].includes(event.key)) return;
+      event.preventDefault(); event.stopPropagation();
+      lobby.openMenu({id:peer.id,name:peer.name});
+    };
+    avatar.label.classList.add("town-player-name");
+    avatar.label.setAttribute("role", "button");
+    avatar.label.setAttribute("tabindex", "0");
+    avatar.label.setAttribute("aria-label", `選擇玩家 ${peer.name}`);
+    avatar.label.dataset.peerId = peer.id;
+    avatar.label.addEventListener("click", choose);
+    avatar.label.addEventListener("keydown", choose);
+    remote.set(peer.id, createRemoteMotion(peer.motion, area));
+    avatar.update = dt => {
+      const state = remote.get(peer.id);
+      if (!state) return;
+      const position = state.step(performance.now(), dt);
+      avatar.x = position.x; avatar.y = position.y;
+      avatar.pet?.update(dt, position.x, position.y);
+      if (avatar.player) applyPeerPose(avatar.player, position, position.facing, position.dx, position.dy, dt);
+    };
+  }
+  function leave(peerId) {
+    remote.delete(peerId);
+    inspector?.forget(peerId);
+    lobby.others.get(peerId)?.destroy();
+    lobby.others.delete(peerId);
+    const bubble = lobby.bubbles.get(peerId);
+    if (bubble) { bubble.el.remove(); lobby.bubbles.delete(peerId); }
   }
   async function boot() {
     const generation = ++bootGeneration;
