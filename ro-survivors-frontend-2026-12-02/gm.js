@@ -101,5 +101,24 @@
       document.body.appendChild(bar);
     }
   }
-  if (document.body) mount(); else document.addEventListener("DOMContentLoaded", mount);
+  // --- card flip animation toggle (per player) ---
+  function mountFlipToggle() {
+    var off = localStorage.getItem("ro-survivors.gm-no-flip.v1") === "1";
+    var style = document.createElement("style");
+    style.id = "gm-no-flip-style";
+    style.textContent = ".pk-pop,.pk-slot,.pk-card:after,.pk-slot.flip .pk-pop,.pk-slot.chosen .pk-pop,.pk-slot.gone .pk-pop,.pk-head{animation:none!important}";
+    if (off) document.head.appendChild(style);
+    var btn = document.createElement("button");
+    btn.textContent = "翻牌動畫：" + (off ? "關" : "開");
+    btn.style.cssText = "position:fixed;left:12px;bottom:12px;z-index:99998;background:rgba(26,26,46,.85);color:#ffd76a;border:1px solid #ffd76a;border-radius:999px;padding:8px 14px;font-size:13px;font-family:sans-serif;cursor:pointer";
+    btn.onclick = function () {
+      off = !off;
+      localStorage.setItem("ro-survivors.gm-no-flip.v1", off ? "1" : "0");
+      if (off) document.head.appendChild(style); else style.remove();
+      btn.textContent = "翻牌動畫：" + (off ? "關" : "開");
+    };
+    document.body.appendChild(btn);
+  }
+  function mountAll() { mount(); mountFlipToggle(); }
+  if (document.body) mountAll(); else document.addEventListener("DOMContentLoaded", mountAll);
 })();
