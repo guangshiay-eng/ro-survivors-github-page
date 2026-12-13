@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T06:08:54.708Z",
+  "updatedAt": "2026-12-13T06:09:06.635Z",
   "expMultiplier": 10,
   "jobExpMultiplier": 10,
   "dropMultiplier": 3,
@@ -452,6 +452,20 @@
       "quality": 5,
       "createdAt": "2026-12-13T06:08:54.708Z",
       "note": "防水長靴"
+    },
+    {
+      "id": "g-mxlg174b-556rkc",
+      "target": "GM",
+      "type": "gear",
+      "itemId": 22847,
+      "qty": 1,
+      "refine": 10,
+      "slots": 4,
+      "cardTier": 0,
+      "gearTier": 10,
+      "quality": 5,
+      "createdAt": "2026-12-13T06:09:06.635Z",
+      "note": "普隆德拉卷軸"
     }
   ]
 }
