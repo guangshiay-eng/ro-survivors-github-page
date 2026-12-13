@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T06:33:00.621Z",
+  "updatedAt": "2026-12-13T06:41:58.393Z",
   "expMultiplier": 10,
   "jobExpMultiplier": 10,
   "dropMultiplier": 3,
@@ -494,6 +494,20 @@
       "quality": 0,
       "createdAt": "2026-12-13T06:33:00.621Z",
       "note": "節慶扭蛋"
+    },
+    {
+      "id": "g-mxlh7gjd-pcdjzu",
+      "target": "GM",
+      "type": "gacha",
+      "itemId": 25759,
+      "qty": 100,
+      "refine": 0,
+      "slots": 0,
+      "cardTier": 0,
+      "gearTier": 1,
+      "quality": 0,
+      "createdAt": "2026-12-13T06:41:58.393Z",
+      "note": "蛇王扭蛋"
     }
   ]
 }
