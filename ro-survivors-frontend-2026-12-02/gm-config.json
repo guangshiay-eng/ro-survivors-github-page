@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T04:53:43.148Z",
+  "updatedAt": "2026-12-13T04:53:49.401Z",
   "expMultiplier": 1,
   "jobExpMultiplier": 1,
   "dropMultiplier": 1,
@@ -298,6 +298,20 @@
       "quality": 4,
       "createdAt": "2026-12-13T04:53:43.148Z",
       "note": "火焰國王戒指"
+    },
+    {
+      "id": "g-mxldcdll-orfhpd",
+      "target": "GM",
+      "type": "gear",
+      "itemId": 2679,
+      "qty": 1,
+      "refine": 10,
+      "slots": 4,
+      "cardTier": 0,
+      "gearTier": 10,
+      "quality": 4,
+      "createdAt": "2026-12-13T04:53:49.401Z",
+      "note": "共鳴戒指"
     }
   ]
 }
