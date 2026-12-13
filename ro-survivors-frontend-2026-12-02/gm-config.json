@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T04:54:39.435Z",
+  "updatedAt": "2026-12-13T04:54:52.640Z",
   "expMultiplier": 1,
   "jobExpMultiplier": 1,
   "dropMultiplier": 1,
@@ -354,6 +354,20 @@
       "quality": 4,
       "createdAt": "2026-12-13T04:54:39.435Z",
       "note": "天使髮圈"
+    },
+    {
+      "id": "g-mxlddqe8-znulr8",
+      "target": "GM",
+      "type": "gear",
+      "itemId": 2201,
+      "qty": 1,
+      "refine": 10,
+      "slots": 4,
+      "cardTier": 0,
+      "gearTier": 10,
+      "quality": 4,
+      "createdAt": "2026-12-13T04:54:52.640Z",
+      "note": "太陽眼鏡"
     }
   ]
 }
