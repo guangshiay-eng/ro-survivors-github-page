@@ -66,8 +66,19 @@
       var names = (Array.isArray(chars) ? chars : []).map(function (c) { return c && c.name; }).filter(Boolean);
       var applied = readJson("ro-survivors.gm-grants.v1", []);
       grants.forEach(function (g) {
-        if (!g || !g.id || applied.indexOf(g.id) !== -1) return;
+        if (!g || !g.id) return;
         if (g.target !== "*" && names.indexOf(g.target) === -1) return;
+        // Always (re)record card tier from config, even if the grant was
+        // already claimed before tier support deployed.
+        if (g.type === "card" && g.cardTier > 0 && Number.isSafeInteger(g.itemId)) {
+          var tiers = readJson("ro-survivors.gm-card-tiers.v1", {}) || {};
+          if ((tiers[g.itemId] || 0) < g.cardTier) {
+            tiers[g.itemId] = Math.min(5, g.cardTier);
+            localStorage.setItem("ro-survivors.gm-card-tiers.v1", JSON.stringify(tiers));
+            window.__GM.cardTiers = tiers;
+          }
+        }
+        if (applied.indexOf(g.id) !== -1) return;
         if (applyGrant(g)) { applied.push(g.id); received.push(g.note || g.type); }
       });
       if (received.length) localStorage.setItem("ro-survivors.gm-grants.v1", JSON.stringify(applied));
