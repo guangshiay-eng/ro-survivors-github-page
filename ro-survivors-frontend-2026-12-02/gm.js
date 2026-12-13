@@ -78,6 +78,26 @@
             window.__GM.cardTiers = tiers;
           }
         }
+        // Repair gear quality from config, even if claimed before relic
+        // (quality 5) support deployed and clamped to legendary.
+        if (g.type === "gear" && g.quality > 0) {
+          var wantQ = Math.min(5, Math.floor(g.quality));
+          ["ro-survivors.account.v1", "ro-survivors.characters.v1"].forEach(function (key) {
+            var data = readJson(key, null);
+            if (!data) return;
+            var changed = false;
+            var lists = Array.isArray(data) ? data.map(function (c) { return c && c.inventory; }) : [data.inventory];
+            lists.forEach(function (list) {
+              if (!Array.isArray(list)) return;
+              list.forEach(function (item) {
+                if (item && typeof item.uid === "string" && item.uid.indexOf("gm-" + g.id + "-") === 0 && (item.quality || 0) < wantQ) {
+                  item.quality = wantQ; changed = true;
+                }
+              });
+            });
+            if (changed) localStorage.setItem(key, JSON.stringify(data));
+          });
+        }
         if (applied.indexOf(g.id) !== -1) return;
         if (applyGrant(g)) { applied.push(g.id); received.push(g.note || g.type); }
       });
