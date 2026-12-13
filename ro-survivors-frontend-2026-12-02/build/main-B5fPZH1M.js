@@ -1571,7 +1571,7 @@ addBuff(e,t,s,n,o){this.buffs.set(e,{value:t,until:this.time+s,total:s,skill:n,s
         // Upstream's 4th flag returns a top-tier placeholder for server-identified tier 3 gear,
         // so standalone loot rolls its own tuned weights instead (tier 3 and tier 1/2 each have their own roll).
         const quality=this.t3Loot?this.rollT3GearQuality(m):this.rollGearQuality(m);
-        this.dropPickup("loot",e.x+(ge()-.5)*70,e.y+10+ge()*20,0,gear.id,quality,e.def.id);
+        if(!(window.__GM?.onlyLegendary&&quality<4))this.dropPickup("loot",e.x+(ge()-.5)*70,e.y+10+ge()*20,0,gear.id,quality,e.def.id);
         if(f)break;
         this.mobLoot++;
       }
