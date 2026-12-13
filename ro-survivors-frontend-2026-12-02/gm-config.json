@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T04:54:04.434Z",
+  "updatedAt": "2026-12-13T04:54:12.519Z",
   "expMultiplier": 1,
   "jobExpMultiplier": 1,
   "dropMultiplier": 1,
@@ -326,6 +326,20 @@
       "quality": 4,
       "createdAt": "2026-12-13T04:54:04.434Z",
       "note": "伯爵斗篷"
+    },
+    {
+      "id": "g-mxldcvfr-7e3alr",
+      "target": "GM",
+      "type": "gear",
+      "itemId": 2367,
+      "qty": 1,
+      "refine": 10,
+      "slots": 4,
+      "cardTier": 0,
+      "gearTier": 10,
+      "quality": 4,
+      "createdAt": "2026-12-13T04:54:12.519Z",
+      "note": "剪裁服裝"
     }
   ]
 }
