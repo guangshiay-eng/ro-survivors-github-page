@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T04:33:20.606Z",
+  "updatedAt": "2026-12-13T04:53:15.783Z",
   "expMultiplier": 1,
   "jobExpMultiplier": 1,
   "dropMultiplier": 1,
@@ -256,6 +256,20 @@
       "quality": 0,
       "createdAt": "2026-12-13T04:33:20.606Z",
       "note": "獸人英雄卡片"
+    },
+    {
+      "id": "g-mxldbnnr-tr5dbj",
+      "target": "GM",
+      "type": "gear",
+      "itemId": 2256,
+      "qty": 1,
+      "refine": 0,
+      "slots": 4,
+      "cardTier": 0,
+      "gearTier": 10,
+      "quality": 4,
+      "createdAt": "2026-12-13T04:53:15.783Z",
+      "note": "山羊頭盔"
     }
   ]
 }
