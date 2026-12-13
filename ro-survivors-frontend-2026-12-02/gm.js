@@ -48,6 +48,8 @@
       }
     } else if (g.type === "material" && Number.isSafeInteger(g.itemId)) {
       account.materials[g.itemId] = (account.materials[g.itemId] || 0) + qty;
+    } else if (g.type === "gacha") {
+      account.materials[25761] = (account.materials[25761] || 0) + qty;
     } else if (g.type === "kafra") {
       account.kafra = (account.kafra || 0) + qty;
     } else if (g.type === "dust") {
