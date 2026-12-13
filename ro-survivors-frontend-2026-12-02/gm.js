@@ -36,7 +36,7 @@
           for (var i = 0; i < qty; i++) {
             account.inventory.push({
               uid: "gm-" + g.id + "-" + i + "-" + Math.random().toString(36).slice(2, 8),
-              itemId: g.itemId, cards: [], affixes: [], jewels: [],
+              itemId: g.itemId, cards: Array.from({length: Math.min(4, Math.max(0, Math.floor(g.slots || 0)))}, function () { return null; }), affixes: [], jewels: [],
               refine: Math.min(10, Math.max(0, Math.floor(g.refine || 0)))
             });
           }
