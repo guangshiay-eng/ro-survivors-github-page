@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T01:22:54.173Z",
+  "updatedAt": "2026-12-13T01:23:27.920Z",
   "expMultiplier": 1,
   "jobExpMultiplier": 1,
   "dropMultiplier": 1,
@@ -74,6 +74,20 @@
       "quality": 0,
       "createdAt": "2026-12-13T01:22:54.173Z",
       "note": "巴風特卡片"
+    },
+    {
+      "id": "g-mxl5tusw-ppq7gt",
+      "target": "*",
+      "type": "gear",
+      "itemId": 13104,
+      "qty": 4,
+      "refine": 10,
+      "slots": 4,
+      "cardTier": 0,
+      "gearTier": 10,
+      "quality": 4,
+      "createdAt": "2026-12-13T01:23:27.920Z",
+      "note": "加立遜手槍"
     }
   ]
 }
