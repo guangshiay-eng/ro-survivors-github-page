@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-13T00:34:00.000Z",
+  "expMultiplier": 1,
+  "jobExpMultiplier": 1,
+  "dropMultiplier": 1,
+  "kafraMultiplier": 1,
+  "refineRates": [100, 100, 100, 100, 90, 80, 60, 40, 30, 20],
+  "announcement": ""
+}
