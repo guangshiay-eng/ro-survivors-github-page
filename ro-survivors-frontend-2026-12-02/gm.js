@@ -250,11 +250,44 @@
     if (soon) soon.classList.add("hidden");
     var reg = document.getElementById("sp-register");
     var login = document.getElementById("sp-login");
+    // Standalone mode disables the account forms and shows a "coming soon" note;
+    // keep them enabled for our Supabase-backed account system.
+    var style = document.createElement("style");
+    style.textContent = ".sp-soon{display:none!important}";
+    document.head.appendChild(style);
+    function enableForms() {
+      [reg, login].forEach(function (form) {
+        if (!form) return;
+        form.onsubmit = null;
+        var fs = form.querySelector("fieldset");
+        if (fs) fs.disabled = false;
+        form.querySelectorAll("input,button").forEach(function (el) {
+          if (el.name === "questions") return;
+          if (el.type === "submit" && form.dataset.gmBusy === "1") return;
+          el.disabled = false;
+        });
+      });
+      var forgotBtn = document.getElementById("sp-forgot");
+      if (forgotBtn) forgotBtn.onclick = null;
+    }
+    enableForms();
+    var enableTicks = 0;
+    var enableTimer = setInterval(function () {
+      enableForms();
+      if (++enableTicks > 120) clearInterval(enableTimer);
+    }, 500);
+    document.addEventListener("click", function (e) {
+      if (e.target && e.target.closest && e.target.closest("[data-sp-tab]")) {
+        setTimeout(enableForms, 0);
+        setTimeout(enableForms, 300);
+      }
+    }, true);
     function setMsg(form, text, ok) {
       var el = form.querySelector(".sp-error");
       if (el) { el.textContent = text; el.style.color = ok ? "#2e7d32" : ""; }
     }
     function setBusy(form, busy) {
+      form.dataset.gmBusy = busy ? "1" : "";
       var b = form.querySelector("button[type=submit]");
       if (b) b.disabled = busy;
     }
