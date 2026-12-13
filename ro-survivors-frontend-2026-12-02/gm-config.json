@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T04:31:09.122Z",
+  "updatedAt": "2026-12-13T04:32:27.123Z",
   "expMultiplier": 1,
   "jobExpMultiplier": 1,
   "dropMultiplier": 1,
@@ -214,6 +214,20 @@
       "quality": 4,
       "createdAt": "2026-12-13T04:31:09.122Z",
       "note": "聖耀之盾"
+    },
+    {
+      "id": "g-mxlckw6r-71s0uh",
+      "target": "GM",
+      "type": "card",
+      "itemId": 4144,
+      "qty": 4,
+      "refine": 0,
+      "slots": 0,
+      "cardTier": 5,
+      "gearTier": 1,
+      "quality": 0,
+      "createdAt": "2026-12-13T04:32:27.123Z",
+      "note": "俄塞里斯卡片"
     }
   ]
 }
