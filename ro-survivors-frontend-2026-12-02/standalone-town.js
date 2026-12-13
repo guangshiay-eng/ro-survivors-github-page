@@ -201,20 +201,19 @@ export async function mountSouthGateTown({ lobby, area, camera, tileSize, name, 
   // Local virtual players wandering the plaza so the town feels alive.
   // They exist only on this device; they are not networked or synced.
   function spawnVirtualPlayers() {
-    const bots = [
-      { name: "阿哲", job: "swordsman", gender: "m", hair: 2, hairColor: 1, cloth: 0 },
-      { name: "小芬", job: "acolyte", gender: "f", hair: 4, hairColor: 0, cloth: 1 },
-      { name: "夜貓子", job: "thief", gender: "m", hair: 6, hairColor: 3, cloth: 2 },
-      { name: "奶茶半糖", job: "mage", gender: "f", hair: 8, hairColor: 4, cloth: 0 },
-      { name: "路過的騎士", job: "knight", gender: "m", hair: 1, hairColor: 2, cloth: 1 },
-      { name: "補師小安", job: "priest", gender: "f", hair: 12, hairColor: 5, cloth: 2 },
-      { name: "獵人阿凱", job: "archer", gender: "m", hair: 3, hairColor: 0, cloth: 3 },
-      { name: "法師星塵", job: "mage", gender: "m", hair: 9, hairColor: 4, cloth: 1 },
-      { name: "鐵匠大叔", job: "merchant", gender: "m", hair: 5, hairColor: 1, cloth: 0 },
-      { name: "吟遊詩人", job: "bard", gender: "m", hair: 11, hairColor: 2, cloth: 2 },
-      { name: "舞孃小舞", job: "dancer", gender: "f", hair: 14, hairColor: 3, cloth: 1 },
-      { name: "十字軍小光", job: "crusader", gender: "f", hair: 7, hairColor: 5, cloth: 3 },
+    const botNames = ["阿哲", "小芬", "夜貓子", "奶茶半糖", "路過的騎士", "補師小安", "獵人阿凱", "法師星塵", "鐵匠大叔", "吟遊詩人", "舞孃小舞", "十字軍小光", "劍心", "影子刺客", "小月", "大熊", "阿亮", "珊珊", "老王", "小玉", "風行者", "火球法師", "冰霜女王", "雷電俠", "阿國", "美美", "小強", "阿花", "戰神呂布", "射手座", "聖光騎士", "暗影行者", "小草", "阿明", "玲玲", "大頭", "小飛", "阿珍", "勇者無懼", "魔法少女", "弓箭手小林", "治療師", "坦克大哥", "輸出機器", "划水王", "歐皇本皇", "非洲酋長", "肝帝", "鹹魚翻身", "路人甲"];
+    const jobCycle = [
+      { job: "swordsman", gender: "m" }, { job: "acolyte", gender: "f" },
+      { job: "thief", gender: "m" }, { job: "mage", gender: "f" },
+      { job: "knight", gender: "m" }, { job: "priest", gender: "f" },
+      { job: "archer", gender: "m" }, { job: "merchant", gender: "m" },
+      { job: "bard", gender: "m" }, { job: "dancer", gender: "f" },
+      { job: "crusader", gender: "f" }, { job: "mage", gender: "m" },
     ];
+    const bots = botNames.map((name, i) => {
+      const base = jobCycle[i % jobCycle.length];
+      return { name, job: base.job, gender: base.gender, hair: (i * 3 + 1) % 18, hairColor: i % 6, cloth: i % 4 };
+    });
     const phrases = ["有人要組隊嗎？", "今天南門好熱鬧", "剛打完一場，休息一下", "賣卡片喔～", "這裡風景不錯", "等等去打王", "補師求組", "有人看到我的寵物嗎？", "精練又爆了…", "新來的嗎？歡迎！"];
     const cell = area.cellSize;
     const randomPoint = () => {
@@ -237,7 +236,7 @@ export async function mountSouthGateTown({ lobby, area, camera, tileSize, name, 
       avatar.label.classList.add("town-player-name");
       let target = randomPoint();
       let pauseUntil = performance.now() + Math.random() * 3000;
-      let nextPhrase = performance.now() + 15000 + Math.random() * 45000;
+      let nextPhrase = performance.now() + 30000 + Math.random() * 120000;
       avatar.update = dt => {
         if (disposed) return;
         const now = performance.now();
@@ -260,8 +259,8 @@ export async function mountSouthGateTown({ lobby, area, camera, tileSize, name, 
         avatar.pet?.update(dt, avatar.x, avatar.y);
         if (avatar.player) applyPeerPose(avatar.player, { x: avatar.x, y: avatar.y }, facing, dx, dy, dt);
         if (now >= nextPhrase) {
-          nextPhrase = now + 30000 + Math.random() * 60000;
-          if (Math.random() < 0.6) lobby.bubble?.(id, phrases[Math.floor(Math.random() * phrases.length)]);
+          nextPhrase = now + 90000 + Math.random() * 180000;
+          if (Math.random() < 0.4) lobby.bubble?.(id, phrases[Math.floor(Math.random() * phrases.length)]);
         }
       };
     });
