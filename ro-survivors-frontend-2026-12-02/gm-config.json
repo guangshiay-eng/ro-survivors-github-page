@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T04:53:15.783Z",
+  "updatedAt": "2026-12-13T04:53:30.132Z",
   "expMultiplier": 1,
   "jobExpMultiplier": 1,
   "dropMultiplier": 1,
@@ -270,6 +270,20 @@
       "quality": 4,
       "createdAt": "2026-12-13T04:53:15.783Z",
       "note": "山羊頭盔"
+    },
+    {
+      "id": "g-mxldbyqc-q4o6wl",
+      "target": "GM",
+      "type": "gear",
+      "itemId": 2424,
+      "qty": 1,
+      "refine": 10,
+      "slots": 4,
+      "cardTier": 0,
+      "gearTier": 10,
+      "quality": 4,
+      "createdAt": "2026-12-13T04:53:30.132Z",
+      "note": "防水長靴"
     }
   ]
 }
