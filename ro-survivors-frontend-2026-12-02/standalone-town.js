@@ -130,6 +130,7 @@ export async function mountSouthGateTown({ lobby, area, camera, tileSize, name, 
     else if (!disposed && controller?.room && party.resume) chatUI.system("戰鬥結束，隊伍仍保留。全員準備後，隊長可以再次出發；不想繼續可在組隊視窗離開隊伍。");
   }).catch(error => { party.resume?.close(); console.warn("[party] Could not mount", error.name); }) : Promise.resolve();
   chatUI.system("歡迎來到南門入口廣場。請在小地圖標示的範圍內活動。");
+  spawnVirtualPlayers();
   const makeMotion = () => {
     const p = lobby.player;
     const base = { x: p.x, y: p.y, at: Date.now(), seq, f: encodeFacing(p) };
@@ -196,6 +197,74 @@ export async function mountSouthGateTown({ lobby, area, camera, tileSize, name, 
     lobby.others.delete(peerId);
     const bubble = lobby.bubbles.get(peerId);
     if (bubble) { bubble.el.remove(); lobby.bubbles.delete(peerId); }
+  }
+  // Local virtual players wandering the plaza so the town feels alive.
+  // They exist only on this device; they are not networked or synced.
+  function spawnVirtualPlayers() {
+    const bots = [
+      { name: "阿哲", job: "swordsman", gender: "m", hair: 2, hairColor: 1, cloth: 0 },
+      { name: "小芬", job: "acolyte", gender: "f", hair: 4, hairColor: 0, cloth: 1 },
+      { name: "夜貓子", job: "thief", gender: "m", hair: 6, hairColor: 3, cloth: 2 },
+      { name: "奶茶半糖", job: "mage", gender: "f", hair: 8, hairColor: 4, cloth: 0 },
+      { name: "路過的騎士", job: "knight", gender: "m", hair: 1, hairColor: 2, cloth: 1 },
+      { name: "補師小安", job: "priest", gender: "f", hair: 12, hairColor: 5, cloth: 2 },
+      { name: "獵人阿凱", job: "archer", gender: "m", hair: 3, hairColor: 0, cloth: 3 },
+      { name: "法師星塵", job: "mage", gender: "m", hair: 9, hairColor: 4, cloth: 1 },
+      { name: "鐵匠大叔", job: "merchant", gender: "m", hair: 5, hairColor: 1, cloth: 0 },
+      { name: "吟遊詩人", job: "bard", gender: "m", hair: 11, hairColor: 2, cloth: 2 },
+      { name: "舞孃小舞", job: "dancer", gender: "f", hair: 14, hairColor: 3, cloth: 1 },
+      { name: "十字軍小光", job: "crusader", gender: "f", hair: 7, hairColor: 5, cloth: 3 },
+    ];
+    const phrases = ["有人要組隊嗎？", "今天南門好熱鬧", "剛打完一場，休息一下", "賣卡片喔～", "這裡風景不錯", "等等去打王", "補師求組", "有人看到我的寵物嗎？", "精練又爆了…", "新來的嗎？歡迎！"];
+    const cell = area.cellSize;
+    const randomPoint = () => {
+      for (let tries = 0; tries < 40; tries++) {
+        const x = (area.bounds.x0 + Math.random() * (area.bounds.x1 - area.bounds.x0)) * cell;
+        const y = (area.bounds.y0 + Math.random() * (area.bounds.y1 - area.bounds.y0)) * cell;
+        if (area.contains(x, y)) return { x, y };
+      }
+      return { x: area.spawn.x, y: area.spawn.y };
+    };
+    bots.forEach((bot, index) => {
+      const id = `gm-bot-${index + 1}`;
+      const start = randomPoint();
+      lobby.addOther({
+        id, name: bot.name, x: start.x, y: start.y, f: 0,
+        look: { job: jobs?.has(bot.job) ? bot.job : (look?.job ?? "novice"), gender: bot.gender, hair: bot.hair, hairColor: bot.hairColor, cloth: bot.cloth, equip: {} },
+      });
+      const avatar = lobby.others.get(id);
+      if (!avatar) return;
+      avatar.label.classList.add("town-player-name");
+      let target = randomPoint();
+      let pauseUntil = performance.now() + Math.random() * 3000;
+      let nextPhrase = performance.now() + 15000 + Math.random() * 45000;
+      avatar.update = dt => {
+        if (disposed) return;
+        const now = performance.now();
+        let dx = 0, dy = 0;
+        if (now >= pauseUntil) {
+          const vx = target.x - avatar.x, vy = target.y - avatar.y;
+          const dist = Math.hypot(vx, vy);
+          if (dist < cell * 0.6) {
+            target = randomPoint();
+            pauseUntil = now + 1000 + Math.random() * 4000;
+          } else {
+            const step = Math.min(dist, area.speed * 0.42 * dt);
+            const next = area.resolve(avatar.x, avatar.y, avatar.x + vx / dist * step, avatar.y + vy / dist * step);
+            dx = next.x - avatar.x; dy = next.y - avatar.y;
+            if (Math.hypot(dx, dy) < 0.01) { target = randomPoint(); pauseUntil = now + 500; }
+            avatar.x = next.x; avatar.y = next.y;
+          }
+        }
+        const facing = Math.round(Math.atan2(dy, dx) / (Math.PI * 2) * 256) & 255;
+        avatar.pet?.update(dt, avatar.x, avatar.y);
+        if (avatar.player) applyPeerPose(avatar.player, { x: avatar.x, y: avatar.y }, facing, dx, dy, dt);
+        if (now >= nextPhrase) {
+          nextPhrase = now + 30000 + Math.random() * 60000;
+          if (Math.random() < 0.6) lobby.bubble?.(id, phrases[Math.floor(Math.random() * phrases.length)]);
+        }
+      };
+    });
   }
   async function boot() {
     const generation = ++bootGeneration;
