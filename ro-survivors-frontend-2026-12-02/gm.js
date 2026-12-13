@@ -133,6 +133,20 @@
     };
     document.body.appendChild(btn);
   }
-  function mountAll() { mount(); mountFlipToggle(); }
+  function mountLootToggle() {
+    var on = localStorage.getItem("ro-survivors.gm-only-legendary.v1") === "1";
+    window.__GM.onlyLegendary = on;
+    var btn = document.createElement("button");
+    btn.textContent = "只撿傳說：" + (on ? "開" : "關");
+    btn.style.cssText = "position:fixed;left:12px;bottom:52px;z-index:99998;background:rgba(26,26,46,.85);color:#ffd76a;border:1px solid #ffd76a;border-radius:999px;padding:8px 14px;font-size:13px;font-family:sans-serif;cursor:pointer";
+    btn.onclick = function () {
+      on = !on;
+      window.__GM.onlyLegendary = on;
+      localStorage.setItem("ro-survivors.gm-only-legendary.v1", on ? "1" : "0");
+      btn.textContent = "只撿傳說：" + (on ? "開" : "關");
+    };
+    document.body.appendChild(btn);
+  }
+  function mountAll() { mount(); mountFlipToggle(); mountLootToggle(); }
   if (document.body) mountAll(); else document.addEventListener("DOMContentLoaded", mountAll);
 })();
