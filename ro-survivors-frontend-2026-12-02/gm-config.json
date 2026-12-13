@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T01:14:16.277Z",
+  "updatedAt": "2026-12-13T01:22:54.173Z",
   "expMultiplier": 1,
   "jobExpMultiplier": 1,
   "dropMultiplier": 1,
@@ -28,6 +28,8 @@
       "refine": 0,
       "slots": 0,
       "cardTier": 0,
+      "gearTier": 1,
+      "quality": 0,
       "createdAt": "2026-12-13T01:00:54.503Z",
       "note": "巴風特卡片"
     },
@@ -40,6 +42,8 @@
       "refine": 0,
       "slots": 0,
       "cardTier": 5,
+      "gearTier": 1,
+      "quality": 0,
       "createdAt": "2026-12-13T01:13:30.654Z",
       "note": "巴風特卡片"
     },
@@ -52,7 +56,23 @@
       "refine": 0,
       "slots": 0,
       "cardTier": 5,
+      "gearTier": 1,
+      "quality": 0,
       "createdAt": "2026-12-13T01:14:16.277Z",
+      "note": "巴風特卡片"
+    },
+    {
+      "id": "g-mxl5t4rh-uhfosk",
+      "target": "*",
+      "type": "card",
+      "itemId": 4147,
+      "qty": 4,
+      "refine": 0,
+      "slots": 0,
+      "cardTier": 5,
+      "gearTier": 1,
+      "quality": 0,
+      "createdAt": "2026-12-13T01:22:54.173Z",
       "note": "巴風特卡片"
     }
   ]
