@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T01:23:51.826Z",
+  "updatedAt": "2026-12-13T01:24:54.922Z",
   "expMultiplier": 1,
   "jobExpMultiplier": 1,
   "dropMultiplier": 1,
@@ -101,6 +101,20 @@
       "gearTier": 10,
       "quality": 4,
       "createdAt": "2026-12-13T01:23:51.826Z",
+      "note": "巫杖 魂咬"
+    },
+    {
+      "id": "g-mxl5vpxm-ghwyhg",
+      "target": "GM",
+      "type": "gear",
+      "itemId": 1613,
+      "qty": 4,
+      "refine": 9,
+      "slots": 4,
+      "cardTier": 0,
+      "gearTier": 10,
+      "quality": 4,
+      "createdAt": "2026-12-13T01:24:54.922Z",
       "note": "巫杖 魂咬"
     }
   ]
