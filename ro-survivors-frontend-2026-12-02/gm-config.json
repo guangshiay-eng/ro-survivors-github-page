@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T06:07:46.671Z",
+  "updatedAt": "2026-12-13T06:08:19.772Z",
   "expMultiplier": 10,
   "jobExpMultiplier": 10,
   "dropMultiplier": 3,
@@ -396,6 +396,20 @@
       "quality": 5,
       "createdAt": "2026-12-13T06:07:46.671Z",
       "note": "巫杖 魂咬"
+    },
+    {
+      "id": "g-mxlg06yk-l9j1bm",
+      "target": "GM",
+      "type": "gear",
+      "itemId": 2367,
+      "qty": 1,
+      "refine": 10,
+      "slots": 4,
+      "cardTier": 0,
+      "gearTier": 10,
+      "quality": 5,
+      "createdAt": "2026-12-13T06:08:19.772Z",
+      "note": "剪裁服裝"
     }
   ]
 }
