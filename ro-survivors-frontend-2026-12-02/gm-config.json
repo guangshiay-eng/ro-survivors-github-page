@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T06:08:19.772Z",
+  "updatedAt": "2026-12-13T06:08:29.036Z",
   "expMultiplier": 10,
   "jobExpMultiplier": 10,
   "dropMultiplier": 3,
@@ -410,6 +410,20 @@
       "quality": 5,
       "createdAt": "2026-12-13T06:08:19.772Z",
       "note": "剪裁服裝"
+    },
+    {
+      "id": "g-mxlg0e3w-7kb7uh",
+      "target": "GM",
+      "type": "gear",
+      "itemId": 2110,
+      "qty": 1,
+      "refine": 10,
+      "slots": 4,
+      "cardTier": 0,
+      "gearTier": 10,
+      "quality": 5,
+      "createdAt": "2026-12-13T06:08:29.036Z",
+      "note": "聖耀之盾"
     }
   ]
 }
