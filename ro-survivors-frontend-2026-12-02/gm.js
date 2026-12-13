@@ -32,6 +32,9 @@
           itemId: g.itemId,
           cards: Array.from({ length: Math.min(4, Math.max(0, Math.floor(g.slots || 0))) }, function () { return null; }),
           affixes: [], jewels: [],
+          quality: Math.min(4, Math.max(0, Math.floor(g.quality || 0))),
+          tier: Math.min(10, Math.max(1, Math.floor(g.gearTier || 1))),
+          ilvl: Math.min(10, Math.max(1, Math.floor(g.gearTier || 1))) * 10,
           refine: Math.min(10, Math.max(0, Math.floor(g.refine || 0)))
         });
       }
