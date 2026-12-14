@@ -330,23 +330,27 @@
       var sel = document.querySelector("#smith-list .cand.sel");
       if (!sel) return null;
       var uid = sel.dataset.uid;
-      var stores = [["ro-survivors.account.v1", null], ["ro-survivors.characters.v1", null]];
-      for (var i = 0; i < stores.length; i++) {
-        var data = readJson(stores[i][0], null);
-        if (!data) continue;
-        var invs = stores[i][0].indexOf("account") !== -1 ? [data.inventory || []] : (data.characters || data).map(function (c) { return c.inventory || []; });
-        for (var j = 0; j < invs.length; j++) {
-          var it = invs[j].find(function (x) { return x.uid === uid; });
-          if (it) return { key: stores[i][0], data: data, item: it };
-        }
+      if (window.__GM.loadAccount) {
+        var acc = window.__GM.loadAccount();
+        var found = (acc.inventory || []).find(function (x) { return x.uid === uid; });
+        if (found) return { account: acc, item: found };
+      }
+      var data = readJson("ro-survivors.account.v1", null);
+      if (data) {
+        var it = (data.inventory || []).find(function (x) { return x.uid === uid; });
+        if (it) return { key: "ro-survivors.account.v1", data: data, item: it };
       }
       return null;
+    }
+    function saveGear(found) {
+      if (found.account && window.__GM.saveAccount) window.__GM.saveAccount(found.account);
+      else if (found.key) saveGear(found);
     }
     function refreshBtn(btn) {
       var found = selectedGear(), label, dis;
       if (!found) { label = "打洞"; dis = true; }
       else {
-        var n = (found.item.cards || []).length;
+        var n = Math.max((found.item.cards || []).length, found.item.gmSlots || 0);
         if (n >= 4) { label = "已四洞"; dis = true; }
         else {
           var rate = (window.__GM.socketRates || [100, 80, 50, 30])[n];
@@ -370,20 +374,20 @@
         btn.addEventListener("click", function () {
           var found = selectedGear();
           if (!found) return;
-          var n = (found.item.cards || []).length;
+          var n = Math.max((found.item.cards || []).length, found.item.gmSlots || 0);
           if (n >= 4) return;
           var rate = (window.__GM.socketRates || [100, 80, 50, 30])[n];
           var cost = (window.__GM.socketCosts || [0,0,0,0])[n] || 0;
-          var account = readJson("ro-survivors.account.v1", {}) || {};
+          var account = found.account || readJson("ro-survivors.account.v1", {}) || {};
           if (cost > 0 && (account.kafra || 0) < cost) { btn.textContent = "Kafra 幣不足（需 " + cost + "）"; setTimeout(function(){ refreshBtn(btn); }, 1500); return; }
-          if (cost > 0) { account.kafra -= cost; localStorage.setItem("ro-survivors.account.v1", JSON.stringify(account)); }
+          if (cost > 0) account.kafra -= cost;
           if (Math.random() * 100 < rate) {
             found.item.cards = found.item.cards || [];
-            found.item.cards.push(null);
-            localStorage.setItem(found.key, JSON.stringify(found.data));
+            while (found.item.cards.length <= n) found.item.cards.push(null); found.item.gmSlots = n + 1;
+            saveGear(found);
             btn.textContent = "打洞成功！現在 " + (n + 1) + " 洞";
           } else {
-            btn.textContent = "打洞失敗（裝備完好）";
+            if (cost > 0) saveGear(found); btn.textContent = "打洞失敗（裝備完好）";
           }
           var sel = document.querySelector("#smith-list .cand.sel");
           setTimeout(function () { if (sel) sel.click(); refreshBtn(btn); }, 1200);
