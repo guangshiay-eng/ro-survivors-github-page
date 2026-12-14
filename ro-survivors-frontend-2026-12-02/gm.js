@@ -4,7 +4,7 @@
 // into the account stash and reloads so the game picks them up.
 // Config is written by the GM panel space.
 (function () {
-  window.__GM = { expMultiplier: 1, jobExpMultiplier: 1, dropMultiplier: 1, kafraMultiplier: 1, refineRates: null, socketRates: [100, 80, 60, 40], announcement: "", grants: [], cardTiers: {} };
+  window.__GM = { expMultiplier: 1, jobExpMultiplier: 1, dropMultiplier: 1, kafraMultiplier: 1, refineRates: null, socketRates: [100, 80, 50, 30], socketCosts: [0, 0, 0, 0], announcement: "", grants: [], cardTiers: {} };
   function readJson(key, fallback) {
     try { var v = JSON.parse(localStorage.getItem(key) || "null"); return v == null ? fallback : v; } catch (e) { return fallback; }
   }
@@ -347,8 +347,8 @@
       if (!found) { btn.textContent = "打洞"; btn.disabled = true; return; }
       var n = (found.item.cards || []).length;
       if (n >= 4) { btn.textContent = "已四洞"; btn.disabled = true; return; }
-      var rate = (window.__GM.socketRates || [100, 80, 60, 40])[n];
-      btn.textContent = "打洞 " + n + "→" + (n + 1) + "（" + rate + "%）";
+      var rate = (window.__GM.socketRates || [100, 80, 50, 30])[n];
+      var cost = (window.__GM.socketCosts || [0,0,0,0])[n] || 0; btn.textContent = "打洞 " + n + "→" + (n + 1) + "（" + rate + "%" + (cost ? "・" + cost + " Kafra" : "") + "）";
       btn.disabled = false;
     }
     function inject() {
@@ -366,14 +366,18 @@
           if (!found) return;
           var n = (found.item.cards || []).length;
           if (n >= 4) return;
-          var rate = (window.__GM.socketRates || [100, 80, 60, 40])[n];
+          var rate = (window.__GM.socketRates || [100, 80, 50, 30])[n];
+          var cost = (window.__GM.socketCosts || [0,0,0,0])[n] || 0;
+          var account = readJson("ro-survivors.account.v1", {}) || {};
+          if (cost > 0 && (account.kafra || 0) < cost) { btn.textContent = "Kafra 幣不足（需 " + cost + "）"; setTimeout(function(){ refreshBtn(btn); }, 1500); return; }
+          if (cost > 0) { account.kafra -= cost; localStorage.setItem("ro-survivors.account.v1", JSON.stringify(account)); }
           if (Math.random() * 100 < rate) {
             found.item.cards = found.item.cards || [];
             found.item.cards.push(null);
             localStorage.setItem(found.key, JSON.stringify(found.data));
             btn.textContent = "打洞成功！現在 " + (n + 1) + " 洞，重新整理中…"; setTimeout(function(){ location.reload(); }, 1200); return;
           } else {
-            btn.textContent = "打洞失敗（裝備完好）";
+            btn.textContent = "打洞失敗（裝備完好）" + (cost ? "，重新整理中…" : ""); if (cost) { setTimeout(function(){ location.reload(); }, 1200); return; }
           }
           var sel = document.querySelector("#smith-list .cand.sel");
           setTimeout(function () { if (sel) sel.click(); refreshBtn(btn); }, 1200);
