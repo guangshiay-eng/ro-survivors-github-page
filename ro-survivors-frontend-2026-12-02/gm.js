@@ -381,9 +381,9 @@
             found.item.cards = found.item.cards || [];
             found.item.cards.push(null);
             localStorage.setItem(found.key, JSON.stringify(found.data));
-            btn.textContent = "打洞成功！現在 " + (n + 1) + " 洞，重新整理中…"; setTimeout(function(){ location.reload(); }, 1200); return;
+            btn.textContent = "打洞成功！現在 " + (n + 1) + " 洞";
           } else {
-            btn.textContent = "打洞失敗（裝備完好）" + (cost ? "，重新整理中…" : ""); if (cost) { setTimeout(function(){ location.reload(); }, 1200); return; }
+            btn.textContent = "打洞失敗（裝備完好）";
           }
           var sel = document.querySelector("#smith-list .cand.sel");
           setTimeout(function () { if (sel) sel.click(); refreshBtn(btn); }, 1200);
