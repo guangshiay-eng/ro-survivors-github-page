@@ -4,7 +4,7 @@
 // into the account stash and reloads so the game picks them up.
 // Config is written by the GM panel space.
 (function () {
-  window.__GM = { expMultiplier: 1, jobExpMultiplier: 1, dropMultiplier: 1, kafraMultiplier: 1, refineRates: null, announcement: "", grants: [], cardTiers: {} };
+  window.__GM = { expMultiplier: 1, jobExpMultiplier: 1, dropMultiplier: 1, kafraMultiplier: 1, refineRates: null, socketRates: [100, 80, 60, 40], announcement: "", grants: [], cardTiers: {} };
   function readJson(key, fallback) {
     try { var v = JSON.parse(localStorage.getItem(key) || "null"); return v == null ? fallback : v; } catch (e) { return fallback; }
   }
@@ -324,6 +324,67 @@
     inject();
     new MutationObserver(inject).observe(document.body, { childList: true, subtree: true });
   }
-  function mountAll() { mount(); mountFlipToggle(); mountLootToggle(); mountCycleToggle(); mountJewelerCraft10(); mountSync(); }
+
+  function mountSmithSocket() {
+    function selectedGear() {
+      var sel = document.querySelector("#smith-list .cand.sel");
+      if (!sel) return null;
+      var uid = sel.dataset.uid;
+      var stores = [["ro-survivors.account.v1", null], ["ro-survivors.characters.v1", null]];
+      for (var i = 0; i < stores.length; i++) {
+        var data = readJson(stores[i][0], null);
+        if (!data) continue;
+        var invs = stores[i][0].indexOf("account") !== -1 ? [data.inventory || []] : (data.characters || data).map(function (c) { return c.inventory || []; });
+        for (var j = 0; j < invs.length; j++) {
+          var it = invs[j].find(function (x) { return x.uid === uid; });
+          if (it) return { key: stores[i][0], data: data, item: it };
+        }
+      }
+      return null;
+    }
+    function refreshBtn(btn) {
+      var found = selectedGear();
+      if (!found) { btn.textContent = "打洞"; btn.disabled = true; return; }
+      var n = (found.item.cards || []).length;
+      if (n >= 4) { btn.textContent = "已四洞"; btn.disabled = true; return; }
+      var rate = (window.__GM.socketRates || [100, 80, 60, 40])[n];
+      btn.textContent = "打洞 " + n + "→" + (n + 1) + "（" + rate + "%）";
+      btn.disabled = false;
+    }
+    function inject() {
+      var go = document.getElementById("smith-go");
+      if (!go) return;
+      var btn = document.getElementById("gm-smith-socket");
+      if (!btn) {
+        btn = document.createElement("button");
+        btn.type = "button";
+        btn.id = "gm-smith-socket";
+        btn.className = go.className;
+        btn.style.marginRight = "8px";
+        btn.addEventListener("click", function () {
+          var found = selectedGear();
+          if (!found) return;
+          var n = (found.item.cards || []).length;
+          if (n >= 4) return;
+          var rate = (window.__GM.socketRates || [100, 80, 60, 40])[n];
+          if (Math.random() * 100 < rate) {
+            found.item.cards = found.item.cards || [];
+            found.item.cards.push(null);
+            localStorage.setItem(found.key, JSON.stringify(found.data));
+            btn.textContent = "打洞成功！現在 " + (n + 1) + " 洞，重新整理中…"; setTimeout(function(){ location.reload(); }, 1200); return;
+          } else {
+            btn.textContent = "打洞失敗（裝備完好）";
+          }
+          var sel = document.querySelector("#smith-list .cand.sel");
+          setTimeout(function () { if (sel) sel.click(); refreshBtn(btn); }, 1200);
+        });
+        go.parentNode.insertBefore(btn, go);
+      }
+      refreshBtn(btn);
+    }
+    inject();
+    new MutationObserver(inject).observe(document.body, { childList: true, subtree: true });
+  }
+  function mountAll() { mountSmithSocket(); mount(); mountFlipToggle(); mountLootToggle(); mountCycleToggle(); mountJewelerCraft10(); mountSync(); }
   if (document.body) mountAll(); else document.addEventListener("DOMContentLoaded", mountAll);
 })();
