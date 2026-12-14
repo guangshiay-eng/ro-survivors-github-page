@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T13:23:48.247Z",
+  "updatedAt": "2026-12-14T08:05:24.827Z",
   "expMultiplier": 10,
   "jobExpMultiplier": 10,
   "dropMultiplier": 0.1,
@@ -16,6 +16,18 @@
     70,
     60,
     50
+  ],
+  "socketRates": [
+    100,
+    80,
+    50,
+    30
+  ],
+  "socketCosts": [
+    500000,
+    1000000,
+    1500000,
+    2000000
   ],
   "announcement": "",
   "grants": [
