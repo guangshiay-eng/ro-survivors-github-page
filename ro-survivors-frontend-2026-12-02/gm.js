@@ -343,13 +343,19 @@
       return null;
     }
     function refreshBtn(btn) {
-      var found = selectedGear();
-      if (!found) { btn.textContent = "打洞"; btn.disabled = true; return; }
-      var n = (found.item.cards || []).length;
-      if (n >= 4) { btn.textContent = "已四洞"; btn.disabled = true; return; }
-      var rate = (window.__GM.socketRates || [100, 80, 50, 30])[n];
-      var cost = (window.__GM.socketCosts || [0,0,0,0])[n] || 0; btn.textContent = "打洞 " + n + "→" + (n + 1) + "（" + rate + "%" + (cost ? "・" + cost + " Kafra" : "") + "）";
-      btn.disabled = false;
+      var found = selectedGear(), label, dis;
+      if (!found) { label = "打洞"; dis = true; }
+      else {
+        var n = (found.item.cards || []).length;
+        if (n >= 4) { label = "已四洞"; dis = true; }
+        else {
+          var rate = (window.__GM.socketRates || [100, 80, 50, 30])[n];
+          var cost = (window.__GM.socketCosts || [0,0,0,0])[n] || 0;
+          label = "打洞 " + n + "→" + (n + 1) + "（" + rate + "%" + (cost ? "・" + cost + " Kafra" : "") + "）"; dis = false;
+        }
+      }
+      if (btn.textContent !== label) btn.textContent = label;
+      if (btn.disabled !== dis) btn.disabled = dis;
     }
     function inject() {
       var go = document.getElementById("smith-go");
@@ -389,6 +395,6 @@
     inject();
     new MutationObserver(inject).observe(document.body, { childList: true, subtree: true });
   }
-  function mountAll() { mountSmithSocket(); mount(); mountFlipToggle(); mountLootToggle(); mountCycleToggle(); mountJewelerCraft10(); mountSync(); }
+  function mountAll() { mountSmithSocket(); mount(); mountFlipToggle(); mountLootToggle(); mountCycleToggle(); mountJewelerCraft10(); }
   if (document.body) mountAll(); else document.addEventListener("DOMContentLoaded", mountAll);
 })();
