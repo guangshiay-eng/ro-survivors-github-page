@@ -1,4 +1,4 @@
-const SPEEDS = [1, 2, 3, 4, 5, 6];
+const SPEEDS = [1, 2, 3];
 const COMPACT_KEY = "ro-survivors:battle-compact-drops";
 const AUTO_OPEN_KEY = "ro-survivors:battle-auto-open";
 const icon = paths => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
@@ -44,6 +44,7 @@ function resolveAutoDeity(game, adapters) {
 // Reuse the current offer, including rerolls, and leave incompatible chest
 // replacements in the player's hands.
 export function resolveBattleAutoChoice(game, kind, adapters) {
+  if (game.standaloneParty?.room?.pvpRules === "duel") return false;
   if (kind === "autoDeity") return resolveAutoDeity(game, adapters);
   if (game.state !== "levelup") return false;
   if (kind === "autoPick" && game.autoPick && game.pendingLevelUps > 0 && game.hand?.level?.length) {
@@ -72,13 +73,14 @@ export function canSimplifyBattleDrop(drop) {
 
 export function battleControlKeys(game) {
   // Party runs and world boss runs keep a fixed speed: no speed button.
+  if (game.standaloneParty?.room?.pvpRules === "duel") return [];
   return game.standaloneParty || game.script?.worldRun ? ["autoPick", "autoChest", "autoDeity"] : ["speed", "compact", "autoPick", "autoChest", "autoDeity"];
 }
 
 export function mountBattleControls({ game, enabled, text, getSpeed, setSpeed,
   pickLevel, pickChest, closePicker, checkpoint, dropName, toast,
   root = document.getElementById("battle-controls"), storage }) {
-  if (!root || !enabled || game.endless || game.isStory || game.coop && !game.standaloneParty) return null;
+  if (!root || !enabled || game.standaloneParty?.room?.pvpRules === "duel" || game.endless || game.isStory || game.coop && !game.standaloneParty) return null;
   // The auto group starts open on desktop and collapsed on phones (touch or narrow screens),
   // where it would cover the battle; the player's last choice is remembered either way.
   let compact = false, settingsStorage;
@@ -108,7 +110,7 @@ export function mountBattleControls({ game, enabled, text, getSpeed, setSpeed,
     autoPick: text("Prioriza las habilidades enfocadas; las demás se eligen al azar.", "Prefer focused skills; otherwise choose at random.", "優先選擇已標記的技能，其餘依原規則隨機選擇。", "Prioriza habilidades marcadas; senão escolhe ao acaso.", "指定したスキルを優先し、それ以外はランダムに選びます。"),
     autoChest: text("Elige premios compatibles; los reemplazos se eligen a mano.", "Choose compatible rewards; select replacements by hand.", "自動選擇相容獎勵；需要替換現有物品時仍手動選擇。", "Escolhe prêmios compatíveis; trocas são manuais.", "適合する報酬を自動選択し、装備交換は手動で選びます。"),
     autoDeity: text("En Nv 20 la Deity va a la skill con más mejoras; en empate, a la enfocada.", "At Lv 20 the deity goes to your most-upgraded skill; a focused one wins a tie.", "Lv 20 時神祇自動放到升級次數最多的技能；同分時優先已標記的技能。", "No Nv 20 a Deity vai para a skill mais melhorada; no empate, a marcada.", "Lv 20 で神格を最も強化したスキルに付けます。同数なら指定したスキルを優先します。"),
-    speed: text("Cambiar 1× → 2× → 3× → 4× → 5× → 6× → 1×", "Cycle 1× → 2× → 3× → 4× → 5× → 6× → 1×", "點擊切換 1× → 2× → 3× → 4× → 5× → 6× → 1×", "Alternar 1× → 2× → 3× → 4× → 5× → 6× → 1×", "1× → 2× → 3× → 4× → 5× → 6× → 1× の順に切り替え"),
+    speed: text("Cambiar 1× → 2× → 3× → 1×", "Cycle 1× → 2× → 3× → 1×", "點擊切換 1× → 2× → 3× → 1×", "Alternar 1× → 2× → 3× → 1×", "1× → 2× → 3× → 1× の順に切り替え"),
   };
   const buttons = new Map();
   const hud = root.closest("#hud");
