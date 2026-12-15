@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "updatedAt": "2026-12-15T09:25:38.976934Z",
+  "version": 1,
+  "updatedAt": "2026-12-15T10:12:34.485Z",
   "expMultiplier": 10,
   "jobExpMultiplier": 10,
   "dropMultiplier": 0.1,
@@ -525,20 +525,21 @@
       "petId": null,
       "createdAt": "2026-12-15T04:27:23.279Z",
       "note": "魔鬼大烏賊卡片"
+    },
+    {
+      "id": "g-mxojlzxx-16xacy",
+      "target": "GM",
+      "type": "gear",
+      "itemId": 2286,
+      "qty": 1,
+      "refine": 10,
+      "slots": 4,
+      "cardTier": 0,
+      "gearTier": 10,
+      "quality": 5,
+      "petId": null,
+      "createdAt": "2026-12-15T10:12:34.485Z",
+      "note": "妖精長耳朵飾"
     }
-  ],
-  "botPhrases": [
-    "聽說今天台股重挫926點，我的股票…",
-    "台積電守住2000元，好險",
-    "新竹普發6000耶，羨慕",
-    "華信停飛高雄花蓮航線了",
-    "劉美賢獲選年度最佳女運動員！",
-    "AI融資疑慮升溫，你怎麼看？",
-    "教召改1年1次14天，聽說了嗎",
-    "軍公教可能調薪5.89%",
-    "有人要組隊打鐘塔嗎？",
-    "精練又爆了…",
-    "賣卡片喔～",
-    "補師求組"
   ]
 }
