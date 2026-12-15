@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T10:12:49.166Z",
+  "updatedAt": "2026-12-15T10:13:19.977Z",
   "expMultiplier": 10,
   "jobExpMultiplier": 10,
   "dropMultiplier": 0.1,
@@ -555,6 +555,21 @@
       "petId": null,
       "createdAt": "2026-12-15T10:12:49.166Z",
       "note": "憤怒之嘴"
+    },
+    {
+      "id": "g-mxojmz1l-eub3qp",
+      "target": "GM",
+      "type": "gear",
+      "itemId": 2234,
+      "qty": 1,
+      "refine": 10,
+      "slots": 4,
+      "cardTier": 0,
+      "gearTier": 10,
+      "quality": 5,
+      "petId": null,
+      "createdAt": "2026-12-15T10:13:19.977Z",
+      "note": "后冠"
     }
   ]
 }
