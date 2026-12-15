@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T02:49:46.394Z",
+  "updatedAt": "2026-12-15T03:15:11.703Z",
   "expMultiplier": 10,
   "jobExpMultiplier": 10,
   "dropMultiplier": 0.1,
@@ -42,6 +42,7 @@
       "cardTier": 0,
       "gearTier": 10,
       "quality": 4,
+      "petId": null,
       "createdAt": "2026-12-13T01:24:54.922Z",
       "note": "巫杖 魂咬"
     },
@@ -56,6 +57,7 @@
       "cardTier": 0,
       "gearTier": 1,
       "quality": 0,
+      "petId": null,
       "createdAt": "2026-12-13T01:24:58.192Z",
       "note": "Kafra 幣"
     },
@@ -70,6 +72,7 @@
       "cardTier": 0,
       "gearTier": 1,
       "quality": 0,
+      "petId": null,
       "createdAt": "2026-12-13T04:30:45.924Z",
       "note": "Kafra 幣"
     },
@@ -84,6 +87,7 @@
       "cardTier": 0,
       "gearTier": 1,
       "quality": 0,
+      "petId": null,
       "createdAt": "2026-12-13T04:30:49.472Z",
       "note": "Dust"
     },
@@ -98,6 +102,7 @@
       "cardTier": 0,
       "gearTier": 10,
       "quality": 4,
+      "petId": null,
       "createdAt": "2026-12-13T04:31:09.122Z",
       "note": "聖耀之盾"
     },
@@ -112,6 +117,7 @@
       "cardTier": 5,
       "gearTier": 1,
       "quality": 0,
+      "petId": null,
       "createdAt": "2026-12-13T04:32:27.123Z",
       "note": "俄塞里斯卡片"
     },
@@ -126,6 +132,7 @@
       "cardTier": 5,
       "gearTier": 1,
       "quality": 0,
+      "petId": null,
       "createdAt": "2026-12-13T04:32:39.146Z",
       "note": "月夜貓卡片"
     },
@@ -140,6 +147,7 @@
       "cardTier": 5,
       "gearTier": 1,
       "quality": 0,
+      "petId": null,
       "createdAt": "2026-12-13T04:33:20.606Z",
       "note": "獸人英雄卡片"
     },
@@ -154,6 +162,7 @@
       "cardTier": 0,
       "gearTier": 10,
       "quality": 4,
+      "petId": null,
       "createdAt": "2026-12-13T04:53:15.783Z",
       "note": "山羊頭盔"
     },
@@ -168,6 +177,7 @@
       "cardTier": 0,
       "gearTier": 10,
       "quality": 4,
+      "petId": null,
       "createdAt": "2026-12-13T04:53:30.132Z",
       "note": "防水長靴"
     },
@@ -182,6 +192,7 @@
       "cardTier": 0,
       "gearTier": 10,
       "quality": 4,
+      "petId": null,
       "createdAt": "2026-12-13T04:53:43.148Z",
       "note": "火焰國王戒指"
     },
@@ -196,6 +207,7 @@
       "cardTier": 0,
       "gearTier": 10,
       "quality": 4,
+      "petId": null,
       "createdAt": "2026-12-13T04:53:49.401Z",
       "note": "共鳴戒指"
     },
@@ -210,6 +222,7 @@
       "cardTier": 0,
       "gearTier": 10,
       "quality": 4,
+      "petId": null,
       "createdAt": "2026-12-13T04:54:04.434Z",
       "note": "伯爵斗篷"
     },
@@ -224,6 +237,7 @@
       "cardTier": 0,
       "gearTier": 10,
       "quality": 4,
+      "petId": null,
       "createdAt": "2026-12-13T04:54:12.519Z",
       "note": "剪裁服裝"
     },
@@ -238,6 +252,7 @@
       "cardTier": 0,
       "gearTier": 10,
       "quality": 4,
+      "petId": null,
       "createdAt": "2026-12-13T04:54:39.435Z",
       "note": "天使髮圈"
     },
@@ -252,6 +267,7 @@
       "cardTier": 0,
       "gearTier": 10,
       "quality": 4,
+      "petId": null,
       "createdAt": "2026-12-13T04:54:52.640Z",
       "note": "太陽眼鏡"
     },
@@ -266,6 +282,7 @@
       "cardTier": 0,
       "gearTier": 10,
       "quality": 5,
+      "petId": null,
       "createdAt": "2026-12-13T06:07:24.005Z",
       "note": "山羊頭盔"
     },
@@ -280,6 +297,7 @@
       "cardTier": 0,
       "gearTier": 10,
       "quality": 5,
+      "petId": null,
       "createdAt": "2026-12-13T06:07:46.671Z",
       "note": "巫杖 魂咬"
     },
@@ -294,6 +312,7 @@
       "cardTier": 0,
       "gearTier": 10,
       "quality": 5,
+      "petId": null,
       "createdAt": "2026-12-13T06:08:19.772Z",
       "note": "剪裁服裝"
     },
@@ -308,6 +327,7 @@
       "cardTier": 0,
       "gearTier": 10,
       "quality": 5,
+      "petId": null,
       "createdAt": "2026-12-13T06:08:29.036Z",
       "note": "聖耀之盾"
     },
@@ -322,6 +342,7 @@
       "cardTier": 0,
       "gearTier": 10,
       "quality": 5,
+      "petId": null,
       "createdAt": "2026-12-13T06:08:47.012Z",
       "note": "邪骸戰士的斗篷"
     },
@@ -336,6 +357,7 @@
       "cardTier": 0,
       "gearTier": 10,
       "quality": 5,
+      "petId": null,
       "createdAt": "2026-12-13T06:08:54.708Z",
       "note": "防水長靴"
     },
@@ -350,6 +372,7 @@
       "cardTier": 0,
       "gearTier": 10,
       "quality": 5,
+      "petId": null,
       "createdAt": "2026-12-13T06:09:06.635Z",
       "note": "普隆德拉卷軸"
     },
@@ -364,6 +387,7 @@
       "cardTier": 0,
       "gearTier": 10,
       "quality": 5,
+      "petId": null,
       "createdAt": "2026-12-13T06:09:17.330Z",
       "note": "火焰國王戒指"
     },
@@ -378,6 +402,7 @@
       "cardTier": 0,
       "gearTier": 1,
       "quality": 0,
+      "petId": null,
       "createdAt": "2026-12-13T06:33:00.621Z",
       "note": "節慶扭蛋"
     },
@@ -392,6 +417,7 @@
       "cardTier": 0,
       "gearTier": 1,
       "quality": 0,
+      "petId": null,
       "createdAt": "2026-12-13T06:41:58.393Z",
       "note": "蛇王扭蛋"
     },
@@ -406,6 +432,7 @@
       "cardTier": 0,
       "gearTier": 1,
       "quality": 0,
+      "petId": null,
       "createdAt": "2026-12-13T06:42:05.706Z",
       "note": "白素貞扭蛋"
     },
@@ -420,6 +447,7 @@
       "cardTier": 5,
       "gearTier": 1,
       "quality": 0,
+      "petId": null,
       "createdAt": "2026-12-13T06:46:18.584Z",
       "note": "白素貞卡片"
     },
@@ -434,6 +462,7 @@
       "cardTier": 5,
       "gearTier": 1,
       "quality": 0,
+      "petId": null,
       "createdAt": "2026-12-13T06:47:18.392Z",
       "note": "墨蛇君卡片"
     },
@@ -448,8 +477,24 @@
       "cardTier": 0,
       "gearTier": 1,
       "quality": 0,
+      "petId": null,
       "createdAt": "2026-12-15T02:49:46.394Z",
       "note": "Kafra 幣"
+    },
+    {
+      "id": "g-mxo4p8t3-avhldq",
+      "target": "GM",
+      "type": "pet",
+      "itemId": 9149,
+      "qty": 1,
+      "refine": 0,
+      "slots": 0,
+      "cardTier": 0,
+      "gearTier": 1,
+      "quality": 0,
+      "petId": "maya",
+      "createdAt": "2026-12-15T03:15:11.703Z",
+      "note": "蟻后寵物蛋"
     }
   ]
 }
