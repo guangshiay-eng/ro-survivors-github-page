@@ -544,11 +544,3 @@
     }).catch(function(err){ alert("失敗："+(err.message||err)); });
   },true);
 })();
-// GM account overlay
-(function(){
-  if(document.getElementById("gm-account")) return;
-  var d=document.createElement("div"); d.id="gm-account";
-  d.style.cssText="position:fixed;right:12px;top:12px;z-index:99999;background:#fff;border:2px solid #446;border-radius:12px;padding:10px;font:14px sans-serif;color:#222";
-  d.innerHTML='<b>雲端帳號</b><br><input id="gm-acc-name" placeholder="帳號" style="display:block;margin:6px 0"><input id="gm-acc-pw" type="password" placeholder="密碼" style="display:block;margin:6px 0"><button id="gm-acc-reg">建立帳號</button> <button id="gm-acc-login">登入同步</button>';
-  document.body.appendChild(d);
-})();
