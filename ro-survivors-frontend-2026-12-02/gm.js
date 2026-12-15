@@ -464,3 +464,43 @@
   function mountAll() { mountSmithSocket(); mount(); mountFlipToggle(); mountLootToggle(); mountCycleToggle(); mountJewelerCraft10(); }
   if (document.body) mountAll(); else document.addEventListener("DOMContentLoaded", mountAll);
 })();
+// Main town presence sync (Supabase Realtime broadcast)
+(function(){
+  var myId = "p" + Math.random().toString(36).slice(2,10);
+  var peers = {};
+  function myName(){
+    var el = document.querySelector(".lobby-name.self, #lobby-name");
+    if (el && el.textContent.trim()) return el.textContent.trim().slice(0,24);
+    try { var a = JSON.parse(localStorage.getItem("ro-survivors.account.v1")||"{}"); if (a.name) return a.name; if (a.character && a.character.name) return a.character.name; } catch(e){}
+    return "玩家";
+  }
+  function myLook(){
+    try { var a = JSON.parse(localStorage.getItem("ro-survivors.account.v1")||"{}"); var c = a.character || a; if (c.look) return c.look; } catch(e){}
+    return { job:"novice", gender:"m", hair:1, hairColor:0, cloth:0, equip:{} };
+  }
+  import("./vendor/supabase-client.js").then(function(mod){
+    var client = mod.createClient("https://supabase.xaidating.com", "sb_publishable_GipzhP-6N6as-mxHtWwe29_kuYPg_rf", { auth:{persistSession:false} });
+    var ch = client.channel("ro-main-town-gm-v1", { config:{ broadcast:{ self:false } } });
+    ch.on("broadcast", { event:"pos" }, function(msg){
+      var d = msg.payload; if (!d || d.id === myId) return;
+      var lobby = window.__GM && window.__GM.lobby; if (!lobby) return;
+      peers[d.id] = Date.now();
+      var av = lobby.others.get(d.id);
+      if (!av) {
+        lobby.addOther({ id:d.id, name:d.name||"玩家", x:d.x, y:d.y, f:d.f||0, look:d.look||myLook() });
+      } else if (av.push) { av.push(d.x, d.y, d.f||0); }
+    });
+    ch.subscribe(function(status){
+      if (status !== "SUBSCRIBED") return;
+      setInterval(function(){
+        var lobby = window.__GM && window.__GM.lobby;
+        if (!lobby || !lobby.player) return;
+        ch.send({ type:"broadcast", event:"pos", payload:{ id:myId, name:myName(), x:lobby.player.x, y:lobby.player.y, f:0, look:myLook() } });
+        var now = Date.now();
+        Object.keys(peers).forEach(function(id){
+          if (now - peers[id] > 6000) { delete peers[id]; var av = lobby.others.get(id); if (av) { av.destroy && av.destroy(); lobby.others.delete(id); } }
+        });
+      }, 250);
+    });
+  }).catch(function(){});
+})();
