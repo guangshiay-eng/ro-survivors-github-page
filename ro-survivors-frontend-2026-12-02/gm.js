@@ -247,6 +247,40 @@
     inject();
     new MutationObserver(inject).observe(document.body, { childList: true, subtree: true });
   }
+
+  // Mirror cycle progress into the account stash (which cloud syncs),
+  // merging by max cleared cycle + union of per-cycle stage clears.
+  function syncCycleProgress() {
+    try {
+      var cleared = parseInt(localStorage.getItem("ro-survivors.gm-cycle-cleared.v1") || "0", 10) || 0;
+      var clears = readJson("ro-survivors.gm-cycle-clears.v1", {}) || {};
+      var keys = ["ro-survivors.account.v1"];
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf("ro-survivors.account.v1") !== -1 && keys.indexOf(k) === -1) keys.push(k);
+      }
+      var accounts = keys.map(function (k) { return { key: k, data: readJson(k, null) }; })
+        .filter(function (a) { return a.data && typeof a.data === "object"; });
+      accounts.forEach(function (a) {
+        var g = a.data.gmCycle;
+        if (!g) return;
+        cleared = Math.max(cleared, parseInt(g.cleared, 10) || 0);
+        Object.keys(g.clears || {}).forEach(function (cy) {
+          clears[cy] = Array.from(new Set([].concat(clears[cy] || [], g.clears[cy] || [])));
+        });
+      });
+      localStorage.setItem("ro-survivors.gm-cycle-cleared.v1", String(cleared));
+      localStorage.setItem("ro-survivors.gm-cycle-clears.v1", JSON.stringify(clears));
+      accounts.forEach(function (a) {
+        a.data.gmCycle = { cleared: cleared, clears: clears };
+        localStorage.setItem(a.key, JSON.stringify(a.data));
+      });
+    } catch (e) {}
+  }
+  syncCycleProgress();
+  setInterval(syncCycleProgress, 10000);
+  document.addEventListener("visibilitychange", function () { if (document.hidden) syncCycleProgress(); });
+
   function mountCycleToggle() {
     var cycle = Math.min(6, Math.max(1, parseInt(localStorage.getItem("ro-survivors.gm-cycle.v1") || "1", 10) || 1));
     window.__GM.cycle = cycle;
