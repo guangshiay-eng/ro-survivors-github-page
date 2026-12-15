@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "updatedAt": "2026-12-15T10:17:57.835592Z",
+  "version": 3,
+  "updatedAt": "2026-12-15T10:27:52.396685Z",
   "expMultiplier": 10,
   "jobExpMultiplier": 10,
   "dropMultiplier": 0.1,
@@ -630,6 +630,21 @@
       "petId": null,
       "createdAt": "2026-12-15T10:15:26.843Z",
       "note": "雷神腰帶"
+    },
+    {
+      "id": "g-mxojpsxd-voe4mq",
+      "target": "GM",
+      "type": "gear",
+      "itemId": 2630,
+      "qty": 4,
+      "refine": 10,
+      "slots": 4,
+      "cardTier": 0,
+      "gearTier": 10,
+      "quality": 5,
+      "petId": null,
+      "createdAt": "2026-12-15T10:15:32.017Z",
+      "note": "女神頸鍊"
     }
   ],
   "botPhrases": [
