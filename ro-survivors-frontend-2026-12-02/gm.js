@@ -526,7 +526,7 @@
     });
   }
   new MutationObserver(enable).observe(document.documentElement,{childList:true,subtree:true});
-  setInterval(enable,1000);
+  setInterval(enable,50);
   document.addEventListener("click",function(e){
     var btn=e.target.closest("button"); if(!btn) return;
     var label=(btn.textContent||"").trim();
