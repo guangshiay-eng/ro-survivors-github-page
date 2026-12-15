@@ -51,6 +51,9 @@
     } else if (g.type === "gacha") {
       var ballId = [25761, 25764, 25759].indexOf(g.itemId) !== -1 ? g.itemId : 25761;
       account.materials[ballId] = (account.materials[ballId] || 0) + qty;
+    } else if (g.type === "pet" && typeof g.petId === "string" && g.petId) {
+      account.pets = account.pets || {};
+      if (!account.pets[g.petId]) account.pets[g.petId] = { intimacy: 0, at: Date.now() };
     } else if (g.type === "kafra") {
       account.kafra = (account.kafra || 0) + qty;
     } else if (g.type === "dust") {
