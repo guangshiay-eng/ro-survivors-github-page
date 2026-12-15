@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T10:14:00.136Z",
+  "updatedAt": "2026-12-15T10:14:35.083Z",
   "expMultiplier": 10,
   "jobExpMultiplier": 10,
   "dropMultiplier": 0.1,
@@ -585,6 +585,21 @@
       "petId": null,
       "createdAt": "2026-12-15T10:14:00.136Z",
       "note": "幽靈波利卡片"
+    },
+    {
+      "id": "g-mxojokzv-m13z1f",
+      "target": "GM",
+      "type": "gear",
+      "itemId": 1648,
+      "qty": 4,
+      "refine": 10,
+      "slots": 4,
+      "cardTier": 0,
+      "gearTier": 10,
+      "quality": 5,
+      "petId": null,
+      "createdAt": "2026-12-15T10:14:35.083Z",
+      "note": "波爾多之杖"
     }
   ]
 }
