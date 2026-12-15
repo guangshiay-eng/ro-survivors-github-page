@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "updatedAt": "2026-12-15T00:46:14.472935Z",
+  "version": 1,
+  "updatedAt": "2026-12-15T02:49:46.394Z",
   "expMultiplier": 10,
   "jobExpMultiplier": 10,
   "dropMultiplier": 0.1,
@@ -436,6 +436,20 @@
       "quality": 0,
       "createdAt": "2026-12-13T06:47:18.392Z",
       "note": "墨蛇君卡片"
+    },
+    {
+      "id": "g-mxo3sjve-d4etsm",
+      "target": "GM",
+      "type": "kafra",
+      "itemId": null,
+      "qty": 99999999,
+      "refine": 0,
+      "slots": 0,
+      "cardTier": 0,
+      "gearTier": 1,
+      "quality": 0,
+      "createdAt": "2026-12-15T02:49:46.394Z",
+      "note": "Kafra 幣"
     }
   ]
 }
