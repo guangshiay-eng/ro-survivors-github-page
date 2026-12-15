@@ -52,8 +52,19 @@
       var ballId = [25761, 25764, 25759].indexOf(g.itemId) !== -1 ? g.itemId : 25761;
       account.materials[ballId] = (account.materials[ballId] || 0) + qty;
     } else if (g.type === "pet" && typeof g.petId === "string" && g.petId) {
-      account.pets = account.pets || {};
-      if (!account.pets[g.petId]) account.pets[g.petId] = { intimacy: 0, at: Date.now() };
+      // Pets live in their own storage (ro-survivors.pets.v1, namespaced
+      // per logged-in account), not in the account stash.
+      var petKeys = ["ro-survivors.pets.v1"];
+      for (var ki = 0; ki < localStorage.length; ki++) {
+        var kk = localStorage.key(ki);
+        if (kk && kk.indexOf("ro-survivors.pets.v1") !== -1 && petKeys.indexOf(kk) === -1) petKeys.push(kk);
+      }
+      petKeys.forEach(function (key) {
+        var store = readJson(key, {}) || {};
+        store.pets = store.pets || {};
+        if (!store.pets[g.petId]) store.pets[g.petId] = { intimacy: 0, at: Date.now() };
+        localStorage.setItem(key, JSON.stringify(store));
+      });
     } else if (g.type === "kafra") {
       account.kafra = (account.kafra || 0) + qty;
     } else if (g.type === "dust") {
@@ -76,6 +87,7 @@
         if (g.target !== "*" && names.indexOf(g.target) === -1) return;
         // Always (re)record card tier from config, even if the grant was
         // already claimed before tier support deployed.
+        if (g.type === "pet" && typeof g.petId === "string" && g.petId) applyGrant(g);
         if (g.type === "card" && g.cardTier > 0 && Number.isSafeInteger(g.itemId)) {
           var tiers = readJson("ro-survivors.gm-card-tiers.v1", {}) || {};
           if ((tiers[g.itemId] || 0) < g.cardTier) {
