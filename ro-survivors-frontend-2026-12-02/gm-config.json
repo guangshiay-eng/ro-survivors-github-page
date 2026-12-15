@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T04:26:55.572Z",
+  "updatedAt": "2026-12-15T04:27:23.279Z",
   "expMultiplier": 10,
   "jobExpMultiplier": 10,
   "dropMultiplier": 0.1,
@@ -510,6 +510,21 @@
       "petId": null,
       "createdAt": "2026-12-15T04:26:55.572Z",
       "note": "黃金蟲卡片"
+    },
+    {
+      "id": "g-mxo7a32n-iftygn",
+      "target": "GM",
+      "type": "card",
+      "itemId": 4525,
+      "qty": 4,
+      "refine": 0,
+      "slots": 0,
+      "cardTier": 5,
+      "gearTier": 1,
+      "quality": 0,
+      "petId": null,
+      "createdAt": "2026-12-15T04:27:23.279Z",
+      "note": "魔鬼大烏賊卡片"
     }
   ]
 }
