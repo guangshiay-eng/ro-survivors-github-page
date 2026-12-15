@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T10:15:09.438Z",
+  "updatedAt": "2026-12-15T10:15:26.843Z",
   "expMultiplier": 10,
   "jobExpMultiplier": 10,
   "dropMultiplier": 0.1,
@@ -615,6 +615,21 @@
       "petId": null,
       "createdAt": "2026-12-15T10:15:09.438Z",
       "note": "史雷普尼爾之靴"
+    },
+    {
+      "id": "g-mxojpoxn-v9w86v",
+      "target": "GM",
+      "type": "gear",
+      "itemId": 2629,
+      "qty": 4,
+      "refine": 10,
+      "slots": 4,
+      "cardTier": 0,
+      "gearTier": 10,
+      "quality": 5,
+      "petId": null,
+      "createdAt": "2026-12-15T10:15:26.843Z",
+      "note": "雷神腰帶"
     }
   ]
 }
