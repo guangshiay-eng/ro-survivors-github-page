@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T10:13:19.977Z",
+  "updatedAt": "2026-12-15T10:14:00.136Z",
   "expMultiplier": 10,
   "jobExpMultiplier": 10,
   "dropMultiplier": 0.1,
@@ -570,6 +570,21 @@
       "petId": null,
       "createdAt": "2026-12-15T10:13:19.977Z",
       "note": "后冠"
+    },
+    {
+      "id": "g-mxojnu14-9o4z6d",
+      "target": "GM",
+      "type": "card",
+      "itemId": 4047,
+      "qty": 4,
+      "refine": 0,
+      "slots": 0,
+      "cardTier": 5,
+      "gearTier": 1,
+      "quality": 0,
+      "petId": null,
+      "createdAt": "2026-12-15T10:14:00.136Z",
+      "note": "幽靈波利卡片"
     }
   ]
 }
