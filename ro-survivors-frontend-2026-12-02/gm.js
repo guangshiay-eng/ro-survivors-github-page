@@ -516,7 +516,7 @@
     return { job:"novice", gender:"m", hair:1, hairColor:0, cloth:0, equip:{} };
   }
   import("./vendor/supabase-client.js").then(function(mod){
-    var client = mod.createClient("https://supabase.xaidating.com", "sb_publishable_GipzhP-6N6as-mxHtWwe29_kuYPg_rf", { auth:{persistSession:false, autoRefreshToken:false, detectSessionInUrl:false}, realtime:{ heartbeatIntervalMs:20000 } });
+    var client = mod.createClient("https://ihuxeyxfyfnhwlvamuvd.supabase.co", "sb_publishable_j4XhBisWz32sdryDmVa53g_0CFp-_eK", { auth:{persistSession:false, autoRefreshToken:false, detectSessionInUrl:false}, realtime:{ heartbeatIntervalMs:20000 } });
     var ch = client.channel("ro-main-town-gm-v1", { config:{ presence:{ key:myId } } });
     function sync(){
       var lobby = window.__GM && window.__GM.lobby; if (!lobby) return;
