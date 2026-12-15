@@ -266,52 +266,6 @@ export async function mountSouthGateTown({ lobby, area, camera, tileSize, name, 
       };
     });
   }
-  async function boot() {
-    const generation = ++bootGeneration;
-    ui.status("connecting");
-    const old = network; network = null;
-    await old?.close();
-    for (const peerId of [...remote.keys()]) leave(peerId);
-    ui.count(0);
-    if (disposed || generation !== bootGeneration) return;
-    try {
-      const config = await (configLoader ? configLoader() : fetch(new URL("./standalone-town-config.json", import.meta.url)).then(response => {
-        if (!response.ok) throw new Error("Configuration unavailable"); return response.json();
-      }));
-      if (disposed || generation !== bootGeneration) return;
-      if (!config.supabaseUrl?.startsWith("https://") || !config.publishableKey?.startsWith("sb_publishable_") || !/^[a-z0-9-]{1,80}$/.test(config.room)) throw new Error("Invalid town configuration");
-      rooms.connect(config);
-      chatUI.source(config.room);
-      const next = await createTownNetwork({ config, id, metadata, area, jobs, equipment, whisperIdentity, partyInvites: !!partyUI, onParty: message => partyInvites?.receive(message), onInspect: message => inspector?.receive(message), onRelayStatus:chatUI.relayStatus, onPeer: addPeer, onMotion: setMotion, onLeave: leave,
-        onLook: (peerId, nextLook) => { if (!disposed) lobby.others.get(peerId)?.setLook(nextLook); },
-        onStatus: value => { if (!disposed && generation === bootGeneration) ui.status(value); },
-        onCount: number => { if (!disposed && generation === bootGeneration) ui.count(number); },
-        onChat: message => { if (!disposed) { chatUI.message(message); if(message.origin!=="battle"&&remote.has(message.id))lobby.bubble(message.id, message.text); } },
-        onWhisper: message => { if (!disposed) chatUI.whisper(message); },
-        onEmote: (peerId, value) => { if (!disposed) lobby.showEmote(peerId, value); },
-      });
-      if (disposed || generation !== bootGeneration) { await next.close(); return; }
-      network = next;
-      motionGate.reset();
-    } catch (error) {
-      if (disposed || generation !== bootGeneration) return;
-      ui.status("error"); chatUI.system("無法加入廣場，請按「重新連線」再試一次。");
-      console.warn("[south-gate] Could not connect", error.name);
-    }
-  }
-  lobby.sendPosition = dt => {
-    if (disposed) return;
-    const p = lobby.player, duration = Math.max(0.001, dt);
-    velocity = { x: (p.x - previous.x) / duration, y: (p.y - previous.y) / duration };
-    const speed = Math.hypot(velocity.x, velocity.y);
-    if (speed > area.speed) { velocity.x *= area.speed / speed; velocity.y *= area.speed / speed; }
-    previous = { x: p.x, y: p.y };
-    frameMotion = makeMotion();
-    if (network?.online && motionGate.shouldSend(frameMotion)) {
-      seq++; frameMotion.seq = seq;
-      void network.sendMotion(frameMotion).catch(() => {});
-    }
-  };
   const makeMotion = () => {
     const p = lobby.player;
     const base = { x: p.x, y: p.y, at: Date.now(), seq, f: encodeFacing(p) };
