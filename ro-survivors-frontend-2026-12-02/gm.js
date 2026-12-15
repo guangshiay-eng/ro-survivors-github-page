@@ -13,7 +13,7 @@
   function enable(){
     document.querySelectorAll("input,select,button").forEach(function(el){
       var t=(el.textContent||"")+(el.placeholder||"");
-      if(el.disabled) el.disabled=false;
+      if(el.disabled) el.disabled=false; if(el.tagName==="INPUT"){el.readOnly=false; el.removeAttribute("readonly"); el.style.pointerEvents="auto"; el.style.userSelect="text"; el.style.webkitUserSelect="text"; el.style.touchAction="manipulation";}
     });
   }
   new MutationObserver(enable).observe(document.documentElement,{childList:true,subtree:true});
