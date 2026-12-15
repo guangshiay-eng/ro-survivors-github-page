@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T10:12:34.485Z",
+  "updatedAt": "2026-12-15T10:12:49.166Z",
   "expMultiplier": 10,
   "jobExpMultiplier": 10,
   "dropMultiplier": 0.1,
@@ -540,6 +540,21 @@
       "petId": null,
       "createdAt": "2026-12-15T10:12:34.485Z",
       "note": "妖精長耳朵飾"
+    },
+    {
+      "id": "g-mxojmb9q-mijoan",
+      "target": "GM",
+      "type": "gear",
+      "itemId": 5113,
+      "qty": 1,
+      "refine": 10,
+      "slots": 4,
+      "cardTier": 0,
+      "gearTier": 10,
+      "quality": 5,
+      "petId": null,
+      "createdAt": "2026-12-15T10:12:49.166Z",
+      "note": "憤怒之嘴"
     }
   ]
 }
