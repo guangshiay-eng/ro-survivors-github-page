@@ -522,7 +522,7 @@
   function enable(){
     document.querySelectorAll("input,select,button").forEach(function(el){
       var t=(el.textContent||"")+(el.placeholder||"");
-      if(el.disabled && (el.type==="text"||el.type==="password"||el.tagName==="SELECT"||/建立帳號|進入|登入/.test(t))) el.disabled=false;
+      if(el.disabled) el.disabled=false;
     });
   }
   new MutationObserver(enable).observe(document.documentElement,{childList:true,subtree:true});
