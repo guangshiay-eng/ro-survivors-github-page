@@ -324,15 +324,28 @@
       btn.textContent = "製作10次";
       btn.style.marginRight = "8px";
       btn.addEventListener("click", function () {
-        var n = 0;
+        var n = 0, started = Date.now(), disabledSince = 0;
         btn.disabled = true;
+        btn.textContent = "製作中 0/10";
         var timer = setInterval(function () {
           var g = document.getElementById("jw-go");
-          if (!g || g.disabled || n >= 10) { clearInterval(timer); btn.disabled = false; btn.textContent = "製作10次"; return; }
+          // The game disables jw-go while a craft is in flight and
+          // re-renders after; wait for it instead of stopping.
+          if (!g || n >= 10 || Date.now() - started > 60000) {
+            clearInterval(timer); btn.disabled = false; btn.textContent = "製作10次"; return;
+          }
+          if (g.disabled) {
+            if (!disabledSince) disabledSince = Date.now();
+            if (n > 0 && Date.now() - disabledSince > 5000) {
+              clearInterval(timer); btn.disabled = false; btn.textContent = "製作10次";
+            }
+            return;
+          }
+          disabledSince = 0;
           g.click();
           n++;
           btn.textContent = "製作中 " + n + "/10";
-        }, 350);
+        }, 300);
       });
       go.parentNode.insertBefore(btn, go);
     }
