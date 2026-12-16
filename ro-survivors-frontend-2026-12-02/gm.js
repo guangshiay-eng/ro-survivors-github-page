@@ -534,7 +534,7 @@
       });
     }
     ch.on("presence", { event:"sync" }, sync);
-    ch.subscribe(function(status){
+    ch.subscribe(function(status){ window.__GM.presenceStatus=status; console.log("GM presence",status);
       if (status !== "SUBSCRIBED") return;
       setInterval(function(){
         var lobby = window.__GM && window.__GM.lobby;
