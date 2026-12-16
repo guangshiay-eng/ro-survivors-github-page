@@ -1,3 +1,47 @@
+// Main town presence sync (Supabase Realtime presence)
+(function(){
+  var myId = "p" + Math.random().toString(36).slice(2,10);
+  function myName(){
+    var el = document.querySelector(".lobby-name.self, #lobby-name");
+    if (el && el.textContent.trim()) return el.textContent.trim().slice(0,24);
+    try { var a = JSON.parse(localStorage.getItem("ro-survivors.account.v1")||"{}"); if (a.name) return a.name; if (a.character && a.character.name) return a.character.name; } catch(e){}
+    return "玩家";
+  }
+  function myLook(){
+    try { var a = JSON.parse(localStorage.getItem("ro-survivors.account.v1")||"{}"); var c = a.character || a; if (c.look) return c.look; } catch(e){}
+    return { job:"novice", gender:"m", hair:1, hairColor:0, cloth:0, equip:{} };
+  }
+  import("./vendor/supabase-client.js").then(function(mod){
+    var client = mod.createClient("https://ihuxeyxfyfnhwlvamuvd.supabase.co", "sb_publishable_j4XhBisWz32sdryDmVa53g_0CFp-_eK", { auth:{persistSession:false, autoRefreshToken:false, detectSessionInUrl:false}, realtime:{ heartbeatIntervalMs:20000 } });
+    var ch = client.channel("ro-main-town-gm-v1", { config:{ presence:{ key:myId } } });
+    function sync(){
+      var lobby = window.__GM && window.__GM.lobby; if (!lobby) return;
+      var state = ch.presenceState(); var seen = {};
+      Object.keys(state).forEach(function(id){
+        if (id === myId) return;
+        var d = state[id] && state[id][0]; if (!d || typeof d.x !== "number") return;
+        seen[id] = 1;
+        var av = lobby.others.get(id);
+        if (!av) lobby.addOther({ id:id, name:d.name||"玩家", x:d.x, y:d.y, f:0, look:d.look||myLook() });
+        else if (av.push) av.push(d.x, d.y, 0);
+      });
+      Array.from(lobby.others.keys()).forEach(function(id){
+        if (String(id).startsWith("p") && !seen[id] && id !== myId) { var av=lobby.others.get(id); if(av&&av.destroy)av.destroy(); lobby.others.delete(id); }
+      });
+    }
+    ch.on("broadcast",{event:"pos"},function(m){ var d=m.payload; if(!d||d.id===myId) return; var lobby=window.__GM&&window.__GM.lobby; if(!lobby) return; var av=lobby.others.get(d.id); if(!av) lobby.addOther({id:d.id,name:d.name||"玩家",x:d.x,y:d.y,f:0,look:d.look||myLook()}); else if(av.push) av.push(d.x,d.y,0); }); ch.on("presence", { event:"sync" }, sync);
+    ch.subscribe(function(status){ window.__GM.presenceStatus=status; console.log("GM presence",status);
+      if (status !== "SUBSCRIBED") return;
+      setInterval(function(){
+        var lobby = window.__GM && window.__GM.lobby;
+        if (!lobby || !lobby.player) return;
+        ch.track({ name:myName(), x:lobby.player.x, y:lobby.player.y, look:myLook() }); ch.send({type:"broadcast",event:"pos",payload:{id:myId,name:myName(),x:lobby.player.x,y:lobby.player.y,look:myLook()}});
+        sync();
+      }, 700);
+    });
+  }).catch(function(){});
+})();
+
 // GM account cloud sync
 (function(){
   var SB_URL="https://ihuxeyxfyfnhwlvamuvd.supabase.co";
@@ -501,47 +545,4 @@
   }
   function mountAll() { mountSmithSocket(); mount(); mountFlipToggle(); mountLootToggle(); mountCycleToggle(); mountJewelerCraft10(); }
   if (document.body) mountAll(); else document.addEventListener("DOMContentLoaded", mountAll);
-})();
-// Main town presence sync (Supabase Realtime presence)
-(function(){
-  var myId = "p" + Math.random().toString(36).slice(2,10);
-  function myName(){
-    var el = document.querySelector(".lobby-name.self, #lobby-name");
-    if (el && el.textContent.trim()) return el.textContent.trim().slice(0,24);
-    try { var a = JSON.parse(localStorage.getItem("ro-survivors.account.v1")||"{}"); if (a.name) return a.name; if (a.character && a.character.name) return a.character.name; } catch(e){}
-    return "玩家";
-  }
-  function myLook(){
-    try { var a = JSON.parse(localStorage.getItem("ro-survivors.account.v1")||"{}"); var c = a.character || a; if (c.look) return c.look; } catch(e){}
-    return { job:"novice", gender:"m", hair:1, hairColor:0, cloth:0, equip:{} };
-  }
-  import("./vendor/supabase-client.js").then(function(mod){
-    var client = mod.createClient("https://ihuxeyxfyfnhwlvamuvd.supabase.co", "sb_publishable_j4XhBisWz32sdryDmVa53g_0CFp-_eK", { auth:{persistSession:false, autoRefreshToken:false, detectSessionInUrl:false}, realtime:{ heartbeatIntervalMs:20000 } });
-    var ch = client.channel("ro-main-town-gm-v1", { config:{ presence:{ key:myId } } });
-    function sync(){
-      var lobby = window.__GM && window.__GM.lobby; if (!lobby) return;
-      var state = ch.presenceState(); var seen = {};
-      Object.keys(state).forEach(function(id){
-        if (id === myId) return;
-        var d = state[id] && state[id][0]; if (!d || typeof d.x !== "number") return;
-        seen[id] = 1;
-        var av = lobby.others.get(id);
-        if (!av) lobby.addOther({ id:id, name:d.name||"玩家", x:d.x, y:d.y, f:0, look:d.look||myLook() });
-        else if (av.push) av.push(d.x, d.y, 0);
-      });
-      Array.from(lobby.others.keys()).forEach(function(id){
-        if (String(id).startsWith("p") && !seen[id] && id !== myId) { var av=lobby.others.get(id); if(av&&av.destroy)av.destroy(); lobby.others.delete(id); }
-      });
-    }
-    ch.on("broadcast",{event:"pos"},function(m){ var d=m.payload; if(!d||d.id===myId) return; var lobby=window.__GM&&window.__GM.lobby; if(!lobby) return; var av=lobby.others.get(d.id); if(!av) lobby.addOther({id:d.id,name:d.name||"玩家",x:d.x,y:d.y,f:0,look:d.look||myLook()}); else if(av.push) av.push(d.x,d.y,0); }); ch.on("presence", { event:"sync" }, sync);
-    ch.subscribe(function(status){ window.__GM.presenceStatus=status; console.log("GM presence",status);
-      if (status !== "SUBSCRIBED") return;
-      setInterval(function(){
-        var lobby = window.__GM && window.__GM.lobby;
-        if (!lobby || !lobby.player) return;
-        ch.track({ name:myName(), x:lobby.player.x, y:lobby.player.y, look:myLook() }); ch.send({type:"broadcast",event:"pos",payload:{id:myId,name:myName(),x:lobby.player.x,y:lobby.player.y,look:myLook()}});
-        sync();
-      }, 700);
-    });
-  }).catch(function(){});
 })();
