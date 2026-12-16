@@ -214,6 +214,33 @@ async function startDevice(base, viewport, seed, enabled = true, protection = nu
   return page;
 }
 
+async function verifyWarningBackup(base) {
+  row = null;
+  const lease = randomUUID(), key = "ro-survivors.account.v1";
+  const protection = {history:[], rpc(name, args) {
+    if (name === "ro_cloud_claim") return {lease_id:lease,head:row && {revision:row.revision,updated_at:row.updated_at}};
+    assert.equal(name,"ro_cloud_commit");
+    assert.equal(args.p_lease,lease);
+    const head = {revision:randomUUID(),updated_at:new Date().toISOString()};
+    row = {...head,save:args.p_save};
+    return head;
+  }};
+  const source = await startDevice(base,{width:1280,height:900},oldCharacter,true,protection);
+  const stash = {kafra:90000000,dust:-2.5,inventory:[],jewels:{"o.critDmg.2":3,"r.basic-mage.4":1}};
+  await source.evaluate(([key,value])=>localStorage.setItem(key,JSON.stringify(value)),[key,stash]);
+  await passwordLogin(source,resetPassword);
+  assert.equal(row.save.data[key].dust,stash.dust);
+  assert.equal(row.save.data[key].kafra,stash.kafra);
+  await source.context().close();
+  const destination = await startDevice(base,{width:390,height:740},null,true,protection);
+  await passwordLogin(destination,resetPassword);
+  const restored = await destination.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);
+  assert.equal(restored.kafra,stash.kafra);
+  assert.equal(restored.dust,stash.dust);
+  assert.deepEqual(restored.jewels,stash.jewels);
+  await destination.context().close();
+}
+
 async function verifyRejectedFirstUpload(base) {
   row = null;
   const lease = randomUUID();
@@ -227,14 +254,14 @@ async function verifyRejectedFirstUpload(base) {
   await page.route("**/rpc/ro_cloud_commit",route => {
     attempts++;
     assert.equal(route.request().postDataJSON().p_revision,null);
-    return route.fulfill({status:422,json:{code:"PT422",message:"Invalid or duplicated gear"}});
+    return route.fulfill({status:422,json:{code:"PT422",message:"Invalid inventory"}});
   });
   await page.locator("#sp-login-tab").click();
   const panel = page.locator("#sp-login-panel");
   await panel.locator('input[name="email"]').fill(email);
   await panel.locator('input[name="password"]').fill(resetPassword);
   await panel.locator('input[name="password"]').press("Enter");
-  await panel.getByText(/進度未通過檢查.*裝備資料/).waitFor();
+  await panel.getByText(/進度未通過檢查.*背包/).waitFor();
   await panel.getByRole("button",{name:"查看本機角色"}).click();
   await page.locator("#charselect:not(.hidden)").waitFor();
   await page.locator("#charselect .cloud-sync-status[data-error]").waitFor();
@@ -915,6 +942,8 @@ try {
   await verifyManualImport(base);
   console.log("Checking first login with a rejected upload and local play");
   await verifyRejectedFirstUpload(base);
+  console.log("Checking unusual numeric values on first upload and restore on another device");
+  await verifyWarningBackup(base);
   console.log("Checking remembered email, sign-out, signed-in Play and South Gate entry");
   await verifyLoginOptions(base);
   console.log("Checking existing-account registration guidance and recovery");
