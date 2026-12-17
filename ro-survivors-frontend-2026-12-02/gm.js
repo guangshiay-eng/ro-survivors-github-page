@@ -55,6 +55,41 @@
     if (xhr.status === 200) cfg = JSON.parse(xhr.responseText);
   } catch (e) { /* offline / not deployed yet: defaults */ }
   if (cfg) Object.assign(window.__GM, cfg, { cardTiers: window.__GM.cardTiers });
+  // Daily Taiwan news phrases for the 15 Prontera town wanderers.
+  // NPCs discuss headlines naturally; the news provider is not mentioned in dialogue.
+  (function loadDailyTownNews() {
+    var phrases = Array.isArray(window.__GM.botPhrases) ? window.__GM.botPhrases : [];
+    var defaults = [
+      "有人要組隊嗎？", "主城今天好熱鬧", "剛打完一場，休息一下",
+      "賣卡片喔～", "等等去打王", "補師求組",
+      "精練又爆了…", "新來的嗎？歡迎！"
+    ];
+    defaults.forEach(function (line) { if (phrases.indexOf(line) < 0) phrases.push(line); });
+    window.__GM.botPhrases = phrases;
+    fetch("./npc-news.json?ts=" + Date.now(), { cache: "no-store" })
+      .then(function (response) { if (!response.ok) throw new Error("NPC news unavailable"); return response.json(); })
+      .then(function (data) {
+        var today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Taipei" }).format(new Date());
+        if (!data || data.date !== today || !Array.isArray(data.articles)) return;
+        var newsPhrases = [];
+        data.articles.slice(0, 8).forEach(function (article) {
+          if (!article || typeof article.title !== "string") return;
+          var headline = article.title.replace(/\\s+/g, " ").trim();
+          if (!headline) return;
+          if (headline.length > 26) headline = headline.slice(0, 25) + "…";
+          newsPhrases.push(
+            "你有看到今天那則「" + headline + "」嗎？",
+            "剛剛聽到有人在聊「" + headline + "」，真的假的？",
+            "最近怎麼連「" + headline + "」都上新聞了。",
+            "欸，你覺得「" + headline + "」這件事怎麼看？",
+            "我朋友剛提到「" + headline + "」，你有注意到嗎？"
+          );
+        });
+        newsPhrases.forEach(function (line) { if (phrases.indexOf(line) < 0) phrases.push(line); });
+      })
+      .catch(function () { /* Keep regular NPC chatter if today's headlines are unavailable. */ });
+  })();
+
 
   function applyGrant(g) {
     if (!g) return false;

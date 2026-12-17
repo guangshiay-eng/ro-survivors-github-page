@@ -1,0 +1,43 @@
+name: Refresh Prontera NPC daily news
+
+on:
+  schedule:
+    - cron: "17 */4 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/update-npc-news.yml"
+      - "scripts/update-npc-news.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prontera-npc-daily-news
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Fetch today's headlines
+        run: python scripts/update-npc-news.py
+      - name: Publish updated news data
+        run: |
+          if git diff --quiet -- ro-survivors-frontend-2026-12-02/npc-news.json; then
+            echo "No news data changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ro-survivors-frontend-2026-12-02/npc-news.json
+          git commit -m "Refresh daily Prontera NPC news"
+          git push
