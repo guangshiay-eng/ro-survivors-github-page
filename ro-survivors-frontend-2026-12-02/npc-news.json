@@ -1,150 +1,18 @@
 {
-  "date": "2026-12-17",
-  "updatedAt": "2026-12-17T20:58:25.895273+08:00",
+  "date": "2026-12-18",
+  "updatedAt": "2026-12-18T04:47:01.252798+08:00",
   "articles": [
     {
-      "title": "衛福部打造「7星聯盟」 分進合擊深化醫療合作",
-      "category": "生活",
-      "publishedAt": "2026-12-17T19:30:29+08:00",
-      "url": "https://www.cna.com.tw/news/ahel/202612170323.aspx"
+      "title": "美眾院委員會提10項建議 籲深化美台合作、強化台灣防衛能力",
+      "category": "政治",
+      "publishedAt": "2026-12-18T01:48:52+08:00",
+      "url": "https://www.cna.com.tw/news/aipl/202612180003.aspx"
     },
     {
-      "title": "天染工坊展創作協作精神 成果登工藝之夢特展",
-      "category": "生活",
-      "publishedAt": "2026-12-17T19:14:14+08:00",
-      "url": "https://www.cna.com.tw/news/acul/202612170316.aspx"
-    },
-    {
-      "title": "中國商務部對3家歐盟在中企業展開外國補貼初步調查",
-      "category": "兩岸",
-      "publishedAt": "2026-12-17T19:13:12+08:00",
-      "url": "https://www.cna.com.tw/news/acn/202612170315.aspx"
-    },
-    {
-      "title": "遭指司法介入北市長選舉 法務部發聲明駁斥",
-      "category": "社會",
-      "publishedAt": "2026-12-17T19:11:10+08:00",
-      "url": "https://www.cna.com.tw/news/asoc/202612170314.aspx"
-    },
-    {
-      "title": "巴基斯坦南部汽車墜入運河 一家10口喪命",
-      "category": "國際",
-      "publishedAt": "2026-12-17T19:07:08+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612170313.aspx"
-    },
-    {
-      "title": "花蓮國光商工申請改辦基金會遭拒 逆轉敗訴確定",
-      "category": "社會",
-      "publishedAt": "2026-12-17T19:07:06+08:00",
-      "url": "https://www.cna.com.tw/news/asoc/202612170312.aspx"
-    },
-    {
-      "title": "國銀對中小企業放款前10月增額7307億 寫同期新高",
+      "title": "歐洲央行如預期升息、英國意外按兵不動 歐股收高",
       "category": "財經",
-      "publishedAt": "2026-12-17T19:02:04+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612170311.aspx"
-    },
-    {
-      "title": "證交所再度放寬注意暨處置規定 新制12/18起實施",
-      "category": "財經",
-      "publishedAt": "2026-12-17T18:59:02+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612170310.aspx"
-    },
-    {
-      "title": "北市中山區路樹傾倒砸車 無人傷亡",
-      "category": "社會",
-      "publishedAt": "2026-12-17T18:54:59+08:00",
-      "url": "https://www.cna.com.tw/news/asoc/202612170309.aspx"
-    },
-    {
-      "title": "鄭銘謙談國民參審國安案遭高金枝指說謊 法務部澄清：均據實說明",
-      "category": "社會",
-      "publishedAt": "2026-12-17T18:52:57+08:00",
-      "url": "https://www.cna.com.tw/news/asoc/202612170308.aspx"
-    },
-    {
-      "title": "川習四會 陸委會：新華社通稿是曲解",
-      "category": "兩岸",
-      "publishedAt": "2026-12-17T18:49:55+08:00",
-      "url": "https://www.cna.com.tw/news/acn/202612170307.aspx"
-    },
-    {
-      "title": "貝森特：輝達H200是美國銷中最先進晶片 未來門檻將提高",
-      "category": "國際",
-      "publishedAt": "2026-12-17T18:49:53+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612170306.aspx"
-    },
-    {
-      "title": "核安會：海域監測樣品無輻射異常 魚體檢測小於最低可測值",
-      "category": "財經",
-      "publishedAt": "2026-12-17T18:48:51+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612170305.aspx"
-    },
-    {
-      "title": "緯來推運動創作者品牌 APP升級活動抽台積電股票1張",
-      "category": "運動",
-      "publishedAt": "2026-12-17T18:48:49+08:00",
-      "url": "https://www.cna.com.tw/news/aspt/202612170304.aspx"
-    },
-    {
-      "title": "林宸佑涉共諜案二度交保遭撤銷 法院更裁羈押禁見",
-      "category": "社會",
-      "publishedAt": "2026-12-17T18:47:47+08:00",
-      "url": "https://www.cna.com.tw/news/asoc/202612170303.aspx"
-    },
-    {
-      "title": "美管制晶背供電 經部將反映產業需求、爭取更便利措施",
-      "category": "財經",
-      "publishedAt": "2026-12-17T18:44:45+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612170302.aspx"
-    },
-    {
-      "title": "股災及暖冬效應 吳昕陽：第4季面臨挑戰壓力",
-      "category": "財經",
-      "publishedAt": "2026-12-17T18:40:42+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612170301.aspx"
-    },
-    {
-      "title": "和椿：半導體次系統接單看佳 明年規劃擴產",
-      "category": "財經",
-      "publishedAt": "2026-12-17T18:36:40+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612170300.aspx"
-    },
-    {
-      "title": "吳克群出席中國文聯 梁文傑：加入就是向中共效忠",
-      "category": "兩岸",
-      "publishedAt": "2026-12-17T18:35:38+08:00",
-      "url": "https://www.cna.com.tw/news/acn/202612170299.aspx"
-    },
-    {
-      "title": "藍海饌無預警停業廠房搬空 新北消保官籲2方式追退款",
-      "category": "地方",
-      "publishedAt": "2026-12-17T18:34:36+08:00",
-      "url": "https://www.cna.com.tw/news/aloc/202612170298.aspx"
-    },
-    {
-      "title": "校事會議將退場 受理認定及大小案分流機制仍保留",
-      "category": "生活",
-      "publishedAt": "2026-12-17T18:34:34+08:00",
-      "url": "https://www.cna.com.tw/news/ahel/202612170297.aspx"
-    },
-    {
-      "title": "BTS新加坡開唱帶動經濟效應 魚尾獅亮紅燈應援",
-      "category": "國際",
-      "publishedAt": "2026-12-17T18:33:32+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612170296.aspx"
-    },
-    {
-      "title": "廈門翔安機場啟用引金門飛安疑慮 陳玉珍：務實溝通共保飛安",
-      "category": "地方",
-      "publishedAt": "2026-12-17T18:32:30+08:00",
-      "url": "https://www.cna.com.tw/news/aloc/202612170295.aspx"
-    },
-    {
-      "title": "連賢明：台灣明年經濟有「3率」變數 AI續熱與否看資本支出",
-      "category": "財經",
-      "publishedAt": "2026-12-17T18:32:28+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612170294.aspx"
+      "publishedAt": "2026-12-18T01:44:49+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612180002.aspx"
     }
   ]
 }
