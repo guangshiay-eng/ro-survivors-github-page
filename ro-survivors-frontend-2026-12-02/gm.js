@@ -544,7 +544,7 @@
   }
   function snapshot(lobby) {
     if (!lobby || !lobby.player || !lobby.look) return null;
-    var name = cleanName(lobby.name);
+    var name = cleanName(lobby.nameLabel && lobby.nameLabel.textContent);
     var look = cleanLook(lobby.look);
     var x = lobby.player.x, y = lobby.player.y;
     if (!name || !look || !Number.isFinite(x) || !Number.isFinite(y)) return null;
@@ -587,9 +587,9 @@
     Object.keys(state || {}).forEach(function (key) {
       if (key === selfId || !Array.isArray(state[key])) return;
       var entries = state[key];
-      var value = entries[entries.length - 1];
-      if (!value || !String(value.id || key).startsWith(PREFIX)) return;
-      value.id = value.id || key;
+      var source = entries[entries.length - 1];
+      if (!source || !String(source.id || key).startsWith(PREFIX)) return;
+      var value = Object.assign({}, source, { id: source.id || key });
       active.add(value.id);
       applyPeer(value);
     });
@@ -613,7 +613,9 @@
     closed = true; subscribed = false; activeLobby = null;
     clearInterval(moveTimer); clearInterval(trackTimer); clearInterval(reconcileTimer);
     moveTimer = trackTimer = reconcileTimer = null;
-    if (channel && oldClient) oldClient.removeChannel(channel).catch(function () {});
+    if (channel && oldClient) oldClient.removeChannel(channel).catch(function () {}).finally(function () {
+      try { oldClient.realtime.disconnect(); } catch (error) {}
+    });
     channel = null; client = null; lastSent = "";
   }
   async function start(lobby) {
