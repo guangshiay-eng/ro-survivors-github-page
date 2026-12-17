@@ -106,8 +106,8 @@ class SupabasePlazaNetwork {
       if (this.closed || this.channel !== channel || result !== "ok") return;
       this.online = true;
       this.welcomed = false;
-      this.on.status("online");
       this.syncPeers();
+      this.on.status("online");
       clearInterval(this.trackTimer);
       this.trackTimer = setInterval(() => {
         const current = this.snapshot();
