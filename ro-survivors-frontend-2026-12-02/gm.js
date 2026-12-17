@@ -1,47 +1,104 @@
-// Main town presence sync (Supabase Realtime presence)
+// Main Prontera plaza presence sync uses the same Realtime project as the standalone town.
 (function(){
-  var myId = "p" + Math.random().toString(36).slice(2,10);
+  var myId="gm-"+Math.random().toString(36).slice(2,12),client=null,channel=null,retryTimer=null,sendTimer=null;
+  var retryDelay=1000,disposed=false,lastTracked=0;
   function myName(){
-    var el = document.querySelector(".lobby-name.self, #lobby-name");
-    if (el && el.textContent.trim()) return el.textContent.trim().slice(0,24);
-    try { var a = JSON.parse(localStorage.getItem("ro-survivors.account.v1")||"{}"); if (a.name) return a.name; if (a.character && a.character.name) return a.character.name; } catch(e){}
+    var el=document.querySelector(".lobby-name.self, #lobby-name");
+    if(el&&el.textContent.trim())return el.textContent.trim().slice(0,24);
+    try{var a=JSON.parse(localStorage.getItem("ro-survivors.account.v1")||"{}");if(a.name)return a.name;if(a.character&&a.character.name)return a.character.name;}catch(e){}
     return "玩家";
   }
   function myLook(){
-    try { var a = JSON.parse(localStorage.getItem("ro-survivors.account.v1")||"{}"); var c = a.character || a; if (c.look) return c.look; } catch(e){}
-    return { job:"novice", gender:"m", hair:1, hairColor:0, cloth:0, equip:{} };
+    try{var a=JSON.parse(localStorage.getItem("ro-survivors.account.v1")||"{}"),c=a.character||a;if(c.look)return c.look;}catch(e){}
+    return {job:"novice",gender:"m",hair:1,hairColor:0,cloth:0,equip:{}};
   }
-  import("./vendor/supabase-client.js").then(function(mod){
-    var client = mod.createClient("https://ihuxeyxfyfnhwlvamuvd.supabase.co", "sb_publishable_j4XhBisWz32sdryDmVa53g_0CFp-_eK", { auth:{persistSession:false, autoRefreshToken:false, detectSessionInUrl:false}, realtime:{ heartbeatIntervalMs:20000 } });
-    var ch = client.channel("ro-main-town-gm-v1", { config:{ presence:{ key:myId } } });
-    function sync(){
-      var lobby = window.__GM && window.__GM.lobby; if (!lobby) return;
-      var state = ch.presenceState(); var seen = {};
-      Object.keys(state).forEach(function(id){
-        if (id === myId) return;
-        var d = state[id] && state[id][0]; if (!d || typeof d.x !== "number") return;
-        seen[id] = 1;
-        var av = lobby.others.get(id);
-        if (!av) lobby.addOther({ id:id, name:d.name||"玩家", x:d.x, y:d.y, f:0, look:d.look||myLook() });
-        else if (av.push) av.push(d.x, d.y, 0);
-      });
-      Array.from(lobby.others.keys()).forEach(function(id){
-        if (String(id).startsWith("p") && !seen[id] && id !== myId) { var av=lobby.others.get(id); if(av&&av.destroy)av.destroy(); lobby.others.delete(id); }
-      });
-    }
-    ch.on("broadcast",{event:"pos"},function(m){ var d=m.payload; if(!d||d.id===myId) return; var lobby=window.__GM&&window.__GM.lobby; if(!lobby) return; var av=lobby.others.get(d.id); if(!av) lobby.addOther({id:d.id,name:d.name||"玩家",x:d.x,y:d.y,f:0,look:d.look||myLook()}); else if(av.push) av.push(d.x,d.y,0); }); ch.on("presence", { event:"sync" }, sync);
-    ch.subscribe(function(status){ (window.__GM=window.__GM||{}).presenceStatus=status; console.log("GM presence",status);
-      if (status !== "SUBSCRIBED") return;
-      setInterval(function(){
-        var lobby = window.__GM && window.__GM.lobby;
-        if (!lobby || !lobby.player) return;
-        ch.track({ name:myName(), x:lobby.player.x, y:lobby.player.y, look:myLook() }); ch.send({type:"broadcast",event:"pos",payload:{id:myId,name:myName(),x:lobby.player.x,y:lobby.player.y,look:myLook()}});
-        sync();
-      }, 700);
+  function setStatus(value){
+    (window.__GM=window.__GM||{}).presenceStatus=value;
+    if(value!=="SUBSCRIBED")console.warn("Main plaza presence:",value);
+    else console.info("Main plaza presence: connected");
+  }
+  function lobby(){return window.__GM&&window.__GM.lobby;}
+  function valid(p){return p&&typeof p.id==="string"&&p.id.indexOf("gm-")===0&&Number.isFinite(p.x)&&Number.isFinite(p.y);}
+  function show(p){
+    var game=lobby();if(!game||!game.others||!valid(p))return;
+    var av=game.others.get(p.id);
+    if(!av){try{game.addOther({id:p.id,name:typeof p.name==="string"?p.name.slice(0,24):"玩家",x:p.x,y:p.y,f:0,look:p.look||myLook()});}
+      catch(e){console.warn("Main plaza avatar render failed",e&&e.name);}}
+    else if(av.push)av.push(p.x,p.y,0);
+  }
+  function sync(){
+    if(!channel)return;
+    var game=lobby();if(!game||!game.others)return;
+    var state=channel.presenceState()||{},seen=Object.create(null);
+    Object.keys(state).forEach(function(id){
+      if(id===myId)return;
+      var rows=state[id],p=Array.isArray(rows)?rows[0]:null;
+      if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.y))return;
+      seen[id]=true;show({id:id,name:p.name,x:p.x,y:p.y,look:p.look});
     });
-  }).catch(function(){});
+    Array.from(game.others.keys()).forEach(function(id){
+      if(typeof id==="string"&&id.indexOf("gm-")===0&&!seen[id]){
+        var av=game.others.get(id);if(av&&av.destroy)av.destroy();game.others.delete(id);
+      }
+    });
+  }
+  function stopTimer(){if(sendTimer)clearInterval(sendTimer);sendTimer=null;}
+  function reconnect(reason){
+    stopTimer();setStatus(reason||"RECONNECTING");
+    if(disposed||retryTimer)return;
+    var delay=retryDelay;retryDelay=Math.min(retryDelay*2,15000);
+    retryTimer=setTimeout(function(){
+      retryTimer=null;var previous=channel;channel=null;
+      Promise.resolve(previous&&client?client.removeChannel(previous):null).catch(function(){}).then(connect);
+    },delay);
+  }
+  function connect(){
+    if(disposed||channel)return;
+    Promise.all([
+      import("./vendor/supabase-client.js"),
+      fetch("./standalone-town-config.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw Error("town_config_unavailable");return r.json();})
+    ]).then(function(values){
+      if(disposed||channel)return;
+      var config=values[1],createClient=values[0].createClient;
+      if(!config||typeof config.supabaseUrl!=="string"||!config.supabaseUrl.startsWith("https://")
+        ||typeof config.publishableKey!=="string"||!config.publishableKey.startsWith("sb_publishable_"))throw Error("invalid_town_config");
+      if(!client)client=createClient(config.supabaseUrl,config.publishableKey,{
+        auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false},realtime:{heartbeatIntervalMs:20000}
+      });
+      var current=client.channel("ro-main-town-gm-v1",{config:{presence:{key:myId},broadcast:{ack:false,self:false}}});
+      channel=current;
+      current.on("broadcast",{event:"pos"},function(m){if(m&&m.payload&&m.payload.id!==myId)show(m.payload);});
+      current.on("presence",{event:"sync"},sync);
+      current.subscribe(function(status){
+        if(channel!==current||disposed)return;
+        setStatus(status);
+        if(status==="SUBSCRIBED"){
+          retryDelay=1000;if(retryTimer){clearTimeout(retryTimer);retryTimer=null;}
+          lastTracked=0;sync();stopTimer();
+          sendTimer=setInterval(function(){
+            if(channel!==current||disposed)return;
+            var game=lobby();if(!game||!game.player)return;
+            var p={id:myId,name:myName(),x:game.player.x,y:game.player.y,look:myLook()};
+            if(!Number.isFinite(p.x)||!Number.isFinite(p.y))return;
+            if(Date.now()-lastTracked>=2000){
+              lastTracked=Date.now();
+              Promise.resolve(current.track({name:p.name,x:p.x,y:p.y,look:p.look})).then(sync).catch(function(){});
+            }
+            current.send({type:"broadcast",event:"pos",payload:p});sync();
+          },700);
+        }else if(["CHANNEL_ERROR","TIMED_OUT","CLOSED"].includes(status))reconnect(status);
+      });
+    }).catch(function(error){
+      console.warn("Main plaza presence setup failed",error&&error.message);reconnect("CONFIG_ERROR");
+    });
+  }
+  window.addEventListener("pagehide",function(){
+    disposed=true;stopTimer();if(retryTimer)clearTimeout(retryTimer);retryTimer=null;
+    var previous=channel;channel=null;if(previous&&client)client.removeChannel(previous).catch(function(){});
+  },{once:true});
+  connect();
 })();
-
+ 
 // GM account cloud sync
 (function(){
   var SB_URL="https://ihuxeyxfyfnhwlvamuvd.supabase.co";
