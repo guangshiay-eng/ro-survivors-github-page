@@ -1,4 +1,4 @@
-let panel;
+let panel, townUsePlaza;
 export const p2p = {
   id: "p2p", apiVersion: 1,
   hooks: {
@@ -17,6 +17,7 @@ export const p2p = {
           const { createPanel } = await import("./panel.js");
           if (!entry.isConnected) return;
           panel ??= createPanel(entry);
+          panel.attach(townUsePlaza);
           panel.open();
         } catch (error) {
           console.warn("[p2p]", error.name);
@@ -26,7 +27,12 @@ export const p2p = {
       return () => { panel?.destroy(); panel = null; entry.remove(); };
     },
     town({ usePlaza }) {
-      if (usePlaza) return panel?.attach(usePlaza);
+      townUsePlaza = usePlaza;
+      const dispose = panel?.attach(usePlaza);
+      return () => {
+        if (townUsePlaza === usePlaza) townUsePlaza = null;
+        dispose?.();
+      };
     },
   },
 };
