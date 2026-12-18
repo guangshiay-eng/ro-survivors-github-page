@@ -1,7 +1,109 @@
 {
   "date": "2026-12-18",
-  "updatedAt": "2026-12-18T04:47:01.252798+08:00",
+  "updatedAt": "2026-12-18T09:02:12.263409+08:00",
   "articles": [
+    {
+      "title": "歐洲議會通過對澳洲關係決議 強調支持台海和平穩定",
+      "category": "國際",
+      "publishedAt": "2026-12-18T08:47:43+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612180023.aspx"
+    },
+    {
+      "title": "美商務部長稱黃樂很快被起訴 參院作證5大重點一次看",
+      "category": "國際",
+      "publishedAt": "2026-12-18T08:45:39+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612180021.aspx"
+    },
+    {
+      "title": "美加軍方布置耶誕老人追蹤中心 延續71年傳統守護孩童夢想",
+      "category": "國際",
+      "publishedAt": "2026-12-18T08:39:36+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612180020.aspx"
+    },
+    {
+      "title": "川普看好范斯盧比歐拚2028大選 稱聯手無人能敵",
+      "category": "國際",
+      "publishedAt": "2026-12-18T08:28:34+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612180019.aspx"
+    },
+    {
+      "title": "美國會委員會年度報告 美應回應中共跨國鎮壓",
+      "category": "國際",
+      "publishedAt": "2026-12-18T08:07:30+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612180017.aspx"
+    },
+    {
+      "title": "美股費半飆8%、台積電ADR漲7% 台股吹響續攻號角",
+      "category": "財經",
+      "publishedAt": "2026-12-18T07:58:27+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612180016.aspx"
+    },
+    {
+      "title": "AI資料中心需求強勁 美光預估第2季營收優於市場預期",
+      "category": "國際",
+      "publishedAt": "2026-12-18T06:56:20+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612180014.aspx"
+    },
+    {
+      "title": "川普力挺商務部長盧特尼克 肯定參院作證強硬表現",
+      "category": "國際",
+      "publishedAt": "2026-12-18T06:53:18+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612180013.aspx"
+    },
+    {
+      "title": "美兩院壓倒性推翻川普否決 艾普斯坦檔案法案過關",
+      "category": "國際",
+      "publishedAt": "2026-12-18T06:00:15+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612180012.aspx"
+    },
+    {
+      "title": "美股延續反彈走勢 道瓊漲逾千點、那指收高4.1%",
+      "category": "財經",
+      "publishedAt": "2026-12-18T05:36:12+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612180011.aspx"
+    },
+    {
+      "title": "中東油輪遇襲加劇供應疑慮 國際油價續漲",
+      "category": "財經",
+      "publishedAt": "2026-12-18T05:01:10+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612180010.aspx"
+    },
+    {
+      "title": "美商務部長：將發布晶片追蹤新規定 防堵走私中國",
+      "category": "國際",
+      "publishedAt": "2026-12-18T04:52:07+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612180009.aspx"
+    },
+    {
+      "title": "長鑫存儲、DeepSeek未列黑名單 美商務部長歸咎貿易團隊",
+      "category": "國際",
+      "publishedAt": "2026-12-18T04:19:05+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612180008.aspx"
+    },
+    {
+      "title": "英相柏南提重塑國家10年計畫 上議院改革入列",
+      "category": "國際",
+      "publishedAt": "2026-12-18T03:56:02+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612180007.aspx"
+    },
+    {
+      "title": "黃仁勳婚外情涉安全風險 美商務部長：應對他進行調查",
+      "category": "國際",
+      "publishedAt": "2026-12-18T03:52:00+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612180006.aspx"
+    },
+    {
+      "title": "美商務部長參院作證提台灣 稱中國若攻台就麻煩大了",
+      "category": "國際",
+      "publishedAt": "2026-12-18T03:28:57+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612180005.aspx"
+    },
+    {
+      "title": "川普否決艾普斯坦檔案公開法案 遭美眾院壓倒性推翻",
+      "category": "國際",
+      "publishedAt": "2026-12-18T02:06:54+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612180004.aspx"
+    },
     {
       "title": "美眾院委員會提10項建議 籲深化美台合作、強化台灣防衛能力",
       "category": "政治",
