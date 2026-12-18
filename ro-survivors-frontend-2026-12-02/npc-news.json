@@ -1,120 +1,150 @@
 {
   "date": "2026-12-18",
-  "updatedAt": "2026-12-18T09:02:12.263409+08:00",
+  "updatedAt": "2026-12-18T12:53:19.726747+08:00",
   "articles": [
     {
-      "title": "歐洲議會通過對澳洲關係決議 強調支持台海和平穩定",
+      "title": "美人口成長率創歷史新低 移民淨移入72年來首度轉負",
       "category": "國際",
-      "publishedAt": "2026-12-18T08:47:43+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612180023.aspx"
+      "publishedAt": "2026-12-18T12:03:09+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612180091.aspx"
     },
     {
-      "title": "美商務部長稱黃樂很快被起訴 參院作證5大重點一次看",
-      "category": "國際",
-      "publishedAt": "2026-12-18T08:45:39+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612180021.aspx"
-    },
-    {
-      "title": "美加軍方布置耶誕老人追蹤中心 延續71年傳統守護孩童夢想",
-      "category": "國際",
-      "publishedAt": "2026-12-18T08:39:36+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612180020.aspx"
-    },
-    {
-      "title": "川普看好范斯盧比歐拚2028大選 稱聯手無人能敵",
-      "category": "國際",
-      "publishedAt": "2026-12-18T08:28:34+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612180019.aspx"
-    },
-    {
-      "title": "美國會委員會年度報告 美應回應中共跨國鎮壓",
-      "category": "國際",
-      "publishedAt": "2026-12-18T08:07:30+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612180017.aspx"
-    },
-    {
-      "title": "美股費半飆8%、台積電ADR漲7% 台股吹響續攻號角",
+      "title": "貝爾威勒掛牌上市 徐瑞瑛：力拓機器人、航太等市場",
       "category": "財經",
-      "publishedAt": "2026-12-18T07:58:27+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612180016.aspx"
+      "publishedAt": "2026-12-18T11:59:05+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612180089.aspx"
     },
     {
-      "title": "AI資料中心需求強勁 美光預估第2季營收優於市場預期",
+      "title": "校事會議將退場 全中教盼重建教師尊嚴與校園信任",
+      "category": "生活",
+      "publishedAt": "2026-12-18T11:52:59+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612180086.aspx"
+    },
+    {
+      "title": "共和黨推翻否決又拷問盧特尼克 川普鐵腕掌控顯鬆動",
       "category": "國際",
-      "publishedAt": "2026-12-18T06:56:20+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612180014.aspx"
+      "publishedAt": "2026-12-18T11:46:36+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612180075.aspx"
     },
     {
-      "title": "川普力挺商務部長盧特尼克 肯定參院作證強硬表現",
+      "title": "韓國對美投資將再撥2515億元 推動德州燃氣發電計畫",
       "category": "國際",
-      "publishedAt": "2026-12-18T06:53:18+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612180013.aspx"
+      "publishedAt": "2026-12-18T11:45:34+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612180074.aspx"
     },
     {
-      "title": "美兩院壓倒性推翻川普否決 艾普斯坦檔案法案過關",
+      "title": "邦代槍擊案調查未見情報疏失 指澳洲猶太人仍受威脅",
       "category": "國際",
-      "publishedAt": "2026-12-18T06:00:15+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612180012.aspx"
+      "publishedAt": "2026-12-18T11:44:31+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612180073.aspx"
     },
     {
-      "title": "美股延續反彈走勢 道瓊漲逾千點、那指收高4.1%",
-      "category": "財經",
-      "publishedAt": "2026-12-18T05:36:12+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612180011.aspx"
-    },
-    {
-      "title": "中東油輪遇襲加劇供應疑慮 國際油價續漲",
-      "category": "財經",
-      "publishedAt": "2026-12-18T05:01:10+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612180010.aspx"
-    },
-    {
-      "title": "美商務部長：將發布晶片追蹤新規定 防堵走私中國",
+      "title": "研究：沖繩PFAS污染估影響百萬人 美軍基地疑為源頭",
       "category": "國際",
-      "publishedAt": "2026-12-18T04:52:07+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612180009.aspx"
+      "publishedAt": "2026-12-18T11:36:29+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612180072.aspx"
     },
     {
-      "title": "長鑫存儲、DeepSeek未列黑名單 美商務部長歸咎貿易團隊",
-      "category": "國際",
-      "publishedAt": "2026-12-18T04:19:05+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612180008.aspx"
+      "title": "林信吾殺2警改判無期 受害家屬難接受當場昏倒",
+      "category": "社會",
+      "publishedAt": "2026-12-18T11:34:27+08:00",
+      "url": "https://www.cna.com.tw/news/asoc/202612180071.aspx"
     },
     {
-      "title": "英相柏南提重塑國家10年計畫 上議院改革入列",
-      "category": "國際",
-      "publishedAt": "2026-12-18T03:56:02+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612180007.aspx"
-    },
-    {
-      "title": "黃仁勳婚外情涉安全風險 美商務部長：應對他進行調查",
-      "category": "國際",
-      "publishedAt": "2026-12-18T03:52:00+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612180006.aspx"
-    },
-    {
-      "title": "美商務部長參院作證提台灣 稱中國若攻台就麻煩大了",
-      "category": "國際",
-      "publishedAt": "2026-12-18T03:28:57+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612180005.aspx"
-    },
-    {
-      "title": "川普否決艾普斯坦檔案公開法案 遭美眾院壓倒性推翻",
-      "category": "國際",
-      "publishedAt": "2026-12-18T02:06:54+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612180004.aspx"
-    },
-    {
-      "title": "美眾院委員會提10項建議 籲深化美台合作、強化台灣防衛能力",
+      "title": "鳳翔專案 第3批首3架F-16V飛抵台東志航基地",
       "category": "政治",
-      "publishedAt": "2026-12-18T01:48:52+08:00",
-      "url": "https://www.cna.com.tw/news/aipl/202612180003.aspx"
+      "publishedAt": "2026-12-18T11:29:25+08:00",
+      "url": "https://www.cna.com.tw/news/aipl/202612180070.aspx"
     },
     {
-      "title": "歐洲央行如預期升息、英國意外按兵不動 歐股收高",
+      "title": "拚春節前普發1萬元 總統府盼總預算明年1月5日前三讀",
+      "category": "政治",
+      "publishedAt": "2026-12-18T11:27:23+08:00",
+      "url": "https://www.cna.com.tw/news/aipl/202612180069.aspx"
+    },
+    {
+      "title": "外媒：中國低負荷、廢棄資料中心越來越多",
+      "category": "兩岸",
+      "publishedAt": "2026-12-18T11:25:21+08:00",
+      "url": "https://www.cna.com.tw/news/acn/202612180068.aspx"
+    },
+    {
+      "title": "總統府羊年春聯「八方吉羊」亮相 元旦起可索取",
+      "category": "政治",
+      "publishedAt": "2026-12-18T11:25:18+08:00",
+      "url": "https://www.cna.com.tw/news/aipl/202612180067.aspx"
+    },
+    {
+      "title": "學團籲世新恢復系辦系秘 公開人力配置業務職掌",
+      "category": "政治",
+      "publishedAt": "2026-12-18T11:24:16+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612180066.aspx"
+    },
+    {
+      "title": "日本央行升息至1.5% 利率創31年來新高",
+      "category": "國際",
+      "publishedAt": "2026-12-18T11:22:14+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612180065.aspx"
+    },
+    {
+      "title": "台股盤中漲幅收斂 營建與機器人股走強",
       "category": "財經",
-      "publishedAt": "2026-12-18T01:44:49+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612180002.aspx"
+      "publishedAt": "2026-12-18T11:19:12+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612180064.aspx"
+    },
+    {
+      "title": "國防大學軍紀風波 府：賴總統主動要求不再處罰",
+      "category": "政治",
+      "publishedAt": "2026-12-18T11:17:10+08:00",
+      "url": "https://www.cna.com.tw/news/aipl/202612180063.aspx"
+    },
+    {
+      "title": "陸委會發布澳門移交27年情勢報告 指國安成為社會運作準則",
+      "category": "兩岸",
+      "publishedAt": "2026-12-18T11:16:08+08:00",
+      "url": "https://www.cna.com.tw/news/acn/202612180062.aspx"
+    },
+    {
+      "title": "馬德案延宕 劍青檢改籲建立國安證據程序規範",
+      "category": "社會",
+      "publishedAt": "2026-12-18T11:15:05+08:00",
+      "url": "https://www.cna.com.tw/news/asoc/202612180061.aspx"
+    },
+    {
+      "title": "2026台灣10大新聞 九合一大選、台股市值躍升全球第4領銜",
+      "category": "生活",
+      "publishedAt": "2026-12-18T11:05:03+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612180060.aspx"
+    },
+    {
+      "title": "2026中國10大新聞 川習會、西藏山洪釀災受關注",
+      "category": "生活",
+      "publishedAt": "2026-12-18T11:04:01+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612180059.aspx"
+    },
+    {
+      "title": "兩岸就翔安機場簽署協議 沈有忠：不可能完全沒有往來",
+      "category": "兩岸",
+      "publishedAt": "2026-12-18T11:00:59+08:00",
+      "url": "https://www.cna.com.tw/news/acn/202612180058.aspx"
+    },
+    {
+      "title": "白指外國補助款入個人帳戶 沈伯洋反駁控誹謗",
+      "category": "政治",
+      "publishedAt": "2026-12-18T10:59:57+08:00",
+      "url": "https://www.cna.com.tw/news/aipl/202612180057.aspx"
+    },
+    {
+      "title": "大法院長彈劾案 韓總統李在明支持率探低、高麗大學生譴責",
+      "category": "國際",
+      "publishedAt": "2026-12-18T10:55:54+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612180056.aspx"
+    },
+    {
+      "title": "川習四會涉台灣議題 沈有忠：中方過度超譯與扭曲",
+      "category": "兩岸",
+      "publishedAt": "2026-12-18T10:48:52+08:00",
+      "url": "https://www.cna.com.tw/news/acn/202612180055.aspx"
     }
   ]
 }
