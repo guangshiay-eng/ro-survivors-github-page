@@ -1,7 +1,19 @@
 {
   "date": "2026-12-19",
-  "updatedAt": "2026-12-19T00:44:16.115442+08:00",
+  "updatedAt": "2026-12-19T04:43:47.277666+08:00",
   "articles": [
+    {
+      "title": "美參院通過跨黨派農業法案 食品補助改革延後2年實施",
+      "category": "國際",
+      "publishedAt": "2026-12-19T02:34:46+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612190004.aspx"
+    },
+    {
+      "title": "科技大廠AI投資消息激勵 歐股隨全球股市回彈",
+      "category": "財經",
+      "publishedAt": "2026-12-19T01:32:43+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612190003.aspx"
+    },
     {
       "title": "美光財測未滿足市場期待 早盤重挫逾10%",
       "category": "財經",
