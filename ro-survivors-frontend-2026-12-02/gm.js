@@ -1,3 +1,47 @@
+// Main town presence sync (Supabase Realtime presence)
+(function(){
+  var myId = "p" + Math.random().toString(36).slice(2,10);
+  function myName(){
+    var el = document.querySelector(".lobby-name.self, #lobby-name");
+    if (el && el.textContent.trim()) return el.textContent.trim().slice(0,24);
+    try { var a = JSON.parse(localStorage.getItem("ro-survivors.account.v1")||"{}"); if (a.name) return a.name; if (a.character && a.character.name) return a.character.name; } catch(e){}
+    return "玩家";
+  }
+  function myLook(){
+    try { var a = JSON.parse(localStorage.getItem("ro-survivors.account.v1")||"{}"); var c = a.character || a; if (c.look) return c.look; } catch(e){}
+    return { job:"novice", gender:"m", hair:1, hairColor:0, cloth:0, equip:{} };
+  }
+  import("./vendor/supabase-client.js").then(function(mod){
+    var client = mod.createClient("https://ihuxeyxfyfnhwlvamuvd.supabase.co", "sb_publishable_j4XhBisWz32sdryDmVa53g_0CFp-_eK", { auth:{persistSession:false, autoRefreshToken:false, detectSessionInUrl:false}, realtime:{ heartbeatIntervalMs:20000 } });
+    var ch = client.channel("ro-main-town-gm-v1", { config:{ presence:{ key:myId } } });
+    function sync(){
+      var lobby = window.__GM && window.__GM.lobby; if (!lobby) return;
+      var state = ch.presenceState(); var seen = {};
+      Object.keys(state).forEach(function(id){
+        if (id === myId) return;
+        var d = state[id] && state[id][0]; if (!d || typeof d.x !== "number") return;
+        seen[id] = 1;
+        var av = lobby.others.get(id);
+        if (!av) lobby.addOther({ id:id, name:d.name||"玩家", x:d.x, y:d.y, f:0, look:d.look||myLook() });
+        else if (av.push) av.push(d.x, d.y, 0);
+      });
+      Array.from(lobby.others.keys()).forEach(function(id){
+        if (String(id).startsWith("p") && !seen[id] && id !== myId) { var av=lobby.others.get(id); if(av&&av.destroy)av.destroy(); lobby.others.delete(id); }
+      });
+    }
+    ch.on("broadcast",{event:"pos"},function(m){ var d=m.payload; if(!d||d.id===myId) return; var lobby=window.__GM&&window.__GM.lobby; if(!lobby) return; var av=lobby.others.get(d.id); if(!av) lobby.addOther({id:d.id,name:d.name||"玩家",x:d.x,y:d.y,f:0,look:d.look||myLook()}); else if(av.push) av.push(d.x,d.y,0); }); ch.on("presence", { event:"sync" }, sync);
+    ch.subscribe(function(status){ (window.__GM=window.__GM||{}).presenceStatus=status; console.log("GM presence",status);
+      if (status !== "SUBSCRIBED") return;
+      setInterval(function(){
+        var lobby = window.__GM && window.__GM.lobby;
+        if (!lobby || !lobby.player) return;
+        ch.track({ name:myName(), x:lobby.player.x, y:lobby.player.y, look:myLook() }); ch.send({type:"broadcast",event:"pos",payload:{id:myId,name:myName(),x:lobby.player.x,y:lobby.player.y,look:myLook()}});
+        sync();
+      }, 700);
+    });
+  }).catch(function(){});
+})();
+
 // GM account cloud sync
 (function(){
   var SB_URL="https://ihuxeyxfyfnhwlvamuvd.supabase.co";
@@ -55,41 +99,6 @@
     if (xhr.status === 200) cfg = JSON.parse(xhr.responseText);
   } catch (e) { /* offline / not deployed yet: defaults */ }
   if (cfg) Object.assign(window.__GM, cfg, { cardTiers: window.__GM.cardTiers });
-  // Daily Taiwan news phrases for the 15 Prontera town wanderers.
-  // NPCs discuss headlines naturally; the news provider is not mentioned in dialogue.
-  (function loadDailyTownNews() {
-    var phrases = Array.isArray(window.__GM.botPhrases) ? window.__GM.botPhrases : [];
-    var defaults = [
-      "有人要組隊嗎？", "主城今天好熱鬧", "剛打完一場，休息一下",
-      "賣卡片喔～", "等等去打王", "補師求組",
-      "精練又爆了…", "新來的嗎？歡迎！"
-    ];
-    defaults.forEach(function (line) { if (phrases.indexOf(line) < 0) phrases.push(line); });
-    window.__GM.botPhrases = phrases;
-    fetch("./npc-news.json?ts=" + Date.now(), { cache: "no-store" })
-      .then(function (response) { if (!response.ok) throw new Error("NPC news unavailable"); return response.json(); })
-      .then(function (data) {
-        var today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Taipei" }).format(new Date());
-        if (!data || data.date !== today || !Array.isArray(data.articles)) return;
-        var newsPhrases = [];
-        data.articles.slice(0, 8).forEach(function (article) {
-          if (!article || typeof article.title !== "string") return;
-          var headline = article.title.replace(/\\s+/g, " ").trim();
-          if (!headline) return;
-          if (headline.length > 26) headline = headline.slice(0, 25) + "…";
-          newsPhrases.push(
-            "你有看到今天那則「" + headline + "」嗎？",
-            "剛剛聽到有人在聊「" + headline + "」，真的假的？",
-            "最近怎麼連「" + headline + "」都上新聞了。",
-            "欸，你覺得「" + headline + "」這件事怎麼看？",
-            "我朋友剛提到「" + headline + "」，你有注意到嗎？"
-          );
-        });
-        newsPhrases.forEach(function (line) { if (phrases.indexOf(line) < 0) phrases.push(line); });
-      })
-      .catch(function () { /* Keep regular NPC chatter if today's headlines are unavailable. */ });
-  })();
-
 
   function applyGrant(g) {
     if (!g) return false;
@@ -104,7 +113,7 @@
           uid: "gm-" + g.id + "-" + i + "-" + Math.random().toString(36).slice(2, 8),
           itemId: g.itemId,
           cards: Array.from({ length: Math.min(4, Math.max(0, Math.floor(g.slots || 0))) }, function () { return null; }),
-          affixes: [], jewels: [],
+          affixes: Array.isArray(g.affixes) ? g.affixes : [], jewels: [],
           quality: Math.min(5, Math.max(0, Math.floor(g.quality || 0))),
           tier: Math.min(10, Math.max(1, Math.floor(g.gearTier || 1))),
           ilvl: Math.min(10, Math.max(1, Math.floor(g.gearTier || 1))) * 10,
@@ -321,6 +330,105 @@
     new MutationObserver(inject).observe(document.body, { childList: true, subtree: true });
   }
 
+  // Mirror cycle progress into the account stash (which cloud syncs),
+  // merging by max cleared cycle + union of per-cycle stage clears.
+  function syncCycleProgress() {
+    try {
+      var cleared = parseInt(localStorage.getItem("ro-survivors.gm-cycle-cleared.v1") || "0", 10) || 0;
+      var clears = readJson("ro-survivors.gm-cycle-clears.v1", {}) || {};
+      var keys = ["ro-survivors.account.v1"];
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf("ro-survivors.account.v1") !== -1 && keys.indexOf(k) === -1) keys.push(k);
+      }
+      var accounts = keys.map(function (k) { return { key: k, data: readJson(k, null) }; })
+        .filter(function (a) { return a.data && typeof a.data === "object"; });
+      accounts.forEach(function (a) {
+        var g = a.data.gmCycle;
+        if (!g) return;
+        cleared = Math.max(cleared, parseInt(g.cleared, 10) || 0);
+        Object.keys(g.clears || {}).forEach(function (cy) {
+          clears[cy] = Array.from(new Set([].concat(clears[cy] || [], g.clears[cy] || [])));
+        });
+      });
+      localStorage.setItem("ro-survivors.gm-cycle-cleared.v1", String(cleared));
+      localStorage.setItem("ro-survivors.gm-cycle-clears.v1", JSON.stringify(clears));
+      accounts.forEach(function (a) {
+        a.data.gmCycle = { cleared: cleared, clears: clears };
+        localStorage.setItem(a.key, JSON.stringify(a.data));
+      });
+    } catch (e) {}
+  }
+  syncCycleProgress();
+  setInterval(syncCycleProgress, 10000);
+  document.addEventListener("visibilitychange", function () { if (document.hidden) syncCycleProgress(); });
+
+  function mountCycleToggle() {
+    var cycle = Math.min(6, Math.max(1, parseInt(localStorage.getItem("ro-survivors.gm-cycle.v1") || "1", 10) || 1));
+    window.__GM.cycle = cycle;
+    function inject() {
+      var stages = document.getElementById("stages");
+      if (!stages || stages.querySelector("#gm-cycle-row")) return;
+      var row = stages.querySelector(".btn-row");
+      if (!row) return;
+      var wrap = document.createElement("span");
+      wrap.id = "gm-cycle-row";
+      wrap.style.cssText = "display:inline-flex;align-items:center;gap:4px;margin-left:12px;flex-wrap:wrap";
+      var label = document.createElement("span");
+      label.textContent = "週目";
+      label.style.cssText = "font-weight:700;margin-right:2px";
+      wrap.appendChild(label);
+      var buttons = [];
+      function maxUnlocked() {
+        var cleared = parseInt(localStorage.getItem("ro-survivors.gm-cycle-cleared.v1") || "0", 10) || 0;
+        if (!cleared) {
+          try {
+            var chars = JSON.parse(localStorage.getItem("ro-survivors.characters.v1") || "[]");
+            var list = Array.isArray(chars) ? chars : (chars.characters || []);
+            if (list.some(function (c) { return (c.stagesCleared || []).includes("glast_heim") || (c.stagesCleared || []).includes("geffen_dungeon"); })) cleared = 1;
+          } catch (e) {}
+        }
+        return Math.min(6, cleared + 1);
+      }
+      if (cycle > maxUnlocked()) { cycle = maxUnlocked(); window.__GM.cycle = cycle; localStorage.setItem("ro-survivors.gm-cycle.v1", String(cycle)); }
+      function refresh() {
+        var unlocked = maxUnlocked();
+        buttons.forEach(function (b, i) {
+          var active = i + 1 === cycle;
+          b.disabled = i + 1 > unlocked;
+          b.textContent = (i + 1) + "週目" + (i + 1 > unlocked ? "🔒" : "");
+          b.title = i + 1 > unlocked ? "通關" + i + "週目後解鎖" : b.title;
+          b.classList.toggle("primary", active);
+          b.setAttribute("aria-pressed", String(active));
+          b.style.opacity = active ? "1" : ".65";
+        });
+      }
+      for (var n = 1; n <= 6; n++) {
+        (function (value) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "ro-btn";
+          btn.textContent = value + "週目";
+          btn.title = "怪物生命 x" + (1 + (value - 1) * 2) + "、傷害 x" + (1 + (value - 1) * 0.5) + "、經驗與掉寶 x" + value;
+          btn.addEventListener("click", function () {
+            cycle = value;
+            window.__GM.cycle = cycle;
+            localStorage.setItem("ro-survivors.gm-cycle.v1", String(cycle));
+            refresh();
+          });
+          buttons.push(btn);
+          wrap.appendChild(btn);
+        })(n);
+      }
+      refresh();
+      var close = document.getElementById("stg-close");
+      if (close && close.parentNode === row) row.insertBefore(wrap, close.nextSibling);
+      else row.insertBefore(wrap, row.firstChild);
+    }
+    inject();
+    new MutationObserver(inject).observe(document.body, { childList: true, subtree: true });
+  }
+
   function mountJewelerCraft10() {
     function inject() {
       var go = document.getElementById("jw-go");
@@ -435,6 +543,6 @@
     inject();
     new MutationObserver(inject).observe(document.body, { childList: true, subtree: true });
   }
-  function mountAll() { mountSmithSocket(); mount(); mountFlipToggle(); mountLootToggle(); mountJewelerCraft10(); }
+  function mountAll() { mountSmithSocket(); mount(); mountFlipToggle(); mountLootToggle(); mountCycleToggle(); mountJewelerCraft10(); }
   if (document.body) mountAll(); else document.addEventListener("DOMContentLoaded", mountAll);
 })();
