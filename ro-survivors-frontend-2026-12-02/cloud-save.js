@@ -1,4 +1,4 @@
-import {progressDigest, reconcileProgress, sameProgress} from "./cloud-save-sync.js";
+import {progressDigest, reconcileProgress, recoverUpload, sameProgress, uploadReceipt} from "./cloud-save-sync.js";
 import {installGuilds} from "./standalone-guilds.js";
 import {installGameFriends} from "./standalone-friends.js";
 import {createCloudPlay} from "./cloud-play.js";
@@ -35,7 +35,7 @@ const copy = {
   deviceTitle: ["Sesión de juego", "Play session", "遊玩裝置", "Sessão de jogo", "プレイ端末"],
   deviceLocked: ["Esta cuenta está en uso. Cierra sesión en el otro dispositivo o espera hasta 60 s después de cerrarlo.", "This account is in use. Sign out on the other device or wait up to 60 seconds after closing the game there.", "此帳號正在其他裝置或分頁遊玩。請先在那邊登出，或關閉遊戲後等候最多 60 秒。", "Conta em uso. Saia no outro dispositivo ou aguarde até 60 s após fechar o jogo.", "別の端末またはタブでプレイ中です。ログアウトするか、ゲームを閉じて最大60秒お待ちください。"],
   deviceOffline: ["Juego en pausa. Vuelve a conectarte para confirmar el dispositivo.", "Play paused. Reconnect to confirm this device.", "遊戲已暫停，請重新連線以確認遊玩裝置。", "Jogo pausado. Reconecte para confirmar o dispositivo.", "一時停止中です。再接続して端末を確認してください。"],
-  deviceReload: ["El progreso ha cambiado. Vuelve al título para comparar partidas.", "Progress changed on another device. Return to the title to compare saves.", "其他裝置已有新進度。請回到首頁比對存檔。", "O progresso mudou. Volte à tela inicial para comparar os saves.", "他の端末で進行状況が変わりました。タイトルに戻りセーブを確認してください。"],
+  deviceReload: ["El progreso local y el de la nube son distintos. Vuelve al título para comparar partidas.", "Local and cloud progress differ. Return to the title to compare saves.", "本機和雲端進度不同。請回到首頁比對存檔。", "O progresso local e o da nuvem são diferentes. Volte à tela inicial para comparar os saves.", "端末とクラウドの進行状況が異なります。タイトルに戻ってセーブを確認してください。"],
   returnTitle: ["Volver al título", "Return to title", "回到首頁", "Voltar ao início", "タイトルへ"],
   retry: ["Reintentar", "Retry", "重試", "Tentar novamente", "再試行"],
   cloudHistory: ["Historial en la nube", "Cloud history", "雲端歷史備份", "Histórico na nuvem", "クラウド履歴"],
@@ -252,6 +252,10 @@ export async function installCloudSave({translate, canManage, canRestore, readLo
   let cooldowns = {};
   let stopCountdown;
   const baseKey = `${storageKey}:progress`;
+  const receiptKey = baseKey + ":upload";
+  let pendingReceipt = null;
+  try { pendingReceipt = sessionStorage.getItem(receiptKey); }
+  catch { /* Tab storage is optional for in-page recovery. */ }
   const importKey = baseKey + ":import";
   const pendingImport = () => config.confirmedImports && localStorage.getItem(importKey);
   const syncInterval = 4000;
@@ -1010,7 +1014,10 @@ export async function installCloudSave({translate, canManage, canRestore, readLo
   function setUser(next) {
     const changed = user?.id !== next?.id;
     if (changed) {
-      if (user) guildReturn = undefined;
+      if (user) {
+        guildReturn = undefined;
+        setReceipt(null);
+      }
       clearTabDrafts();
       activeFlow = {};
       pendingEntry = undefined;
@@ -1378,12 +1385,28 @@ export async function installCloudSave({translate, canManage, canRestore, readLo
     }
   }
 
+  function setReceipt(receipt) {
+    if (pendingReceipt === receipt) return;
+    pendingReceipt = receipt;
+    try {
+      if (receipt) sessionStorage.setItem(receiptKey, receipt);
+      else sessionStorage.removeItem(receiptKey);
+    } catch {
+      // Keep in-page recovery working even when the tab's quota is exhausted.
+    }
+  }
+
+  function saveBase(base) {
+    const record = JSON.stringify(base);
+    if (localStorage.getItem(baseKey) !== record) localStorage.setItem(baseKey, record);
+    setReceipt(null);
+  }
+
   function remember(owner, row, digest, imported) {
     // A slower response must not clear the confirmation for a later import.
     if (imported && pendingImport() === imported) localStorage.removeItem(importKey);
     retryUploadAt = 0;
-    const record = JSON.stringify({owner, revision: row.revision, digest});
-    if (localStorage.getItem(baseKey) !== record) localStorage.setItem(baseKey, record);
+    saveBase({owner, revision: row.revision, digest});
     remote = row;
     syncState = {key: "synced"};
   }
@@ -1448,6 +1471,7 @@ export async function installCloudSave({translate, canManage, canRestore, readLo
         row = check(await readRemote(owner));
       }
       if (!current()) return;
+      const lease = play?.saveLease();
       lastLocal = entries;
       lastSync = Date.now();
       const local = snapshot(entries);
@@ -1472,17 +1496,29 @@ export async function installCloudSave({translate, canManage, canRestore, readLo
         }
       }
 
-      if (!current() || imported !== pendingImport() || !sameProgress(entries, readLocal())) {
+      const cloud = row && {...row, digest: cloudDigest, uploadId: cloudSave?.uploadId};
+      const recovered = pendingReceipt && !imported ? await recoverUpload({
+        owner, lease, base, receipt: pendingReceipt, cloud,
+      }) : null;
+      const common = recovered ?? base;
+      const decision = reconcileProgress({owner, base: common, local: digest, cloud,
+        // An explicit deletion of the last character on an already synced device
+        // is progress too. A fresh browser can have only default-valued save keys.
+        hasLocal: hasLocal(local) || Boolean(common?.owner === owner && entries.size)});
+      const uploadId = decision === "upload" ? crypto.randomUUID() : null;
+      const receipt = uploadId && await uploadReceipt({owner, lease, revision: row?.revision, uploadId, digest});
+      if (!current() || lease !== play?.saveLease() || imported !== pendingImport() ||
+          (recovered && readBase()?.revision !== base?.revision) ||
+          !sameProgress(entries, readLocal())) {
+        lastLocal = undefined;
         lastSync = 0;
         if (current()) queueImportant();
         return;
       }
       remote = row;
-      const decision = reconcileProgress({owner, base, local: digest,
-        cloud: row && {...row, digest: cloudDigest},
-        // An explicit deletion of the last character on an already synced device
-        // is progress too. A fresh browser can have only default-valued save keys.
-        hasLocal: hasLocal(local) || Boolean(base?.owner === owner && entries.size)});
+      // Persist the acknowledged checkpoint before attempting the next write,
+      // which may itself time out. Never mark newer local data as synced here.
+      if (recovered) saveBase(recovered);
       // A guest may sign in from a live plaza. Leave it only when cloud
       // progress needs the character selector for a restore or a choice.
       if (guildReturn && dialog.open && !canManage() &&
@@ -1494,6 +1530,7 @@ export async function installCloudSave({translate, canManage, canRestore, readLo
         return;
       }
       if (decision === "conflict") {
+        setReceipt(null);
         syncState = {key: "syncConflict", error: true};
         if (play && !canManage()) play.reload();
       } else if (decision === "adopt") {
@@ -1504,13 +1541,15 @@ export async function installCloudSave({translate, canManage, canRestore, readLo
           syncState = previousState;
           return;
         }
-        const valid = validateForSync(local);
+        const valid = validateForSync({...local, uploadId});
         if (!valid) return;
+        setReceipt(receipt);
         lastUpload = Date.now();
         const written = play ? await play.commit(row?.revision, valid) : await writeBackup(client, owner, row?.revision, valid);
         if (!current()) return;
         if (written) remember(owner, written, digest, imported);
         else {
+          setReceipt(null);
           lastSync = 0;
           remote = undefined;
           syncState = {key: "syncConflict", error: true};
@@ -1550,6 +1589,7 @@ export async function installCloudSave({translate, canManage, canRestore, readLo
       if (current()) {
         lastLocal = undefined;
         const key = guardError(error);
+        if (key === "assetsRejected") setReceipt(null);
         if (key) retryUploadAt = Date.now() + 60000;
         else remote = undefined;
         syncState = {key: key ?? (navigator.onLine ? "connection" : "syncOffline"), error: true,
@@ -1775,6 +1815,7 @@ export async function installCloudSave({translate, canManage, canRestore, readLo
   window.addEventListener("online", scheduleSync);
   window.addEventListener("ro-save-important", queueImportant);
   if (config.confirmedImports) window.addEventListener("ro-local-save-replaced", () => {
+    setReceipt(null);
     try {
       localStorage.setItem(importKey, crypto.randomUUID());
     } catch {

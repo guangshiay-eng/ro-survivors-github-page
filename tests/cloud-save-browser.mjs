@@ -268,6 +268,7 @@ async function verifyRejectedFirstUpload(base) {
   assert.equal(await storedName(page),oldCharacter.name);
   assert.equal(attempts,1);
   assert.equal(row,null);
+  assert.equal(await page.evaluate(() => Object.keys(sessionStorage).some(key => key.endsWith(":progress:upload"))), false);
   await page.context().close();
 }
 
@@ -510,6 +511,93 @@ async function verifyManualImport(base) {
   await page.evaluate(() => window.dispatchEvent(new Event("ro-save-important")));
   await saved;
   assert.equal(row.save.data[charactersKey][0].name, "AutoHero");
+  await page.context().close();
+}
+
+async function verifyLostSaveResponse(base) {
+  row = null;
+  const lease = randomUUID();
+  const writes = [];
+  const protection = {
+    rpc(name, args) {
+      if (name === "ro_cloud_claim") {
+        return {lease_id: lease, head: row && {revision: row.revision, updated_at: row.updated_at}};
+      }
+      assert.equal(name, "ro_cloud_commit");
+      assert.equal(args.p_lease, lease);
+      assert.equal(args.p_manual, false);
+      assert.equal(args.p_revision, row?.revision ?? null);
+      const head = {revision: randomUUID(), updated_at: new Date().toISOString()};
+      row = {...head, save: args.p_save};
+      writes.push(row.save.data[charactersKey][0].name);
+      return head;
+    },
+  };
+  const page = await startDevice(base, {width: 390, height: 740}, oldCharacter, true, protection);
+  const panel = await passwordLogin(page, resetPassword);
+  await panel.locator("#cloud-save-close").click();
+  const enterGame = async () => {
+    await page.locator("#slots").getByText(await storedName(page), {exact: true}).first().click();
+    await page.locator("#btn-play").click();
+    await page.locator("#charselect.hidden").waitFor({state: "attached"});
+  };
+  const checkpoint = async name => {
+    await setName(page, name);
+    await page.evaluate(() => window.dispatchEvent(new Event("ro-save-important")));
+  };
+  const dropResponse = async name => {
+    // The server commits normally. Only the response is lost.
+    await page.route("**/rpc/ro_cloud_commit", route => {
+      protection.rpc("ro_cloud_commit", route.request().postDataJSON());
+      return route.abort("connectionreset");
+    }, {times: 1});
+    const failed = page.waitForEvent("requestfailed", {
+      predicate: request => request.url().endsWith("/rpc/ro_cloud_commit"), timeout: 8000,
+    });
+    await checkpoint(name);
+    await failed;
+    await page.locator("#charselect .cloud-sync-status").filter({hasText: /無法連線至雲端存檔/})
+      .waitFor({state: "attached", timeout: 8000});
+    assert.equal(row.save.data[charactersKey][0].name, name);
+  };
+  const blocker = page.locator("#cloud-device[open]");
+  const expectSynced = async () => {
+    await page.waitForFunction(() => document.querySelector("#cloud-device").open ||
+      document.querySelector("#charselect .cloud-sync-status").textContent === "進度已同步。", null, {timeout: 8000});
+    assert.equal(await blocker.count(), 0, "a lost acknowledgement must not interrupt play");
+  };
+  await enterGame();
+  await dropResponse("CheckpointOne");
+  await checkpoint("CheckpointTwo");
+  await expectSynced();
+  assert.equal(await storedName(page), "CheckpointTwo");
+  assert.deepEqual(writes, [oldCharacter.name, "CheckpointOne", "CheckpointTwo"]);
+
+  await dropResponse("Unchanged");
+  await page.evaluate(() => window.dispatchEvent(new Event("online")));
+  await expectSynced();
+  assert.deepEqual(writes.slice(3), ["Unchanged"], "identical progress needs no second upload");
+
+  // Lose two consecutive responses, then reload before retrying the second.
+  await dropResponse("CheckpointThree");
+  await dropResponse("BeforeReload");
+  await setName(page, "AfterReload");
+  await page.reload({waitUntil: "domcontentloaded"});
+  await page.locator("#charselect:not(.hidden)").waitFor();
+  assert.equal(await storedName(page), "AfterReload");
+  assert.equal(row.save.data[charactersKey][0].name, "AfterReload");
+  assert.equal(await blocker.count(), 0);
+
+  // The same gap with a new cloud revision from another device must still block.
+  await enterGame();
+  await dropResponse("CheckpointFour");
+  row = {...row, revision: randomUUID(), save: structuredClone(row.save)};
+  row.save.data[charactersKey][0].name = "OtherDevice";
+  await checkpoint("LocalOnly");
+  await blocker.getByText(/本機和雲端進度不同。請回到首頁比對存檔/).waitFor({timeout: 8000});
+  assert.equal(await storedName(page), "LocalOnly");
+  assert.equal(row.save.data[charactersKey][0].name, "OtherDevice");
+  assert.deepEqual(writes.slice(4), ["CheckpointThree", "BeforeReload", "AfterReload", "CheckpointFour"]);
   await page.context().close();
 }
 
@@ -1117,6 +1205,8 @@ try {
   await destination.context().close();
   console.log("Testing important checkpoints, exclusive play and cloud history");
   await verifyProtectedSaves(base);
+  console.log("Checking lost save responses and a subsequent cross-device conflict during play");
+  await verifyLostSaveResponse(base);
   console.log("Testing whole-save import, cancel, reload, preview changes and explicit cloud replacement");
   await verifyManualImport(base);
   console.log("Checking first login with a rejected upload and local play");
