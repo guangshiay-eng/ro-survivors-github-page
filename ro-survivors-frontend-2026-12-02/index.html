@@ -1048,6 +1048,13 @@
       <h2 class="ro-title" id="guild-title" tabindex="-1" autofocus>公會</h2>
       <nav id="guild-tabs" aria-label="公會功能"></nav>
       <div class="ro-body" id="guild-content"></div>
+      <form id="guild-whisper" autocomplete="off" hidden>
+        <label for="guild-message"></label>
+        <div role="log" aria-live="polite"></div>
+        <input id="guild-message" type="text" maxlength="160" enterkeyhint="send" required>
+        <button class="ro-btn small primary" type="submit">傳送</button>
+        <button class="ro-btn small" type="button">關閉密語</button>
+      </form>
       <p id="guild-status" role="status" aria-live="polite"></p>
       <div class="btn-row pad">
         <button class="ro-btn" type="button" id="guild-close">關閉</button>
@@ -1060,8 +1067,20 @@
     <dialog id="game-friends" class="ro-window friends-window" aria-labelledby="game-friends-title">
       <h2 class="ro-title" id="game-friends-title" tabindex="-1" autofocus>Friends</h2>
       <div class="ro-body">
-        <p id="friends-owner-id" hidden></p>
-        <form autocomplete="off" hidden>
+        <div id="friends-profile" hidden>
+          <div>
+            <div id="friends-name-line" hidden><span></span> <bdi id="friends-owner-name"></bdi></div>
+            <span id="friends-owner-id"></span>
+          </div>
+          <button id="friends-rename" class="ro-btn small" type="button" hidden></button>
+        </div>
+        <form id="friends-name-form" autocomplete="off" hidden>
+          <label for="friends-player-name"></label>
+          <input id="friends-player-name" type="text" dir="auto" enterkeyhint="done" spellcheck="false" aria-describedby="friends-status">
+          <button class="ro-btn primary" type="submit"></button>
+          <button class="ro-btn" type="button"></button>
+        </form>
+        <form id="friends-search" autocomplete="off" hidden>
           <label for="friends-player-id">Player ID</label>
           <input id="friends-player-id" type="text" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" enterkeyhint="search" required autocapitalize="none" spellcheck="false">
           <button class="ro-btn primary" type="submit">Search</button>

@@ -11,8 +11,12 @@ const errors = {
   full:"公會已滿 12 人。", name_taken:"這個公會名稱已有人使用，華麗金屬已保留。",
   profile_required:"請先設定玩家 ID。", metal_required:"請先至南門領取華麗金屬。",
   town_required:"請在南門連線後再領取。", transfer_required:"請先移交會長職位。",
+  checked_in:"今天已簽到，明天再來吧。", level_max:"公會已達最高等級。",
+  level_required:"公會達到 Lv.2 後，會長才能上傳自訂會徽。",
 };
 const tabs = {info:"情報", members:"成員", roles:"職位", notice:"公告"};
+const places = {select:"角色選擇", menu:"主選單", town:"普隆德拉南門", plaza:"噴泉廣場",
+  battle:"單人遠征", party:"組隊戰鬥", pvp:"對戰中"};
 const permissions = {invite:"招募及審核",edit:"編輯公告",kick:"移除下級"};
 function el(tag, text, cls) {
   const node = document.createElement(tag);
@@ -64,6 +68,23 @@ export function paintGuildBadge(label, badge) {
   const tag = el("span", null, "guild-tag");
   // Fit the built-in shield's painted bounds to the 20px nameplate slot.
   const crest = emblem(badge.emblem);
+  if (badge.emblemId && guildService) {
+    // A background player's old presence may outlive a removed emblem.
+    let shown=null;
+    async function sync(refresh) {
+      if (refresh && !tag.isConnected) return;
+      if (!document.hidden) {
+        const pixels=await guildService.publicEmblem(badge,refresh);
+        if (!tag.isConnected) return;
+        if (pixels!==shown) {
+          tag.firstElementChild.replaceWith(pixels ? emblem(badge.emblem,pixels) : crest);
+          shown=pixels;
+        }
+      }
+      setTimeout(()=>sync(true),60000);
+    }
+    void sync(false);
+  }
   crest.setAttribute("viewBox", "1 2 22 20");
   crest.setAttribute("preserveAspectRatio", "none");
   tag.append(crest);
@@ -77,12 +98,17 @@ export function guildCommand(text) {
   return match ? match[1] ?? "" : null;
 }
 
-export function installGuilds({getClient, getOwner, ready, openAccount, game}) {
+export function installGuilds({getClient, getPublicClient, getOwner, ready, openAccount, sendWhisper, game}) {
   const dialog = document.getElementById("game-guild");
   const content = dialog.querySelector("#guild-content");
   const nav = dialog.querySelector("#guild-tabs");
   const status = dialog.querySelector("#guild-status");
   const refresh = dialog.querySelector("#guild-refresh");
+  const whisper = dialog.querySelector("#guild-whisper");
+  const draft = whisper.querySelector("input");
+  const log = whisper.querySelector('[role="log"]');
+  const threads = new Map(), unseen = new Set();
+  let talking, sending;
   let war, openingWar=false;
   let data, town, version = 0, reading = 0, writing = false, pending = false;
   let tab = "info", proposed = "", unread = false, timer;
@@ -92,9 +118,37 @@ export function installGuilds({getClient, getOwner, ready, openAccount, game}) {
   // this account's current visit. Chat, permissions and invites use live data.
   let idleBadge;
   const badge = () => {
-    if (guild()) return {name:guild().name, emblem:guild().emblem, title:rights().title};
+    if (guild()) return {name:guild().name, emblem:guild().emblem, title:rights().title,
+      ...(guild().emblem_id ? {emblemId:guild().emblem_id} : {})};
     if (town && idleBadge && idleBadge.owner === getOwner()) return idleBadge.value;
   };
+  // Resolve references only through the account service. Never render pixels
+  // supplied by other players in town presence. Group simultaneous arrivals.
+  const pendingArt = new Map();
+  let artTimer;
+  async function fetchArt() {
+    const batch = [...pendingArt].slice(0,100);
+    for (const [id] of batch) pendingArt.delete(id);
+    artTimer = pendingArt.size ? setTimeout(fetchArt,250) : null;
+    let designs;
+    try {
+      const client = await getPublicClient();
+      const {data} = await client.rpc("ro_guild_emblems",{p_ids:batch.map(([id])=>id)});
+      designs=data;
+    } catch { /* Keep the built-in design when offline. */ }
+    for (const [id,listeners] of batch) {
+      for (const resolve of listeners) resolve(designs?.[id]);
+    }
+  }
+  async function publicEmblem({name,emblemId},refresh=false) {
+    if (!refresh && emblemId && guild()?.emblem_id===emblemId && guild().name===name) return guild().pixels;
+    const design=await new Promise(resolve=>{
+      if (!pendingArt.has(emblemId)) pendingArt.set(emblemId,[]);
+      pendingArt.get(emblemId).push(resolve);
+      artTimer ??= setTimeout(fetchArt,80);
+    });
+    return design?.name===name ? design.pixels : null;
+  }
   // Wait for confirmed non-membership before accepting invitations.
   const canReceiveInvites = () => data?.guild === null && ready();
 
@@ -103,11 +157,100 @@ export function installGuilds({getClient, getOwner, ready, openAccount, game}) {
     status.toggleAttribute("data-error", error);
   }
   function indicators() {
-    const attention = !!data?.requests.some(r => r.application === !!guild());
+    const attention = unseen.size > 0 || !!data?.requests.some(r => r.application === !!guild());
     for (const node of document.querySelectorAll("[data-open-guild]")) node.toggleAttribute("data-unread", attention);
-    nav.querySelector('[data-page="members"]')?.toggleAttribute("data-unread", !!data?.requests.some(r => r.application));
+    nav.querySelector('[data-page="members"]')?.toggleAttribute("data-unread", attention);
+    for (const node of content.querySelectorAll("[data-whisper]")) {
+      node.toggleAttribute("data-unread", unseen.has(node.dataset.whisper));
+      node.classList.toggle("primary", unseen.has(node.dataset.whisper) || talking===node.dataset.whisper);
+    }
   }
+
+  function closeWhisper() {
+    talking = sending = undefined;
+    draft.value = "";
+    log.replaceChildren();
+    whisper.hidden = true;
+  }
+  function clearWhispers() {
+    closeWhisper();
+    threads.clear();
+    unseen.clear();
+  }
+  function findMember(id) {
+    return guild()?.members.find(m => m.member_id===id);
+  }
+  function updateWhisper() {
+    if (!talking) return;
+    const member = findMember(talking);
+    if (!member || !dialog.open || tab!=="members") return closeWhisper();
+    whisper.hidden = false;
+    const name = member.display_name ? member.display_name+" ("+member.handle+")" : member.handle;
+    whisper.querySelector("label").textContent = "密語 · "+name;
+    draft.disabled = !member.presence;
+    draft.readOnly = !!sending;
+    draft.placeholder = member.presence ? "輸入密語" : member.online ? "暫時無法密語" : "對方已離線";
+    whisper.querySelector('[type="submit"]').disabled = draft.disabled || draft.readOnly;
+  }
+  function showThread() {
+    log.replaceChildren(...(threads.get(talking) ?? []).map(line=>el("div",line)));
+    log.scrollTop = log.scrollHeight;
+  }
+  function startWhisper(id) {
+    if (talking!==id) closeWhisper();
+    talking=id;
+    unseen.delete(id);
+    message();
+    updateWhisper();
+    showThread();
+    indicators();
+    draft.focus();
+  }
+  function addWhisper(member,text,mine=false) {
+    const id=member.member_id;
+    const sender=mine ? "我" : member.display_name || member.handle;
+    threads.set(id,[...(threads.get(id) ?? []).slice(-39),sender+" · "+text]);
+    if (talking===id && dialog.open) showThread();
+    else if (!mine) unseen.add(id);
+    indicators();
+  }
+  async function receiveWhisper(peer,text) {
+    if (!peer || !ready()) return;
+    const started=version;
+    if (guild()?.member_id!==peer.self || !findMember(peer.member)?.presence) await load();
+    if (started!==version || !ready() || guild()?.member_id!==peer.self) return;
+    const member=findMember(peer.member);
+    if (member) addWhisper(member,text);
+  }
+  whisper.querySelector('[type="button"]').onclick=()=>{
+    const trigger=content.querySelector('[data-whisper="'+talking+'"]');
+    closeWhisper();
+    indicators();
+    trigger?.focus();
+  };
+  whisper.onsubmit=async event=>{
+    event.preventDefault();
+    const member=findMember(talking), value=draft.value.trim(), self=guild()?.member_id;
+    if (!value || !member?.presence || sending || !ready()) return;
+    const attempt=sending={};
+    message();
+    updateWhisper();
+    let ok=false;
+    try { ok=await sendWhisper(self,member,value); } catch { /* Keep the draft for retry. */ }
+    if (sending!==attempt || guild()?.member_id!==self) return;
+    sending=undefined;
+    if (ok) {
+      addWhisper(member,value,true);
+      draft.value="";
+    } else {
+      message("密語未送達，請確認對方仍在線並重試。",true);
+      void load();
+    }
+    updateWhisper();
+    draft.focus();
+  };
   function reset({keepTownBadge = false} = {}) {
+    clearWhispers();
     const visible = keepTownBadge && town && getOwner() && badge();
     idleBadge = visible ? {owner:getOwner(), value:visible} : undefined;
     war?.close();
@@ -151,10 +294,15 @@ export function installGuilds({getClient, getOwner, ready, openAccount, game}) {
       const changed = JSON.stringify(data) !== JSON.stringify(next);
       if (switched) {
         war?.close();
+        clearWhispers();
         tab = "info";
         unread = false;
       }
       data = next;
+      for (const id of threads.keys()) {
+        if (!findMember(id)) { threads.delete(id); unseen.delete(id); }
+      }
+      updateWhisper();
       // A confirmed snapshot, including no membership, supersedes the badge.
       idleBadge = undefined;
       if (town) {
@@ -203,7 +351,7 @@ export function installGuilds({getClient, getOwner, ready, openAccount, game}) {
         message(success);
       } else {
         message(errors[result] ?? "操作未完成，請重新整理。", true);
-        if (!["changed","denied","already_joined"].includes(result)) return;
+        if (!["changed","denied","already_joined","checked_in","level_max","level_required"].includes(result)) return;
       }
       writing = false;
       await load(true);
@@ -227,16 +375,28 @@ export function installGuilds({getClient, getOwner, ready, openAccount, game}) {
     message();
     cancel.focus();
   }
-  function picker(initial, save) {
+  function picker(initial, save, pixels) {
     const box = el("div", null, "guild-picker");
-    let selected = initial;
+    const unlocked=guild()?.level>=2;
+    if (!unlocked) pixels=undefined;
+    let selected = initial, custom = !!pixels;
+    const preview = button("", () => { custom=true; box.dataset.dirty=""; update(); });
+    preview.setAttribute("aria-label","自訂會徽");
     const choices = el("div", null, "guild-choices");
+    const submit = save(() => ({emblem:selected, ...(custom ? {pixels} : {})}));
     const update = () => {
-      for (const node of choices.children) node.setAttribute("aria-pressed", String(Number(node.dataset.emblem) === selected));
+      for (const node of choices.children) node.setAttribute("aria-pressed", String(!custom && Number(node.dataset.emblem) === selected));
+      if (guild()) {
+        submit.textContent=custom ? "送出審核" : "儲存會徽";
+        submit.disabled=custom && pixels===guild().pixels;
+      }
+      preview.hidden = !pixels;
+      preview.setAttribute("aria-pressed",String(custom));
+      if (pixels) preview.replaceChildren(emblem(selected,pixels),"自訂會徽");
     };
     for (let slot=0; slot<20; slot++) {
       const i=(slot%5)*4+Math.floor(slot/5);
-      const pick = button("", () => { selected=i; box.dataset.dirty=""; update(); });
+      const pick = button("", () => { selected=i; custom=false; box.dataset.dirty=""; update(); });
       pick.dataset.emblem=String(i);
       const icon = emblem(i);
       pick.setAttribute("aria-label",icon.getAttribute("aria-label"));
@@ -244,7 +404,39 @@ export function installGuilds({getClient, getOwner, ready, openAccount, game}) {
       choices.append(pick);
     }
     update();
-    box.append(choices, save(() => selected));
+    if (unlocked && data.custom_emblems) {
+      const input=el("input"), hint=el("small","PNG、JPG、WebP 或 BMP，最大 5 MB。");
+      const upload=button("上傳圖片",()=>input.click());
+      const error=el("small");
+      error.setAttribute("role","alert");
+      error.hidden=input.hidden=true;
+      input.type="file";
+      input.accept="image/png,image/jpeg,image/webp,image/bmp,.bmp";
+      input.onchange=async ()=>{
+        const [file]=input.files;
+        if (!file) return;
+        input.value="";
+        upload.disabled=error.hidden=true;
+        try {
+          const {cropGuildEmblem}=await import("./standalone-guild-emblem-editor.js");
+          await cropGuildEmblem(box,file,value=>{
+            pixels=value;
+            custom=true;
+            box.dataset.dirty="";
+            update();
+          });
+        } catch (e) {
+          error.hidden=false;
+          error.textContent=e instanceof TypeError ? "無法載入會徽編輯器，請再試一次。" : e.message;
+        } finally { upload.disabled=false; }
+      };
+      const source=row(preview,upload,hint,input,error);
+      source.classList.add("guild-custom-choice");
+      box.append(source);
+    }
+    if (!unlocked) box.append(el("small","可選用內建會徽。公會達到 Lv.2 後可上傳自訂會徽。"));
+    else if (data.custom_emblems) box.append(el("small","自訂圖通過審核後才會公開。儲存內建圖會立即換圖並取消送審。"));
+    box.append(choices,submit);
     return box;
   }
   function requests() {
@@ -253,7 +445,7 @@ export function installGuilds({getClient, getOwner, ready, openAccount, game}) {
     for (const req of data.requests) {
       const who = guild() ? req.handle : req.name;
       const incoming = req.application === !!guild();
-      const line = row(emblem(req.emblem), el("strong",who), el("small",req.application ? "申請入會" : "入會邀請"));
+      const line = row(emblem(req.emblem,req.pixels), el("strong",who), el("small",req.application ? "申請入會" : "入會邀請"));
       if (incoming) line.append(button("接受", () => act("accept",{request:req.id},"已接受。"),true),
         button("拒絕", () => act("decline",{request:req.id},"已拒絕。")));
       else line.append(button("撤回", () => act("cancel",{request:req.id},"已撤回。")));
@@ -284,9 +476,9 @@ export function installGuilds({getClient, getOwner, ready, openAccount, game}) {
     content.append(el("p","挑選會徽並輸入公會名稱。創會後全帳號共用會籍。"));
     content.append(picker(0, selected => submitForm(name, "建立公會", value => {
       if (value.length<2) return message(errors.invalid,true);
-      const index = selected();
+      const {emblem}=selected();
       confirmAction("消耗一枚華麗金屬，創立「"+value+"」？名稱確定後無法修改。", "確認創立",
-        () => act("create",{value,emblem:index},"公會成立！",() => { proposed=""; }));
+        () => act("create",{value,emblem},"公會成立！",() => { proposed=""; }));
     })));
   }
   async function openWar() {
@@ -322,14 +514,69 @@ export function installGuilds({getClient, getOwner, ready, openAccount, game}) {
     finally { openingWar=false; }
   }
 
+  function guildProgress(g) {
+    const box=el("div",null,"guild-progress");
+    const max=g.level>=6;
+    const current=max?50:g.xp%50;
+    const level=el("div",null,"guild-level");
+    level.append(el("b","公會 Lv."+g.level));
+    const label=row(level,el("span",max?"已達最高等級":current+" / 50 EXP"));
+    const bar=el("progress");
+    bar.max=50;
+    bar.value=current;
+    bar.setAttribute("aria-label","公會升級進度");
+    const meter=el("div");
+    meter.append(label,bar);
+    box.append(meter);
+    if (!max) {
+      const check=button(g.checked_in?"今日已簽到":"簽到 +5",()=>act("check_in",{},"簽到成功，已增加公會經驗。"),!g.checked_in);
+      check.disabled=g.checked_in;
+      check.title="每個帳號每天可簽到一次，台灣時間午夜重置。";
+      box.append(check);
+    }
+    const tip=el("small",g.level<2
+      ? "再 "+(50-current)+" EXP 解鎖自訂會徽"+(g.saved_emblem?"，升級後自動恢復原圖。":g.saved_submission?"，已保留送審紀錄。":"。")
+      : data.custom_emblems ? "已解鎖自訂會徽，會長可上傳圖片送審。" : "已達自訂會徽等級，暫未開放審核。");
+    tip.className="guild-unlock";
+    box.append(tip);
+    if (!max) {
+      const sources=el("dl");
+      sources.id="guild-xp-sources";
+      sources.hidden=true;
+      const expedition=el("dt","遠征通關");
+      expedition.append(el("small","今日 "+(g.expeditions_today??0)+" / 5 次"));
+      sources.append(el("dt","每日簽到"),el("dd","+5"),expedition,el("dd","+1"),
+        el("dt","公會戰每次攻佔"),el("dd","+10"),el("dt","擊殺敵方玩家"),el("dd","+1"));
+      const help=el("button","!","guild-xp-help");
+      help.type="button";
+      help.title="公會經驗來源";
+      help.setAttribute("aria-label",help.title);
+      help.setAttribute("aria-controls",sources.id);
+      help.setAttribute("aria-expanded","false");
+      help.onclick=()=>{
+        sources.hidden=!sources.hidden;
+        help.setAttribute("aria-expanded",String(!sources.hidden));
+      };
+      help.onkeydown=event=>{
+        if (event.key==="Escape" && !sources.hidden) {
+          event.preventDefault();
+          help.click();
+        }
+      };
+      level.append(help);
+      box.append(sources);
+    }
+    return box;
+  }
   function renderInfo(g) {
     const info = el("div");
     const leader = g.members.find(m => m.rank===0);
     info.append(el("h3",g.name), el("p","會長　"+leader.handle+"　·　"+g.members.length+" / 12 人"),
       el("small","我的職位　"+rights().title+"　·　在線 "+g.members.filter(m => m.online).length+" 人"));
-    const heading = row(emblem(g.emblem),info);
+    const heading = row(emblem(g.emblem,g.pixels),info);
     heading.classList.add("guild-heading");
     content.append(heading);
+    if (g.level) content.append(guildProgress(g));
     if (game?.war) {
       // Warm the dialog modules while the player reads guild info.
       void import("./standalone-guild-war.js").catch(()=>{});
@@ -338,9 +585,23 @@ export function installGuilds({getClient, getOwner, ready, openAccount, game}) {
       heading.after(entry);
     }
     if (g.rank===0) {
+      if (g.removal_reason) {
+        const notice=el("div",null,"guild-notice");
+        notice.append(el("strong","自訂會徽已下架"),el("p",g.removal_reason));
+        content.append(notice);
+      }
+      if (g.submission) {
+        const {pixels,rejection}=g.submission;
+        const state=row(emblem(g.emblem,pixels),el("strong",rejection ? "會徽已退回" : "會徽審核中"));
+        state.classList.add("guild-notice");
+        if (rejection) state.append(el("p",rejection));
+        content.append(state);
+      }
       const change = el("details");
-      change.append(el("summary","更換會徽"),picker(g.emblem, selected => button("儲存會徽",
-        () => act("emblem",{emblem:selected()},"已更新會徽。"),true)));
+      change.append(el("summary","更換會徽"),picker(g.emblem, selected => button("",()=>{
+        const design=selected();
+        return act("emblem",design,design.pixels ? "已送審，通過前保留原會徽。" : "已更新會徽。");
+      },true),g.pixels));
       content.append(change);
       if (g.members.length===1) {
         const remove = el("details"), name=field("輸入完整公會名稱",16);
@@ -361,13 +622,33 @@ export function installGuilds({getClient, getOwner, ready, openAccount, game}) {
       content.append(submitForm(id,"邀請入會",value=>act("invite",{value},"已送出公會邀請。")));
       requests();
     }
-    content.append(el("h3","公會成員　"+g.members.length+" / 12"));
+    const online=g.members.filter(m=>m.online).length;
+    content.append(el("h3","公會成員　"+g.members.length+" / 12 · 在線 "+online));
     for (const member of g.members) {
       const target = member.member_id;
       const title = g.roles[member.rank].title;
-      const line = row(el("strong",member.handle+(target===g.member_id?"（你）":"")),
-        el("span",title),el("small",member.online?"在線":"離線",member.online?"guild-online":""));
-      line.classList.add("guild-member");
+      const self = target===g.member_id;
+      const line = el("div",null,"guild-member fr-row"+(member.online?" on":""));
+      const name = el("b");
+      name.append(el("bdi",member.display_name || member.handle));
+      if (self) name.append("（你）");
+      if (member.display_name) name.append(el("small","ID · "+member.handle,"fr-handle"));
+      line.append(el("i",null,"fr-dot"),name,el("span",title,"guild-rank"));
+      content.append(line);
+      if (self) continue;
+      const live = member.presence;
+      const last = member.last_character ? "上次遊玩 · "+member.last_character : "尚無遊玩紀錄";
+      const state = member.online
+        ? ["在線",live?.name,places[live?.place],!live?.name && member.last_character && last]
+        : ["離線","last_character" in member && last];
+      line.append(el("small",state.filter(Boolean).join(" · "),"fr-where"));
+      if ("presence" in member || threads.has(target)) {
+        const talk=button(!live && threads.has(target) ? "查看密語" : "密語",()=>startWhisper(target));
+        talk.dataset.whisper=target;
+        talk.disabled=!live && !threads.has(target);
+        if (talk.disabled) talk.title=member.online?"對方尚未連上密語服務":"對方已離線";
+        line.append(talk);
+      }
       if (member.rank>g.rank && (g.rank===0 || rights().kick)) {
         const menu = el("details");
         menu.append(el("summary","管理"));
@@ -383,7 +664,6 @@ export function installGuilds({getClient, getOwner, ready, openAccount, game}) {
           ()=>act("kick",{target},"已移除成員。"))));
         line.append(menu);
       }
-      content.append(line);
     }
   }
   function renderRoles(g) {
@@ -437,7 +717,7 @@ export function installGuilds({getClient, getOwner, ready, openAccount, game}) {
     else if (!guild()) renderEntry();
     else {
       for (const [key,text] of Object.entries(tabs)) {
-        const pick = button(text,()=>{tab=key;message();render();},key===tab);
+        const pick = button(text,()=>{if (key!=="members") closeWhisper();tab=key;message();render();},key===tab);
         pick.dataset.page=key;
         pick.setAttribute("aria-pressed",String(key===tab));
         nav.append(pick);
@@ -451,7 +731,7 @@ export function installGuilds({getClient, getOwner, ready, openAccount, game}) {
     town?.stop();
     document.getElementById("game-friends").close();
     proposed = name;
-    tab = "info";
+    tab = unseen.size ? "members" : "info";
     message();
     dialog.showModal();
     render();
@@ -465,6 +745,7 @@ export function installGuilds({getClient, getOwner, ready, openAccount, game}) {
   });
   dialog.addEventListener("close",()=>{
     if (dialog.open) return;
+    closeWhisper();
     if(!war?.inBattle)war?.close();
     watch();
     nav.replaceChildren();
@@ -511,7 +792,7 @@ export function installGuilds({getClient, getOwner, ready, openAccount, game}) {
         return failure(error);
       }
     },
-    reset, receive, badge, canReceiveInvites,
+    reset, receive, receiveWhisper, badge, publicEmblem, canReceiveInvites,
     leaseChanged() {
       if (!ready()) reset({keepTownBadge:true});
       else { message(); void load(true); }

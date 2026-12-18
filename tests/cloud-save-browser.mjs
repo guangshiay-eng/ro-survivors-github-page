@@ -690,6 +690,71 @@ async function assertCountdown(panel) {
   return waiting;
 }
 
+async function verifyMailProtection(base) {
+  const page = await startDevice(base, {width:360,height:640}, null);
+  const registration = page.locator("#sp-register-panel");
+  const login = page.locator("#sp-login-panel");
+  const address = registration.locator("input[name=email]");
+  const submit = registration.getByRole("button", {name:"註冊帳號",exact:true});
+  const calls = [];
+  let reply = "mail_domain_invalid";
+  await page.route("**/auth/v1/signup*", async route => {
+    const body = route.request().postDataJSON();
+    calls.push([body.email,body.gotrue_meta_security]);
+    const code = reply;
+    if (reply === "mail_challenge_required") reply = "mail_hourly";
+    const status = code === "mail_domain_invalid" ? 422 : code === "mail_dns_busy" ? 503 : 429;
+    await route.fulfill({status,headers:{"x-sb-error-code":code,"retry-after":"3290"},
+      json:{code,error_code:code,msg:code,message:code}});
+  });
+  await page.locator("#sp-register-tab").click();
+  const fillPasswords = async () => {
+    await registration.locator("input[name=password]").fill(firstPassword);
+    await registration.locator("input[name=confirmPassword]").fill(firstPassword);
+  };
+  await address.fill("Tester+mail@GMAIL.CCOM");
+  await fillPasswords();
+  await submit.click();
+  const change = registration.getByRole("button",{name:"改用 @gmail.com"});
+  assert.ok(await change.isVisible());
+  assert.equal(calls.length,0);
+  assert.equal(await address.inputValue(),"Tester+mail@GMAIL.CCOM");
+  assert.ok(await change.evaluate(button => button.getBoundingClientRect().right <= innerWidth));
+  await change.click();
+  assert.equal(await address.inputValue(),"Tester+mail@gmail.com");
+  assert.equal(await registration.locator("input[name=password]").inputValue(),firstPassword);
+  await address.fill("Tester+mail@gmial.com");
+  await registration.getByRole("button",{name:"保留原信箱"}).click();
+  await submit.click();
+  await registration.getByText(/這個網域無法收信/).waitFor({timeout:5000});
+  assert.equal(calls[0][0],"Tester+mail@gmial.com");
+  assert.equal(await registration.locator("input[name=code]").count(),0);
+  await address.fill(email);
+  assert.equal(await registration.getByText(/這個網域無法收信/).count(),0);
+  reply = "mail_dns_busy";
+  await fillPasswords();
+  await submit.click();
+  await registration.getByText(/暫時無法查詢信箱網域/).waitFor({timeout:5000});
+  reply = "mail_challenge_required";
+  await fillPasswords();
+  await submit.click();
+  await registration.getByText(/每小時最多可收 3 封/).waitFor({timeout:5000});
+  assert.equal(calls.length,4);
+  assert.equal(calls.at(-2)[1].extra_captcha_token,undefined);
+  assert.deepEqual(calls.at(-1)[1],{captcha_token:"test-signup",extra_captcha_token:"test-confirm_signup"});
+  assert.equal(await registration.locator("input[name=code]").count(),0);
+  assert.ok(await registration.getByRole("button",{name:/後可再試/}).isDisabled());
+  assert.equal(await registration.getByRole("button",{name:"輸入驗證碼"}).count(),0);
+  await address.fill("other@example.test");
+  assert.ok(await submit.isEnabled());
+  await page.locator("#sp-login-tab").click();
+  await login.getByRole("button",{name:"忘記密碼"}).click();
+  await login.locator("input[name=email]").fill("demo@yaho.com.tw");
+  await login.getByRole("button",{name:"改用 @yahoo.com.tw"}).click();
+  assert.equal(await login.locator("input[name=email]").inputValue(),"demo@yahoo.com.tw");
+  await page.context().close();
+}
+
 async function verifyExistingAccount(base) {
   const page = await startDevice(base, {width: 390, height: 740}, null);
   const registration = page.locator("#sp-register-panel");
@@ -1062,6 +1127,8 @@ try {
   await verifyLoginOptions(base);
   console.log("Checking existing-account registration guidance and recovery");
   await verifyExistingAccount(base);
+  console.log("Checking address corrections, DNS errors, extra verification and mail limits");
+  await verifyMailProtection(base);
   console.log("Checking independent splash tabs, partial codes and verified recovery");
   await verifySplashProgress(base);
   assert.deepEqual(errors, []);
