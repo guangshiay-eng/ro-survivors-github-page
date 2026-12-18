@@ -1,4 +1,4 @@
-const SPEEDS = [1, 2, 3];
+const SPEEDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 const COMPACT_KEY = "ro-survivors:battle-compact-drops";
 const AUTO_OPEN_KEY = "ro-survivors:battle-auto-open";
 const AUTO_SELL_KEY = "ro-survivors:battle-auto-sell";
@@ -167,6 +167,7 @@ export function mountBattleControls({ game, enabled, text, getSpeed, setSpeed,
     autoDeity: text("En Nv 20 la Deity va a la skill con más mejoras; en empate, a la enfocada.", "At Lv 20 the deity goes to your most-upgraded skill; a focused one wins a tie.", "Lv 20 時神祇自動放到升級次數最多的技能；同分時優先已標記的技能。", "No Nv 20 a Deity vai para a skill mais melhorada; no empate, a marcada.", "Lv 20 で神格を最も強化したスキルに付けます。同数なら指定したスキルを優先します。"),
     autoSell: text("Vende al Mercader de minerales el equipo de la calidad elegida o inferior al guardar la partida; las cartas no se venden. Pulsa otra vez para desactivarla.", "Sells gear of the chosen quality or lower to the Ore Merchant when the run is saved; cards are kept. Click again to turn it off.", "選擇品質後，該品質及以下的裝備會在結算時自動賣給礦石商人換卡普拉點數；卡片不會賣出。開啟時再點一次即關閉。", "Vende ao Mercador de minérios o equipamento da qualidade escolhida ou inferior ao salvar a partida; cartas não são vendidas. Toque de novo para desligar.", "選んだ品質以下の装備を、終了時に鉱石商人へ自動で売却します。カードは売却しません。もう一度押すとオフになります。"),
     speed: text("Cambiar 1× → 2× → 3× → 1×", "Cycle 1× → 2× → 3× → 1×", "點擊切換 1× → 2× → 3× → 1×", "Alternar 1× → 2× → 3× → 1×", "1× → 2× → 3× → 1× の順に切り替え"),
+    speed: text("Cambiar 1× → 2× → 3× → 4× → 5× → 6× → 1×", "Cycle 1× → 2× → 3× → 4× → 5× → 6× → 1×", "點擊切換 1× → 2× → 3× → 4× → 5× → 6× → 1×", "Alternar 1× → 2× → 3× → 4× → 5× → 6× → 1×", "1× → 2× → 3× → 4× → 5× → 6× → 1× の順に切り替え"),
   };
   const buttons = new Map();
   const hud = root.closest("#hud");
