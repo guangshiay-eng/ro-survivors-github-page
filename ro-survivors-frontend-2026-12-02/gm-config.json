@@ -1,6 +1,6 @@
 {
-  "version": 3,
-  "updatedAt": "2026-12-15T10:27:52.396685Z",
+  "version": 1,
+  "updatedAt": "2026-12-19T00:44:24.579Z",
   "expMultiplier": 10,
   "jobExpMultiplier": 10,
   "dropMultiplier": 0.1,
@@ -44,7 +44,8 @@
       "quality": 4,
       "petId": null,
       "createdAt": "2026-12-13T01:24:54.922Z",
-      "note": "巫杖 魂咬"
+      "note": "巫杖 魂咬",
+      "affixes": []
     },
     {
       "id": "g-mxl5vsgg-vjepwc",
@@ -59,7 +60,8 @@
       "quality": 0,
       "petId": null,
       "createdAt": "2026-12-13T01:24:58.192Z",
-      "note": "Kafra 幣"
+      "note": "Kafra 幣",
+      "affixes": []
     },
     {
       "id": "g-mxlciq3o-8wprm3",
@@ -74,7 +76,8 @@
       "quality": 0,
       "petId": null,
       "createdAt": "2026-12-13T04:30:45.924Z",
-      "note": "Kafra 幣"
+      "note": "Kafra 幣",
+      "affixes": []
     },
     {
       "id": "g-mxlcisu8-ni1573",
@@ -89,7 +92,8 @@
       "quality": 0,
       "petId": null,
       "createdAt": "2026-12-13T04:30:49.472Z",
-      "note": "Dust"
+      "note": "Dust",
+      "affixes": []
     },
     {
       "id": "g-mxlcj802-iyelkd",
@@ -104,7 +108,8 @@
       "quality": 4,
       "petId": null,
       "createdAt": "2026-12-13T04:31:09.122Z",
-      "note": "聖耀之盾"
+      "note": "聖耀之盾",
+      "affixes": []
     },
     {
       "id": "g-mxlckw6r-71s0uh",
@@ -119,7 +124,8 @@
       "quality": 0,
       "petId": null,
       "createdAt": "2026-12-13T04:32:27.123Z",
-      "note": "俄塞里斯卡片"
+      "note": "俄塞里斯卡片",
+      "affixes": []
     },
     {
       "id": "g-mxlcl5gq-2hx2y7",
@@ -134,7 +140,8 @@
       "quality": 0,
       "petId": null,
       "createdAt": "2026-12-13T04:32:39.146Z",
-      "note": "月夜貓卡片"
+      "note": "月夜貓卡片",
+      "affixes": []
     },
     {
       "id": "g-mxlcm1ge-f5bj4a",
@@ -149,7 +156,8 @@
       "quality": 0,
       "petId": null,
       "createdAt": "2026-12-13T04:33:20.606Z",
-      "note": "獸人英雄卡片"
+      "note": "獸人英雄卡片",
+      "affixes": []
     },
     {
       "id": "g-mxldbnnr-tr5dbj",
@@ -164,7 +172,8 @@
       "quality": 4,
       "petId": null,
       "createdAt": "2026-12-13T04:53:15.783Z",
-      "note": "山羊頭盔"
+      "note": "山羊頭盔",
+      "affixes": []
     },
     {
       "id": "g-mxldbyqc-q4o6wl",
@@ -179,7 +188,8 @@
       "quality": 4,
       "petId": null,
       "createdAt": "2026-12-13T04:53:30.132Z",
-      "note": "防水長靴"
+      "note": "防水長靴",
+      "affixes": []
     },
     {
       "id": "g-mxldc8rw-wwgx2n",
@@ -194,7 +204,8 @@
       "quality": 4,
       "petId": null,
       "createdAt": "2026-12-13T04:53:43.148Z",
-      "note": "火焰國王戒指"
+      "note": "火焰國王戒指",
+      "affixes": []
     },
     {
       "id": "g-mxldcdll-orfhpd",
@@ -209,7 +220,8 @@
       "quality": 4,
       "petId": null,
       "createdAt": "2026-12-13T04:53:49.401Z",
-      "note": "共鳴戒指"
+      "note": "共鳴戒指",
+      "affixes": []
     },
     {
       "id": "g-mxldcp76-a17wwl",
@@ -224,7 +236,8 @@
       "quality": 4,
       "petId": null,
       "createdAt": "2026-12-13T04:54:04.434Z",
-      "note": "伯爵斗篷"
+      "note": "伯爵斗篷",
+      "affixes": []
     },
     {
       "id": "g-mxldcvfr-7e3alr",
@@ -239,7 +252,8 @@
       "quality": 4,
       "petId": null,
       "createdAt": "2026-12-13T04:54:12.519Z",
-      "note": "剪裁服裝"
+      "note": "剪裁服裝",
+      "affixes": []
     },
     {
       "id": "g-mxlddg7f-fqs4av",
@@ -254,7 +268,8 @@
       "quality": 4,
       "petId": null,
       "createdAt": "2026-12-13T04:54:39.435Z",
-      "note": "天使髮圈"
+      "note": "天使髮圈",
+      "affixes": []
     },
     {
       "id": "g-mxlddqe8-znulr8",
@@ -269,7 +284,8 @@
       "quality": 4,
       "petId": null,
       "createdAt": "2026-12-13T04:54:52.640Z",
-      "note": "太陽眼鏡"
+      "note": "太陽眼鏡",
+      "affixes": []
     },
     {
       "id": "g-mxlfyzxh-6u84bz",
@@ -284,7 +300,8 @@
       "quality": 5,
       "petId": null,
       "createdAt": "2026-12-13T06:07:24.005Z",
-      "note": "山羊頭盔"
+      "note": "山羊頭盔",
+      "affixes": []
     },
     {
       "id": "g-mxlfzhf3-xuwabz",
@@ -299,7 +316,8 @@
       "quality": 5,
       "petId": null,
       "createdAt": "2026-12-13T06:07:46.671Z",
-      "note": "巫杖 魂咬"
+      "note": "巫杖 魂咬",
+      "affixes": []
     },
     {
       "id": "g-mxlg06yk-l9j1bm",
@@ -314,7 +332,8 @@
       "quality": 5,
       "petId": null,
       "createdAt": "2026-12-13T06:08:19.772Z",
-      "note": "剪裁服裝"
+      "note": "剪裁服裝",
+      "affixes": []
     },
     {
       "id": "g-mxlg0e3w-7kb7uh",
@@ -329,7 +348,8 @@
       "quality": 5,
       "petId": null,
       "createdAt": "2026-12-13T06:08:29.036Z",
-      "note": "聖耀之盾"
+      "note": "聖耀之盾",
+      "affixes": []
     },
     {
       "id": "g-mxlg0rz8-fyabs9",
@@ -344,7 +364,8 @@
       "quality": 5,
       "petId": null,
       "createdAt": "2026-12-13T06:08:47.012Z",
-      "note": "邪骸戰士的斗篷"
+      "note": "邪骸戰士的斗篷",
+      "affixes": []
     },
     {
       "id": "g-mxlg0xx0-86ebh8",
@@ -359,7 +380,8 @@
       "quality": 5,
       "petId": null,
       "createdAt": "2026-12-13T06:08:54.708Z",
-      "note": "防水長靴"
+      "note": "防水長靴",
+      "affixes": []
     },
     {
       "id": "g-mxlg174b-556rkc",
@@ -374,7 +396,8 @@
       "quality": 5,
       "petId": null,
       "createdAt": "2026-12-13T06:09:06.635Z",
-      "note": "普隆德拉卷軸"
+      "note": "普隆德拉卷軸",
+      "affixes": []
     },
     {
       "id": "g-mxlg1fde-np6s9e",
@@ -389,7 +412,8 @@
       "quality": 5,
       "petId": null,
       "createdAt": "2026-12-13T06:09:17.330Z",
-      "note": "火焰國王戒指"
+      "note": "火焰國王戒指",
+      "affixes": []
     },
     {
       "id": "g-mxlgvxl9-f770hd",
@@ -404,7 +428,8 @@
       "quality": 0,
       "petId": null,
       "createdAt": "2026-12-13T06:33:00.621Z",
-      "note": "節慶扭蛋"
+      "note": "節慶扭蛋",
+      "affixes": []
     },
     {
       "id": "g-mxlh7gjd-pcdjzu",
@@ -419,7 +444,8 @@
       "quality": 0,
       "petId": null,
       "createdAt": "2026-12-13T06:41:58.393Z",
-      "note": "蛇王扭蛋"
+      "note": "蛇王扭蛋",
+      "affixes": []
     },
     {
       "id": "g-mxlh7m6i-jewsbs",
@@ -434,7 +460,8 @@
       "quality": 0,
       "petId": null,
       "createdAt": "2026-12-13T06:42:05.706Z",
-      "note": "白素貞扭蛋"
+      "note": "白素貞扭蛋",
+      "affixes": []
     },
     {
       "id": "g-mxlhd1aw-kmwich",
@@ -449,7 +476,8 @@
       "quality": 0,
       "petId": null,
       "createdAt": "2026-12-13T06:46:18.584Z",
-      "note": "白素貞卡片"
+      "note": "白素貞卡片",
+      "affixes": []
     },
     {
       "id": "g-mxlhebg8-kiyw39",
@@ -464,7 +492,8 @@
       "quality": 0,
       "petId": null,
       "createdAt": "2026-12-13T06:47:18.392Z",
-      "note": "墨蛇君卡片"
+      "note": "墨蛇君卡片",
+      "affixes": []
     },
     {
       "id": "g-mxo3sjve-d4etsm",
@@ -479,7 +508,8 @@
       "quality": 0,
       "petId": null,
       "createdAt": "2026-12-15T02:49:46.394Z",
-      "note": "Kafra 幣"
+      "note": "Kafra 幣",
+      "affixes": []
     },
     {
       "id": "g-mxo4p8t3-avhldq",
@@ -494,7 +524,8 @@
       "quality": 0,
       "petId": "maya",
       "createdAt": "2026-12-15T03:15:11.703Z",
-      "note": "蟻后寵物蛋"
+      "note": "蟻后寵物蛋",
+      "affixes": []
     },
     {
       "id": "g-mxo79hp0-sw7kvp",
@@ -509,7 +540,8 @@
       "quality": 0,
       "petId": null,
       "createdAt": "2026-12-15T04:26:55.572Z",
-      "note": "黃金蟲卡片"
+      "note": "黃金蟲卡片",
+      "affixes": []
     },
     {
       "id": "g-mxo7a32n-iftygn",
@@ -524,7 +556,8 @@
       "quality": 0,
       "petId": null,
       "createdAt": "2026-12-15T04:27:23.279Z",
-      "note": "魔鬼大烏賊卡片"
+      "note": "魔鬼大烏賊卡片",
+      "affixes": []
     },
     {
       "id": "g-mxojlzxx-16xacy",
@@ -539,7 +572,8 @@
       "quality": 5,
       "petId": null,
       "createdAt": "2026-12-15T10:12:34.485Z",
-      "note": "妖精長耳朵飾"
+      "note": "妖精長耳朵飾",
+      "affixes": []
     },
     {
       "id": "g-mxojmb9q-mijoan",
@@ -554,7 +588,8 @@
       "quality": 5,
       "petId": null,
       "createdAt": "2026-12-15T10:12:49.166Z",
-      "note": "憤怒之嘴"
+      "note": "憤怒之嘴",
+      "affixes": []
     },
     {
       "id": "g-mxojmz1l-eub3qp",
@@ -569,7 +604,8 @@
       "quality": 5,
       "petId": null,
       "createdAt": "2026-12-15T10:13:19.977Z",
-      "note": "后冠"
+      "note": "后冠",
+      "affixes": []
     },
     {
       "id": "g-mxojnu14-9o4z6d",
@@ -584,7 +620,8 @@
       "quality": 0,
       "petId": null,
       "createdAt": "2026-12-15T10:14:00.136Z",
-      "note": "幽靈波利卡片"
+      "note": "幽靈波利卡片",
+      "affixes": []
     },
     {
       "id": "g-mxojokzv-m13z1f",
@@ -599,7 +636,8 @@
       "quality": 5,
       "petId": null,
       "createdAt": "2026-12-15T10:14:35.083Z",
-      "note": "波爾多之杖"
+      "note": "波爾多之杖",
+      "affixes": []
     },
     {
       "id": "g-mxojpbi6-v8a7z2",
@@ -614,7 +652,8 @@
       "quality": 5,
       "petId": null,
       "createdAt": "2026-12-15T10:15:09.438Z",
-      "note": "史雷普尼爾之靴"
+      "note": "史雷普尼爾之靴",
+      "affixes": []
     },
     {
       "id": "g-mxojpoxn-v9w86v",
@@ -629,7 +668,8 @@
       "quality": 5,
       "petId": null,
       "createdAt": "2026-12-15T10:15:26.843Z",
-      "note": "雷神腰帶"
+      "note": "雷神腰帶",
+      "affixes": []
     },
     {
       "id": "g-mxojpsxd-voe4mq",
@@ -644,7 +684,45 @@
       "quality": 5,
       "petId": null,
       "createdAt": "2026-12-15T10:15:32.017Z",
-      "note": "女神頸鍊"
+      "note": "女神頸鍊",
+      "affixes": []
+    },
+    {
+      "id": "g-mxtp2qo3-5tgmlf",
+      "target": "GM",
+      "type": "gear",
+      "itemId": 1613,
+      "qty": 1,
+      "refine": 10,
+      "slots": 4,
+      "cardTier": 0,
+      "gearTier": 10,
+      "quality": 5,
+      "petId": null,
+      "affixes": [
+        {
+          "stat": "agi",
+          "value": 4
+        },
+        {
+          "stat": "int",
+          "value": 4
+        },
+        {
+          "stat": "cd",
+          "value": 0.04
+        },
+        {
+          "stat": "spd",
+          "value": 0.04
+        },
+        {
+          "stat": "basic",
+          "value": 0.2
+        }
+      ],
+      "createdAt": "2026-12-19T00:44:24.579Z",
+      "note": "巫杖 魂咬"
     }
   ],
   "botPhrases": [
