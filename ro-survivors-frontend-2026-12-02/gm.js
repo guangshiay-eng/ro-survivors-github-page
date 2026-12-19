@@ -42,44 +42,6 @@
   }).catch(function(){});
 })();
 
-// GM account cloud sync
-(function(){
-  var SB_URL="https://ihuxeyxfyfnhwlvamuvd.supabase.co";
-  var SB_KEY="sb_publishable_j4XhBisWz32sdryDmVa53g_0CFp-_eK";
-  var client=null, user=null;
-  function loadClient(){ if(client) return Promise.resolve(client); return import("./vendor/supabase-client.js").then(function(m){ client=m.createClient(SB_URL,SB_KEY); return client; }); }
-  function collect(){ var o={}; for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i); if(k&&k.indexOf("ro-survivors.")===0) o[k]=localStorage.getItem(k);} return o; }
-  function apply(o){ Object.keys(o||{}).forEach(function(k){ if(k.indexOf("ro-survivors.")===0) localStorage.setItem(k,o[k]); }); }
-  function upload(){ if(!user) return; loadClient().then(function(c){ return c.from("saves").upsert({user_id:user.id,data:collect(),updated_at:new Date().toISOString()}); }).catch(function(){}); }
-  function download(){ return loadClient().then(function(c){ return c.from("saves").select("data").eq("user_id",user.id).maybeSingle(); }).then(function(r){ if(r.data&&r.data.data){ apply(r.data.data); return true;} return false; }); }
-  setInterval(upload,60000);
-  document.addEventListener("visibilitychange",function(){ if(document.hidden) upload(); });
-  function enable(){
-    document.querySelectorAll("input,select,button").forEach(function(el){
-      var t=(el.textContent||"")+(el.placeholder||"");
-      if(el.disabled) el.disabled=false; if(el.tagName==="INPUT"){el.readOnly=false; el.removeAttribute("readonly"); el.style.pointerEvents="auto"; el.style.userSelect="text"; el.style.webkitUserSelect="text"; el.style.touchAction="manipulation";}
-    });
-  }
-  new MutationObserver(enable).observe(document.documentElement,{childList:true,subtree:true});
-  setInterval(enable,50);
-  document.addEventListener("click",function(e){
-    var btn=e.target.closest("button"); if(!btn) return;
-    var label=(btn.textContent||"").trim();
-    var isReg=/^建立帳號$/.test(label), isLogin=/^(進入|登入)$/.test(label);
-    if(!isReg&&!isLogin) return;
-    var inputs=[].slice.call(document.querySelectorAll("input")).filter(function(i){return i.offsetParent&&i.type!=="checkbox";});
-    if(inputs.length<2) return;
-    var name=(inputs[0].value||"").trim(), pw=inputs[1].value||"";
-    if(!name||!pw) return;
-    e.preventDefault(); e.stopPropagation();
-    var email=name.toLowerCase()+"@ro-survivors.local";
-    loadClient().then(function(c){
-      if(isReg) return c.auth.signUp({email:email,password:pw}).then(function(r){ if(r.error) throw r.error; user=r.data.user; upload(); alert("帳號建立成功，進度已同步雲端"); location.reload(); });
-      return c.auth.signInWithPassword({email:email,password:pw}).then(function(r){ if(r.error) throw r.error; user=r.data.user; return download().then(function(had){ alert(had?"登入成功，已讀取雲端進度":"登入成功，雲端尚無進度"); location.reload(); }); });
-    }).catch(function(err){ alert("失敗："+(err.message||err)); });
-  },true);
-})();
-
 // GM config loader + mailbox grants. Runs before the game bundle (classic
 // script ahead of the module). Grants land in a GM mailbox (localStorage);
 // the player claims them from the floating mail button, which writes them
