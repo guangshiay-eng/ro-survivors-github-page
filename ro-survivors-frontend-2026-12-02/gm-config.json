@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T11:37:22.027Z",
+  "updatedAt": "2026-12-19T11:41:43.967Z",
   "expMultiplier": 10,
   "jobExpMultiplier": 10,
   "dropMultiplier": 0.1,
@@ -1236,6 +1236,22 @@
       "petId": null,
       "affixes": [],
       "createdAt": "2026-12-19T11:37:22.027Z",
+      "note": "塔點數"
+    },
+    {
+      "id": "g-mxuck2an-jiycvm",
+      "target": "GM",
+      "type": "tower",
+      "itemId": null,
+      "qty": 50000,
+      "refine": 0,
+      "slots": 0,
+      "cardTier": 0,
+      "gearTier": 1,
+      "quality": 0,
+      "petId": null,
+      "affixes": [],
+      "createdAt": "2026-12-19T11:41:43.967Z",
       "note": "塔點數"
     }
   ],
