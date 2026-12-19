@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T12:19:43.044Z",
+  "updatedAt": "2026-12-19T13:18:52.764Z",
   "expMultiplier": 10,
   "jobExpMultiplier": 10,
-  "dropMultiplier": 1,
+  "dropMultiplier": 2,
   "kafraMultiplier": 1,
   "refineRates": [
     100,
@@ -1476,5 +1476,7 @@
     "冬至湯圓口味越來越有創意了",
     "有人看柯瑞點名三分接班人嗎",
     "強風一路颳到明天，出門小心點"
-  ]
+  ],
+  "magnetMultiplier": 3,
+  "meatMultiplier": 1
 }
