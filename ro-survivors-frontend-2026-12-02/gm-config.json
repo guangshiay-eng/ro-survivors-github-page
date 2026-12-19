@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T13:22:45.825Z",
+  "updatedAt": "2026-12-19T13:40:21.103Z",
   "expMultiplier": 10,
   "jobExpMultiplier": 10,
   "dropMultiplier": 2,
@@ -1493,6 +1493,6 @@
     "有人看柯瑞點名三分接班人嗎",
     "強風一路颳到明天，出門小心點"
   ],
-  "magnetMultiplier": 3,
-  "meatMultiplier": 1
+  "magnetMultiplier": 1.5,
+  "meatMultiplier": 0.1
 }
