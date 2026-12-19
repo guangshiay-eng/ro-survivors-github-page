@@ -445,3 +445,17 @@
     }
   }, true);
 })();
+
+// Forgot-password link -> author site (captcha only allows author domain)
+(function(){
+  document.addEventListener('click', function(e){
+    var el = e.target.closest && e.target.closest('button,a,[role="button"]');
+    if (!el) return;
+    var t = (el.textContent || '').trim();
+    if (t === '忘記密碼') {
+      e.preventDefault(); e.stopPropagation();
+      window.open('https://unknown-ai-game.github.io/ro-survivors-github-page/', '_blank');
+      alert('重設密碼請在原作者站完成（人機驗證只認原站網域），設定新密碼後回本站登入即可。');
+    }
+  }, true);
+})();
