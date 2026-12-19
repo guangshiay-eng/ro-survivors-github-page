@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T00:46:19.152Z",
+  "updatedAt": "2026-12-19T00:46:50.893Z",
   "expMultiplier": 10,
   "jobExpMultiplier": 10,
   "dropMultiplier": 0.1,
@@ -834,6 +834,43 @@
       ],
       "createdAt": "2026-12-19T00:46:19.152Z",
       "note": "嘴刁櫻花樹枝"
+    },
+    {
+      "id": "g-mxtp5vkd-7mlzdo",
+      "target": "GM",
+      "type": "gear",
+      "itemId": 2367,
+      "qty": 1,
+      "refine": 10,
+      "slots": 4,
+      "cardTier": 0,
+      "gearTier": 10,
+      "quality": 5,
+      "petId": null,
+      "affixes": [
+        {
+          "stat": "agi",
+          "value": 4
+        },
+        {
+          "stat": "dex",
+          "value": 4
+        },
+        {
+          "stat": "cd",
+          "value": 0.04
+        },
+        {
+          "stat": "spd",
+          "value": 0.04
+        },
+        {
+          "stat": "basic",
+          "value": 0.2
+        }
+      ],
+      "createdAt": "2026-12-19T00:46:50.893Z",
+      "note": "剪裁服裝"
     }
   ],
   "botPhrases": [
