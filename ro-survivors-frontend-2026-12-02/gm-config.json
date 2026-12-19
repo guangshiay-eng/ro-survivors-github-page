@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T00:45:29.554Z",
+  "updatedAt": "2026-12-19T00:45:54.381Z",
   "expMultiplier": 10,
   "jobExpMultiplier": 10,
   "dropMultiplier": 0.1,
@@ -760,6 +760,43 @@
       ],
       "createdAt": "2026-12-19T00:45:29.554Z",
       "note": "兔耳髮圈"
+    },
+    {
+      "id": "g-mxtp4nyl-ojotxh",
+      "target": "GM",
+      "type": "gear",
+      "itemId": 5090,
+      "qty": 1,
+      "refine": 10,
+      "slots": 4,
+      "cardTier": 0,
+      "gearTier": 10,
+      "quality": 5,
+      "petId": null,
+      "affixes": [
+        {
+          "stat": "agi",
+          "value": 4
+        },
+        {
+          "stat": "dex",
+          "value": 4
+        },
+        {
+          "stat": "cd",
+          "value": 0.04
+        },
+        {
+          "stat": "spd",
+          "value": 0.04
+        },
+        {
+          "stat": "basic",
+          "value": 0.2
+        }
+      ],
+      "createdAt": "2026-12-19T00:45:54.381Z",
+      "note": "哥布靈首領面具"
     }
   ],
   "botPhrases": [
