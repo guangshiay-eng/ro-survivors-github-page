@@ -16,7 +16,7 @@ const url=await new Promise((resolve,reject)=>{
 const hook=`
 window.__towerTest={
  st,io,Pt,Yo,OI,II,Ps,Wc,Xn,mA,rf,ve,Rw,MI,sC,e3,b9,g9,Cn,Qs,Ta,Rf,iS,yv,Al,
- app:Es,scene:()=>re,world:()=>W,character:()=>Ht,transport:()=>Qt,speed:()=>qc,
+ app:Es,scene:()=>re,world:()=>W,character:()=>Ht,transport:()=>Qt,speed:()=>gh,
  store:standaloneTower,close:cl,settle:Pc,suspend:QV,skills:dB,upgrade:lB,reset:LB,resetFloors:cB,
  syncDyes:syncStandaloneTowerDyes,rewards:towerDyeRewards,
  hideOver(){ve('gameover');ve('npc-dialog');ve('towerkeeper');rf();},
