@@ -469,3 +469,17 @@
   function mountAll() { mountSmithSocket(); mount(); mountFlipToggle(); mountLootToggle(); mountJewelerCraft10(); }
   if (document.body) mountAll(); else document.addEventListener("DOMContentLoaded", mountAll);
 })();
+
+// Register button -> author site (captcha only allows author domain)
+(function(){
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('button');
+    if (!b) return;
+    var t = (b.textContent || '').trim();
+    if (t === '註冊帳號' || t === '建立帳號並登入') {
+      e.preventDefault(); e.stopPropagation();
+      window.open('https://unknown-ai-game.github.io/ro-survivors-github-page/', '_blank');
+      alert('註冊請在原作者站完成（人機驗證只認原站網域），註冊後回本站用同一組 email＋密碼登入即可。');
+    }
+  }, true);
+})();
