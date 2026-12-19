@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T11:04:33.445Z",
+  "updatedAt": "2026-12-19T11:04:37.657Z",
   "expMultiplier": 10,
   "jobExpMultiplier": 10,
   "dropMultiplier": 0.1,
@@ -1157,6 +1157,22 @@
       "affixes": [],
       "createdAt": "2026-12-19T11:04:33.445Z",
       "note": "冰暴騎士的禮物"
+    },
+    {
+      "id": "g-mxub8cgp-x6jm4u",
+      "target": "GM",
+      "type": "gacha",
+      "itemId": 7036,
+      "qty": 99,
+      "refine": 0,
+      "slots": 0,
+      "cardTier": 0,
+      "gearTier": 1,
+      "quality": 0,
+      "petId": null,
+      "affixes": [],
+      "createdAt": "2026-12-19T11:04:37.657Z",
+      "note": "卡崙之牙"
     }
   ],
   "botPhrases": [
