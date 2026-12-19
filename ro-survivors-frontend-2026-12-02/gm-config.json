@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T00:54:25.919Z",
+  "updatedAt": "2026-12-19T11:04:29.097Z",
   "expMultiplier": 10,
   "jobExpMultiplier": 10,
   "dropMultiplier": 0.1,
@@ -1125,6 +1125,22 @@
       "affixes": [],
       "createdAt": "2026-12-19T00:54:25.919Z",
       "note": "Kafra 幣"
+    },
+    {
+      "id": "g-mxub85ux-kihiq2",
+      "target": "GM",
+      "type": "gacha",
+      "itemId": 12355,
+      "qty": 99,
+      "refine": 0,
+      "slots": 0,
+      "cardTier": 0,
+      "gearTier": 1,
+      "quality": 0,
+      "petId": null,
+      "affixes": [],
+      "createdAt": "2026-12-19T11:04:29.097Z",
+      "note": "聖誕禮物"
     }
   ],
   "botPhrases": [
