@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T12:19:01.325Z",
+  "updatedAt": "2026-12-19T12:19:27.689Z",
   "expMultiplier": 10,
   "jobExpMultiplier": 10,
   "dropMultiplier": 1,
@@ -1413,6 +1413,22 @@
       "affixes": [],
       "createdAt": "2026-12-19T12:09:20.619Z",
       "note": "俄塞里斯卡片"
+    },
+    {
+      "id": "g-mxudwkzs-4ptk20",
+      "target": "GM",
+      "type": "pet",
+      "itemId": 9148,
+      "qty": 1,
+      "refine": 0,
+      "slots": 0,
+      "cardTier": 0,
+      "gearTier": 1,
+      "quality": 0,
+      "petId": "dark_snake_lord",
+      "affixes": [],
+      "createdAt": "2026-12-19T12:19:27.689Z",
+      "note": "蛇王寵物蛋"
     }
   ],
   "botPhrases": [
