@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T11:16:03.968Z",
+  "updatedAt": "2026-12-19T11:37:22.027Z",
   "expMultiplier": 10,
   "jobExpMultiplier": 10,
   "dropMultiplier": 0.1,
@@ -1221,6 +1221,22 @@
       "affixes": [],
       "createdAt": "2026-12-19T11:16:03.968Z",
       "note": "卡崙之牙"
+    },
+    {
+      "id": "g-mxuceg6j-wgxeie",
+      "target": "GM",
+      "type": "tower",
+      "itemId": null,
+      "qty": 5000,
+      "refine": 0,
+      "slots": 0,
+      "cardTier": 0,
+      "gearTier": 1,
+      "quality": 0,
+      "petId": null,
+      "affixes": [],
+      "createdAt": "2026-12-19T11:37:22.027Z",
+      "note": "塔點數"
     }
   ],
   "botPhrases": [
