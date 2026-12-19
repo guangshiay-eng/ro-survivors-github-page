@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T00:52:46.072Z",
+  "updatedAt": "2026-12-19T00:54:16.076Z",
   "expMultiplier": 10,
   "jobExpMultiplier": 10,
   "dropMultiplier": 0.1,
@@ -1072,6 +1072,43 @@
       "affixes": [],
       "createdAt": "2026-12-19T00:52:46.072Z",
       "note": "Kafra 幣"
+    },
+    {
+      "id": "g-mxtpff2k-j3cwni",
+      "target": "GM",
+      "type": "gear",
+      "itemId": 28560,
+      "qty": 1,
+      "refine": 10,
+      "slots": 4,
+      "cardTier": 0,
+      "gearTier": 10,
+      "quality": 5,
+      "petId": null,
+      "affixes": [
+        {
+          "stat": "agi",
+          "value": 4
+        },
+        {
+          "stat": "dex",
+          "value": 4
+        },
+        {
+          "stat": "cd",
+          "value": 0.04
+        },
+        {
+          "stat": "spd",
+          "value": 0.04
+        },
+        {
+          "stat": "basic",
+          "value": 0.2
+        }
+      ],
+      "createdAt": "2026-12-19T00:54:16.076Z",
+      "note": "太極護符"
     }
   ],
   "botPhrases": [
