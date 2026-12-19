@@ -330,104 +330,7 @@
     new MutationObserver(inject).observe(document.body, { childList: true, subtree: true });
   }
 
-  // Mirror cycle progress into the account stash (which cloud syncs),
-  // merging by max cleared cycle + union of per-cycle stage clears.
-  function syncCycleProgress() {
-    try {
-      var cleared = parseInt(localStorage.getItem("ro-survivors.gm-cycle-cleared.v1") || "0", 10) || 0;
-      var clears = readJson("ro-survivors.gm-cycle-clears.v1", {}) || {};
-      var keys = ["ro-survivors.account.v1"];
-      for (var i = 0; i < localStorage.length; i++) {
-        var k = localStorage.key(i);
-        if (k && k.indexOf("ro-survivors.account.v1") !== -1 && keys.indexOf(k) === -1) keys.push(k);
-      }
-      var accounts = keys.map(function (k) { return { key: k, data: readJson(k, null) }; })
-        .filter(function (a) { return a.data && typeof a.data === "object"; });
-      accounts.forEach(function (a) {
-        var g = a.data.gmCycle;
-        if (!g) return;
-        cleared = Math.max(cleared, parseInt(g.cleared, 10) || 0);
-        Object.keys(g.clears || {}).forEach(function (cy) {
-          clears[cy] = Array.from(new Set([].concat(clears[cy] || [], g.clears[cy] || [])));
-        });
-      });
-      localStorage.setItem("ro-survivors.gm-cycle-cleared.v1", String(cleared));
-      localStorage.setItem("ro-survivors.gm-cycle-clears.v1", JSON.stringify(clears));
-      accounts.forEach(function (a) {
-        a.data.gmCycle = { cleared: cleared, clears: clears };
-        localStorage.setItem(a.key, JSON.stringify(a.data));
-      });
-    } catch (e) {}
-  }
-  syncCycleProgress();
-  setInterval(syncCycleProgress, 10000);
-  document.addEventListener("visibilitychange", function () { if (document.hidden) syncCycleProgress(); });
-
-  function mountCycleToggle() {
-    var cycle = Math.min(6, Math.max(1, parseInt(localStorage.getItem("ro-survivors.gm-cycle.v1") || "1", 10) || 1));
-    window.__GM.cycle = cycle;
-    function inject() {
-      var stages = document.getElementById("stages");
-      if (!stages || stages.querySelector("#gm-cycle-row")) return;
-      var row = stages.querySelector(".btn-row");
-      if (!row) return;
-      var wrap = document.createElement("span");
-      wrap.id = "gm-cycle-row";
-      wrap.style.cssText = "display:inline-flex;align-items:center;gap:4px;margin-left:12px;flex-wrap:wrap";
-      var label = document.createElement("span");
-      label.textContent = "週目";
-      label.style.cssText = "font-weight:700;margin-right:2px";
-      wrap.appendChild(label);
-      var buttons = [];
-      function maxUnlocked() {
-        var cleared = parseInt(localStorage.getItem("ro-survivors.gm-cycle-cleared.v1") || "0", 10) || 0;
-        if (!cleared) {
-          try {
-            var chars = JSON.parse(localStorage.getItem("ro-survivors.characters.v1") || "[]");
-            var list = Array.isArray(chars) ? chars : (chars.characters || []);
-            if (list.some(function (c) { return (c.stagesCleared || []).includes("glast_heim") || (c.stagesCleared || []).includes("geffen_dungeon"); })) cleared = 1;
-          } catch (e) {}
-        }
-        return Math.min(6, cleared + 1);
-      }
-      if (cycle > maxUnlocked()) { cycle = maxUnlocked(); window.__GM.cycle = cycle; localStorage.setItem("ro-survivors.gm-cycle.v1", String(cycle)); }
-      function refresh() {
-        var unlocked = maxUnlocked();
-        buttons.forEach(function (b, i) {
-          var active = i + 1 === cycle;
-          b.disabled = i + 1 > unlocked;
-          b.textContent = (i + 1) + "週目" + (i + 1 > unlocked ? "🔒" : "");
-          b.title = i + 1 > unlocked ? "通關" + i + "週目後解鎖" : b.title;
-          b.classList.toggle("primary", active);
-          b.setAttribute("aria-pressed", String(active));
-          b.style.opacity = active ? "1" : ".65";
-        });
-      }
-      for (var n = 1; n <= 6; n++) {
-        (function (value) {
-          var btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "ro-btn";
-          btn.textContent = value + "週目";
-          btn.title = "怪物生命 x" + (1 + (value - 1) * 2) + "、傷害 x" + (1 + (value - 1) * 0.5) + "、經驗與掉寶 x" + value;
-          btn.addEventListener("click", function () {
-            cycle = value;
-            window.__GM.cycle = cycle;
-            localStorage.setItem("ro-survivors.gm-cycle.v1", String(cycle));
-            refresh();
-          });
-          buttons.push(btn);
-          wrap.appendChild(btn);
-        })(n);
-      }
-      refresh();
-      var close = document.getElementById("stg-close");
-      if (close && close.parentNode === row) row.insertBefore(wrap, close.nextSibling);
-      else row.insertBefore(wrap, row.firstChild);
-    }
-    inject();
-    new MutationObserver(inject).observe(document.body, { childList: true, subtree: true });
-  }
+  window.__GM.cycle = 1; // cycle system removed 2026-12-19: original progression only
 
   function mountJewelerCraft10() {
     function inject() {
@@ -543,6 +446,6 @@
     inject();
     new MutationObserver(inject).observe(document.body, { childList: true, subtree: true });
   }
-  function mountAll() { mountSmithSocket(); mount(); mountFlipToggle(); mountLootToggle(); mountCycleToggle(); mountJewelerCraft10(); }
+  function mountAll() { mountSmithSocket(); mount(); mountFlipToggle(); mountLootToggle(); mountJewelerCraft10(); }
   if (document.body) mountAll(); else document.addEventListener("DOMContentLoaded", mountAll);
 })();
