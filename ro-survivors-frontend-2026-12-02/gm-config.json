@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T12:08:19.926Z",
+  "updatedAt": "2026-12-19T12:08:24.037Z",
   "expMultiplier": 10,
   "jobExpMultiplier": 10,
   "dropMultiplier": 0.1,
@@ -1365,6 +1365,22 @@
       "affixes": [],
       "createdAt": "2026-12-19T12:08:19.926Z",
       "note": "虎王卡片"
+    },
+    {
+      "id": "g-mxudicx1-1zut2l",
+      "target": "悔灰",
+      "type": "card",
+      "itemId": 4131,
+      "qty": 4,
+      "refine": 0,
+      "slots": 0,
+      "cardTier": 5,
+      "gearTier": 1,
+      "quality": 0,
+      "petId": null,
+      "affixes": [],
+      "createdAt": "2026-12-19T12:08:24.037Z",
+      "note": "月夜貓卡片"
     }
   ],
   "botPhrases": [
