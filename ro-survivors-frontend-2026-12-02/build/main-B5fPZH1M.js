@@ -8620,8 +8620,8 @@ async function enterStandaloneSouthGate(characterId, onBack, options = {}) {
 function mountStandaloneBattleShortcuts(game,hud) {
   return mountBattleControls({
     game, enabled:isStandaloneGame(), text:S,
-    getSpeed:()=>qc,
-    setSpeed:speed=>{if(W===game&&!Ot&&!Ko)oW(speed)},
+    getSpeed:()=>game.endless ? (Number(String(game.endless.speedText ?? "").replace(/^x/, "")) || 1) : qc,
+    setSpeed:speed=>{if(W===game&&!Ot&&!Ko){if(game.endless)game.endless.onSpeed?.();else oW(speed)}},
     pickLevel:dE, pickChest:uE,
     closePicker:()=>{rf();ve("skill-tip")},
     checkpoint:()=>{if(W===game)Ts()},
@@ -9560,7 +9560,7 @@ function W1() {
   battleEffects.reset();
   document.getElementById("speed-btn").classList.add("hidden");
 }
-const Bm=[1,2,4],_3="ro-survivors:tower-speed";let gh=1,tr=0,Yr=null;function iW(){try{const a=Number(localStorage.getItem(_3));return Bm.includes(a)?a:1}catch{return 1}}function X1(a){gh=a;if(gh===1)battleEffects.reset();const e=Yr;e&&(e.speedText=tr>0?`x${a}`:"",e.speedOn=a>1,e.refresh())}function I3(){if(tr<=0||!Yr||(W==null?void 0:W.endless)!==Yr||W.state==="over")return;const a=Bm[(Bm.indexOf(gh)+1)%Bm.length];try{localStorage.setItem(_3,String(a))}catch{}X1(a)}const Y1=a=>{var e;((e=a.target)==null?void 0:e.tagName)==="INPUT"||a.repeat||a.ctrlKey||a.metaKey||a.altKey||a.key.toLowerCase()==="v"&&I3()};function rW(a,e){J1(),tr=e>0&&a.wave.n<=e?e:0,tr&&(Yr=a,a.onSpeed=I3,window.addEventListener("keydown",Y1),X1(iW()))}function J1(){Yr&&(Yr.onSpeed=null),Yr=null,tr=0,gh=1,battleEffects.reset(),window.removeEventListener("keydown",Y1)}function lW(a){const e=a.endless;if(e.wave.n<=tr&&e.state!=="done")return e.state==="pick"?1:gh;const t=gh;return tr=0,X1(1),window.removeEventListener("keydown",Y1),t>1&&e.state!=="done"&&a.events.onAnnounce(d("Piso nuevo: velocidad normal")),1}let gE=1,yh=!1,yE=null,Qt=null;
+const Bm=[1,2,3,4,5,6,7,8,9,10],_3="ro-survivors:tower-speed";let gh=1,tr=0,Yr=null;function iW(){try{const a=Number(localStorage.getItem(_3));return Bm.includes(a)?a:1}catch{return 1}}function X1(a){gh=a;if(gh===1)battleEffects.reset();const e=Yr;e&&(e.speedText=tr>0?`x${a}`:"",e.speedOn=a>1,e.refresh())}function I3(){if(tr<=0||!Yr||(W==null?void 0:W.endless)!==Yr||W.state==="over")return;const a=Bm[(Bm.indexOf(gh)+1)%Bm.length];try{localStorage.setItem(_3,String(a))}catch{}X1(a)}const Y1=a=>{var e;((e=a.target)==null?void 0:e.tagName)==="INPUT"||a.repeat||a.ctrlKey||a.metaKey||a.altKey||a.key.toLowerCase()==="v"&&I3()};function rW(a,e){J1(),tr=e>0&&a.wave.n<=e?e:0,tr&&(Yr=a,a.onSpeed=I3,window.addEventListener("keydown",Y1),X1(iW()))}function J1(){Yr&&(Yr.onSpeed=null),Yr=null,tr=0,gh=1,battleEffects.reset(),window.removeEventListener("keydown",Y1)}function lW(a){const e=a.endless;if(e.wave.n<=tr&&e.state!=="done")return e.state==="pick"?1:gh;const t=gh;return tr=0,X1(1),window.removeEventListener("keydown",Y1),t>1&&e.state!=="done"&&a.events.onAnnounce(d("Piso nuevo: velocidad normal")),1}let gE=1,yh=!1,yE=null,Qt=null;
 
 function saveStandaloneTowerCharacter(next){
   const characters=Tn(),index=characters.findIndex(character=>character.id===next.id);
