@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "updatedAt": "2026-12-19T11:12:10.285Z",
+  "version": 1,
+  "updatedAt": "2026-12-19T11:15:53.459Z",
   "expMultiplier": 10,
   "jobExpMultiplier": 10,
   "dropMultiplier": 0.1,
@@ -1173,6 +1173,22 @@
       "affixes": [],
       "createdAt": "2026-12-19T11:04:37.657Z",
       "note": "卡崙之牙"
+    },
+    {
+      "id": "g-mxubmtwz-4orkie",
+      "target": "GM",
+      "type": "gacha",
+      "itemId": 12355,
+      "qty": 99,
+      "refine": 0,
+      "slots": 0,
+      "cardTier": 0,
+      "gearTier": 1,
+      "quality": 0,
+      "petId": null,
+      "affixes": [],
+      "createdAt": "2026-12-19T11:15:53.459Z",
+      "note": "聖誕禮物"
     }
   ],
   "botPhrases": [
