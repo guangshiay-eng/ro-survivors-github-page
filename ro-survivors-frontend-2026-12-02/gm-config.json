@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T12:19:27.689Z",
+  "updatedAt": "2026-12-19T12:19:32.297Z",
   "expMultiplier": 10,
   "jobExpMultiplier": 10,
   "dropMultiplier": 1,
@@ -1429,6 +1429,22 @@
       "affixes": [],
       "createdAt": "2026-12-19T12:19:27.689Z",
       "note": "蛇王寵物蛋"
+    },
+    {
+      "id": "g-mxudwojt-uvirnp",
+      "target": "GM",
+      "type": "pet",
+      "itemId": 9150,
+      "qty": 1,
+      "refine": 0,
+      "slots": 0,
+      "cardTier": 0,
+      "gearTier": 1,
+      "quality": 0,
+      "petId": "garm",
+      "affixes": [],
+      "createdAt": "2026-12-19T12:19:32.297Z",
+      "note": "卡崙寶寶寵物蛋"
     }
   ],
   "botPhrases": [
