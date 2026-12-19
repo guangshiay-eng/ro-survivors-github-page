@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T13:40:21.103Z",
+  "updatedAt": "2026-12-19T13:48:10.148Z",
   "expMultiplier": 10,
   "jobExpMultiplier": 10,
-  "dropMultiplier": 2,
+  "dropMultiplier": 1,
   "kafraMultiplier": 1,
   "refineRates": [
     100,
