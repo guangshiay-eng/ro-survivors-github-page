@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T12:19:32.297Z",
+  "updatedAt": "2026-12-19T12:19:43.044Z",
   "expMultiplier": 10,
   "jobExpMultiplier": 10,
   "dropMultiplier": 1,
@@ -1445,6 +1445,22 @@
       "affixes": [],
       "createdAt": "2026-12-19T12:19:32.297Z",
       "note": "卡崙寶寶寵物蛋"
+    },
+    {
+      "id": "g-mxudwwuc-umffhj",
+      "target": "GM",
+      "type": "tower",
+      "itemId": null,
+      "qty": 50000000,
+      "refine": 0,
+      "slots": 0,
+      "cardTier": 0,
+      "gearTier": 1,
+      "quality": 0,
+      "petId": null,
+      "affixes": [],
+      "createdAt": "2026-12-19T12:19:43.044Z",
+      "note": "塔點數"
     }
   ],
   "botPhrases": [
