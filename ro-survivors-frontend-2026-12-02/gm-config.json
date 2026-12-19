@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T00:45:54.381Z",
+  "updatedAt": "2026-12-19T00:46:19.152Z",
   "expMultiplier": 10,
   "jobExpMultiplier": 10,
   "dropMultiplier": 0.1,
@@ -797,6 +797,43 @@
       ],
       "createdAt": "2026-12-19T00:45:54.381Z",
       "note": "哥布靈首領面具"
+    },
+    {
+      "id": "g-mxtp572o-timh71",
+      "target": "GM",
+      "type": "gear",
+      "itemId": 18677,
+      "qty": 1,
+      "refine": 10,
+      "slots": 4,
+      "cardTier": 0,
+      "gearTier": 10,
+      "quality": 5,
+      "petId": null,
+      "affixes": [
+        {
+          "stat": "agi",
+          "value": 4
+        },
+        {
+          "stat": "dex",
+          "value": 4
+        },
+        {
+          "stat": "cd",
+          "value": 0.04
+        },
+        {
+          "stat": "spd",
+          "value": 0.04
+        },
+        {
+          "stat": "basic",
+          "value": 0.2
+        }
+      ],
+      "createdAt": "2026-12-19T00:46:19.152Z",
+      "note": "嘴刁櫻花樹枝"
     }
   ],
   "botPhrases": [
