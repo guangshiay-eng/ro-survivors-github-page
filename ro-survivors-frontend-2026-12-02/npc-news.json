@@ -1,7 +1,55 @@
 {
   "date": "2026-12-19",
-  "updatedAt": "2026-12-19T04:43:47.277666+08:00",
+  "updatedAt": "2026-12-19T09:01:53.225680+08:00",
   "articles": [
+    {
+      "title": "冷氣團南下晚間起明顯降溫 吳德榮：20至22日清晨探8度",
+      "category": "生活",
+      "publishedAt": "2026-12-19T08:34:11+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612190012.aspx"
+    },
+    {
+      "title": "川普揚言撤駐韓美軍 要求首爾多付軍費弭平順差",
+      "category": "國際",
+      "publishedAt": "2026-12-19T08:26:09+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612190011.aspx"
+    },
+    {
+      "title": "中東石油運輸持續 油價互有漲跌",
+      "category": "財經",
+      "publishedAt": "2026-12-19T06:35:02+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612190010.aspx"
+    },
+    {
+      "title": "AI前景疑慮緩解 美股連3天走揚",
+      "category": "財經",
+      "publishedAt": "2026-12-19T06:28:00+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612190009.aspx"
+    },
+    {
+      "title": "川普稱與金正恩關係良好 預計明年會面",
+      "category": "國際",
+      "publishedAt": "2026-12-19T06:09:58+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612190008.aspx"
+    },
+    {
+      "title": "美民主黨新國會鎖定AI監管 與川普科技政策分歧浮現",
+      "category": "國際",
+      "publishedAt": "2026-12-19T05:50:55+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612190007.aspx"
+    },
+    {
+      "title": "輝達晶片走私風波擴大 Megaspeed印尼分支遭美列黑名單",
+      "category": "國際",
+      "publishedAt": "2026-12-19T04:10:52+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612190006.aspx"
+    },
+    {
+      "title": "紐約政要出席梁傑財告別式 民眾追思要求修法",
+      "category": "國際",
+      "publishedAt": "2026-12-19T03:52:49+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612190005.aspx"
+    },
     {
       "title": "美參院通過跨黨派農業法案 食品補助改革延後2年實施",
       "category": "國際",
