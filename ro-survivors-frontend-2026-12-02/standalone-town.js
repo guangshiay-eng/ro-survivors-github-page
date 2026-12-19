@@ -115,7 +115,7 @@ function createUI(lobby, area, onExit, onCharacter, onRetry, chatUI) {
   });
   $("#town-retry").addEventListener("click", onRetry);
   const unwatchProfile = watchLocalProfile(({signedIn, playerId}) => {
-    $("#town-account").textContent = signedIn ? " · 已登入" : " · 訪客";
+    $("#town-account").textContent = signedIn ? " · 已登入" : "";
     $("#town-player-id").textContent = playerId ? `ID：${playerId}` : "";
     $("#town-player-id").hidden = !playerId;
   });
