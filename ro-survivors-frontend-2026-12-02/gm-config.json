@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T11:04:29.097Z",
+  "updatedAt": "2026-12-19T11:04:33.445Z",
   "expMultiplier": 10,
   "jobExpMultiplier": 10,
   "dropMultiplier": 0.1,
@@ -1141,6 +1141,22 @@
       "affixes": [],
       "createdAt": "2026-12-19T11:04:29.097Z",
       "note": "聖誕禮物"
+    },
+    {
+      "id": "g-mxub897p-3b8jfv",
+      "target": "GM",
+      "type": "gacha",
+      "itemId": 22685,
+      "qty": 99,
+      "refine": 0,
+      "slots": 0,
+      "cardTier": 0,
+      "gearTier": 1,
+      "quality": 0,
+      "petId": null,
+      "affixes": [],
+      "createdAt": "2026-12-19T11:04:33.445Z",
+      "note": "冰暴騎士的禮物"
     }
   ],
   "botPhrases": [
