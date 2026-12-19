@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T12:08:28.392Z",
+  "updatedAt": "2026-12-19T12:09:20.620Z",
   "expMultiplier": 10,
   "jobExpMultiplier": 10,
   "dropMultiplier": 0.1,
@@ -1397,6 +1397,22 @@
       "affixes": [],
       "createdAt": "2026-12-19T12:08:28.392Z",
       "note": "黑暗之王卡片"
+    },
+    {
+      "id": "g-mxudjkkr-57f6by",
+      "target": "悔灰",
+      "type": "card",
+      "itemId": 4144,
+      "qty": 4,
+      "refine": 0,
+      "slots": 0,
+      "cardTier": 5,
+      "gearTier": 1,
+      "quality": 0,
+      "petId": null,
+      "affixes": [],
+      "createdAt": "2026-12-19T12:09:20.619Z",
+      "note": "俄塞里斯卡片"
     }
   ],
   "botPhrases": [
