@@ -48,7 +48,7 @@
 // into the account stash and reloads so the game picks them up.
 // Config is written by the GM panel space.
 (function () {
-  window.__GM = Object.assign(window.__GM||{}, { expMultiplier: 1, jobExpMultiplier: 1, dropMultiplier: 1, kafraMultiplier: 1, magnetMultiplier: 1, meatMultiplier: 1, refineRates: null, socketRates: [100, 80, 50, 30], socketCosts: [0, 0, 0, 0], announcement: "", grants: [], cardTiers: {} });
+  window.__GM = Object.assign(window.__GM||{}, { expMultiplier: 1, jobExpMultiplier: 1, dropMultiplier: 1, kafraMultiplier: 1, magnetMultiplier: 1, meatMultiplier: 1, refineRates: null, socketRates: [100, 80, 50, 30], socketCosts: [0, 0, 0, 0], announcement: "", grants: [], cardTiers: {}, cardOverrides: {} });
   function readJson(key, fallback) {
     try { var v = JSON.parse(localStorage.getItem(key) || "null"); return v == null ? fallback : v; } catch (e) { return fallback; }
   }
