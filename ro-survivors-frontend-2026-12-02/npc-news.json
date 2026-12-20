@@ -1,150 +1,18 @@
 {
-  "date": "2026-12-20",
-  "updatedAt": "2026-12-20T20:55:31.939693+08:00",
+  "date": "2026-12-21",
+  "updatedAt": "2026-12-21T04:59:41.200164+08:00",
   "articles": [
     {
-      "title": "楊忠銘「墨境無界」返台展出 串連台灣走向世界足跡",
-      "category": "生活",
-      "publishedAt": "2026-12-20T20:14:59+08:00",
-      "url": "https://www.cna.com.tw/news/acul/202612200144.aspx"
-    },
-    {
-      "title": "TPBL高錦瑋決勝節獨攬17分 雲豹逆轉戰神止5連敗",
-      "category": "運動",
-      "publishedAt": "2026-12-20T20:11:57+08:00",
-      "url": "https://www.cna.com.tw/news/aspt/202612200143.aspx"
-    },
-    {
-      "title": "川普「中國製造晶片說」惹議 國際智庫學者：寧願認為是混淆",
-      "category": "政治",
-      "publishedAt": "2026-12-20T19:32:55+08:00",
-      "url": "https://www.cna.com.tw/news/aipl/202612200142.aspx"
-    },
-    {
-      "title": "美政府將台企長頴列黑名單 美媒：AIT數月前曾示警",
-      "category": "政治",
-      "publishedAt": "2026-12-20T19:31:52+08:00",
-      "url": "https://www.cna.com.tw/news/aipl/202612200141.aspx"
-    },
-    {
-      "title": "旅客控遊沖繩遭陌生男闖入房間 飯店：檢討安全管理流程",
-      "category": "生活",
-      "publishedAt": "2026-12-20T19:23:48+08:00",
-      "url": "https://www.cna.com.tw/news/ahel/202612200139.aspx"
-    },
-    {
-      "title": "俠盜獵車手GTA 6遊戲內容涉暴力裸露與犯罪 伊朗禁發行販售",
+      "title": "緩解天然氣短缺 伊朗宣布22日政府機關停擺一天",
       "category": "國際",
-      "publishedAt": "2026-12-20T19:21:46+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612200138.aspx"
+      "publishedAt": "2026-12-21T02:38:06+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612210003.aspx"
     },
     {
-      "title": "宜蘭縣立圖書館試營運 打造大樹意象空間",
-      "category": "地方",
-      "publishedAt": "2026-12-20T19:07:44+08:00",
-      "url": "https://www.cna.com.tw/news/aloc/202612200137.aspx"
-    },
-    {
-      "title": "高雄苓雅疑傳槍響釀1死 警到場發現5枚彈殼",
-      "category": "社會",
-      "publishedAt": "2026-12-20T18:36:41+08:00",
-      "url": "https://www.cna.com.tw/news/asoc/202612200136.aspx"
-    },
-    {
-      "title": "培訓人力補外籍看護空窗 衛福部與勞動部明年1月提試辦",
-      "category": "生活",
-      "publishedAt": "2026-12-20T18:35:39+08:00",
-      "url": "https://www.cna.com.tw/news/ahel/202612200135.aspx"
-    },
-    {
-      "title": "台北馬拉松交管疏失 市警局：交通大隊長、中山分局長等申誡2次",
-      "category": "社會",
-      "publishedAt": "2026-12-20T18:20:37+08:00",
-      "url": "https://www.cna.com.tw/news/aloc/202612200134.aspx"
-    },
-    {
-      "title": "監控無所不在 中國員工識別證全天錄音惹議",
-      "category": "兩岸",
-      "publishedAt": "2026-12-20T18:20:35+08:00",
-      "url": "https://www.cna.com.tw/news/acn/202612200133.aspx"
-    },
-    {
-      "title": "荷蘭歌手攜手視障鋼琴家 台南火車站快閃演出",
-      "category": "地方",
-      "publishedAt": "2026-12-20T18:13:32+08:00",
-      "url": "https://www.cna.com.tw/news/aloc/202612200132.aspx"
-    },
-    {
-      "title": "高雄大樹健跑攜手人氣IP 吸引逾2000人參與",
-      "category": "地方",
-      "publishedAt": "2026-12-20T18:03:30+08:00",
-      "url": "https://www.cna.com.tw/news/aloc/202612200131.aspx"
-    },
-    {
-      "title": "新北桃園等5縣市防10度低溫 氣象署估耶誕節再迎大陸冷氣團",
-      "category": "生活",
-      "publishedAt": "2026-12-20T18:02:28+08:00",
-      "url": "https://www.cna.com.tw/news/ahel/202612200130.aspx"
-    },
-    {
-      "title": "卑詩台商僑界許新年願望 盼儘速簽署台加貿易協議",
-      "category": "政治",
-      "publishedAt": "2026-12-20T17:55:26+08:00",
-      "url": "https://www.cna.com.tw/news/aipl/202612200129.aspx"
-    },
-    {
-      "title": "近百件故宮文創商品 日本大阪梅田蔦屋書店限定展售",
-      "category": "生活",
-      "publishedAt": "2026-12-20T17:49:24+08:00",
-      "url": "https://www.cna.com.tw/news/acul/202612200128.aspx"
-    },
-    {
-      "title": "自衛隊員慘死案 日媒：暴露通報與危機管理缺失",
+      "title": "美參院通過晶片出口管制法案 眾院料於21日表決",
       "category": "國際",
-      "publishedAt": "2026-12-20T17:49:21+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612200127.aspx"
-    },
-    {
-      "title": "彰化芳苑工廠廢塑膠大火 環保局籲下風處二林、雲林縣居民關門窗",
-      "category": "社會",
-      "publishedAt": "2026-12-20T17:48:19+08:00",
-      "url": "https://www.cna.com.tw/news/asoc/202612200126.aspx"
-    },
-    {
-      "title": "總統盃無人機競賽評選惹議 經部：將檢視評審紀錄",
-      "category": "財經",
-      "publishedAt": "2026-12-20T17:42:17+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612200125.aspx"
-    },
-    {
-      "title": "賴瑞隆第3波市府人事 衛生、教育及捷運局等換新血",
-      "category": "地方",
-      "publishedAt": "2026-12-20T17:41:15+08:00",
-      "url": "https://www.cna.com.tw/news/aloc/202612200124.aspx"
-    },
-    {
-      "title": "美國兵役登記新措施上路 役齡男性自動納入名冊",
-      "category": "國際",
-      "publishedAt": "2026-12-20T17:38:13+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612200123.aspx"
-    },
-    {
-      "title": "LLB少棒選拔賽116年3月登場 力拚前進威廉波特資格",
-      "category": "運動",
-      "publishedAt": "2026-12-20T17:30:11+08:00",
-      "url": "https://www.cna.com.tw/news/aspt/202612200122.aspx"
-    },
-    {
-      "title": "北市府小內閣第二波人事 陳國君任副市長、殷瑋升副秘書長",
-      "category": "地方",
-      "publishedAt": "2026-12-20T17:15:06+08:00",
-      "url": "https://www.cna.com.tw/news/aloc/202612200121.aspx"
-    },
-    {
-      "title": "威廉波特奪冠班底林晉擇再拚國際賽 盼國中畢業突破145公里",
-      "category": "運動",
-      "publishedAt": "2026-12-20T17:13:41+08:00",
-      "url": "https://www.cna.com.tw/news/aspt/202612200109.aspx"
+      "publishedAt": "2026-12-21T01:30:03+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612210002.aspx"
     }
   ]
 }
