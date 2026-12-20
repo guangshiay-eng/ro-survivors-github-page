@@ -1,150 +1,60 @@
 {
-  "date": "2026-12-19",
-  "updatedAt": "2026-12-19T16:45:53.910253+08:00",
+  "date": "2026-12-20",
+  "updatedAt": "2026-12-20T08:59:46.905755+08:00",
   "articles": [
     {
-      "title": "賴總統：推AI新十大建設 智慧醫院提升智慧國力",
-      "category": "政治",
-      "publishedAt": "2026-12-19T16:06:13+08:00",
-      "url": "https://www.cna.com.tw/news/aipl/202612190122.aspx"
-    },
-    {
-      "title": "布局立委補選 民進黨提名小組23日討論",
-      "category": "政治",
-      "publishedAt": "2026-12-19T15:53:08+08:00",
-      "url": "https://www.cna.com.tw/news/aipl/202612190120.aspx"
-    },
-    {
-      "title": "中東戰爭爆發以來 荷莫茲海峽周邊發生逾200起商船遇襲事件",
-      "category": "國際",
-      "publishedAt": "2026-12-19T15:53:06+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612190119.aspx"
-    },
-    {
-      "title": "洪水襲厄瓜多釀11死12失蹤 聖嬰現象持續發威",
-      "category": "國際",
-      "publishedAt": "2026-12-19T15:31:00+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612190116.aspx"
-    },
-    {
-      "title": "屏東無人機航空嘉年華登場 龍鳳造型升空吸睛",
-      "category": "地方",
-      "publishedAt": "2026-12-19T15:27:57+08:00",
-      "url": "https://www.cna.com.tw/news/aloc/202612190115.aspx"
-    },
-    {
-      "title": "憂心AI安全疑慮 Google再有工程師公開請辭",
-      "category": "國際",
-      "publishedAt": "2026-12-19T15:25:55+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612190114.aspx"
-    },
-    {
-      "title": "與家長會長對談 鄭英耀：有問題就改、憂對教育冷漠",
-      "category": "生活",
-      "publishedAt": "2026-12-19T15:19:53+08:00",
-      "url": "https://www.cna.com.tw/news/ahel/202612190113.aspx"
-    },
-    {
-      "title": "外交部：台灣製造深獲肯定 台美溝通管道順暢互信良好",
-      "category": "政治",
-      "publishedAt": "2026-12-19T15:19:51+08:00",
-      "url": "https://www.cna.com.tw/news/aipl/202612190112.aspx"
-    },
-    {
-      "title": "李四川公布小內閣 民眾黨秘書長周榆修任新北副市長",
-      "category": "地方",
-      "publishedAt": "2026-12-19T15:18:49+08:00",
-      "url": "https://www.cna.com.tw/news/aloc/202612190111.aspx"
-    },
-    {
-      "title": "國際獅子會捐880萬元化學消防車 強化新北救災效率",
-      "category": "地方",
-      "publishedAt": "2026-12-19T15:13:47+08:00",
-      "url": "https://www.cna.com.tw/news/aloc/202612190110.aspx"
-    },
-    {
-      "title": "蕭副總統談國安挑戰 政府每天面臨逾200萬次資安攻擊",
-      "category": "政治",
-      "publishedAt": "2026-12-19T15:06:44+08:00",
-      "url": "https://www.cna.com.tw/news/aipl/202612190109.aspx"
-    },
-    {
-      "title": "侯彥西新劇詮釋狼父 探討兒少性侵議題",
-      "category": "娛樂",
-      "publishedAt": "2026-12-19T14:55:42+08:00",
-      "url": "https://www.cna.com.tw/news/amov/202612190108.aspx"
-    },
-    {
-      "title": "法國國會通過2027預算案 不信任案闖關失敗",
-      "category": "國際",
-      "publishedAt": "2026-12-19T14:53:40+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612190107.aspx"
-    },
-    {
-      "title": "台企遭列美國出口管制清單 經部：部分已被地檢署起訴",
-      "category": "財經",
-      "publishedAt": "2026-12-19T14:52:38+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612190106.aspx"
-    },
-    {
-      "title": "留任北市府社會局長？姚淑文：在任何地方都可回饋社會",
-      "category": "地方",
-      "publishedAt": "2026-12-19T14:51:36+08:00",
-      "url": "https://www.cna.com.tw/news/aloc/202612190105.aspx"
-    },
-    {
-      "title": "美國建國250週年 學者：自由自決精神持續鼓舞各地人民",
-      "category": "政治",
-      "publishedAt": "2026-12-19T14:45:33+08:00",
-      "url": "https://www.cna.com.tw/news/aipl/202612190104.aspx"
-    },
-    {
-      "title": "菲律賓中部海龜大量死亡 政府暫停流刺網作業",
-      "category": "國際",
-      "publishedAt": "2026-12-19T14:36:31+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612190103.aspx"
-    },
-    {
-      "title": "美政府准遣返無綠卡索馬利亞難民 恐影響逾4440人",
-      "category": "國際",
-      "publishedAt": "2026-12-19T14:32:29+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612190102.aspx"
-    },
-    {
-      "title": "NBA塔特姆35分助塞爾蒂克8連勝 馬刺不敵公牛",
+      "title": "喬丹實戰球衣裁片親簽卡拍出555萬美元 創他單人卡最高價",
       "category": "運動",
-      "publishedAt": "2026-12-19T14:26:27+08:00",
-      "url": "https://www.cna.com.tw/news/aspt/202612190101.aspx"
+      "publishedAt": "2026-12-20T07:58:03+08:00",
+      "url": "https://www.cna.com.tw/news/aspt/202612200010.aspx"
     },
     {
-      "title": "桃園客家文化館重新開館 從傳統靜態展示轉型科技互動體驗場域",
-      "category": "地方",
-      "publishedAt": "2026-12-19T14:26:25+08:00",
-      "url": "https://www.cna.com.tw/news/acul/202612190100.aspx"
-    },
-    {
-      "title": "台東鳳梨釋迦產季開跑 國內外通路全面啟動",
-      "category": "地方",
-      "publishedAt": "2026-12-19T14:24:23+08:00",
-      "url": "https://www.cna.com.tw/news/aloc/202612190099.aspx"
-    },
-    {
-      "title": "基隆地院天花板藏催淚瓦斯彈 初步排除人為報復",
-      "category": "社會",
-      "publishedAt": "2026-12-19T14:23:20+08:00",
-      "url": "https://www.cna.com.tw/news/asoc/202612190098.aspx"
-    },
-    {
-      "title": "立委質疑促轉基金補助公平性 檔案局：公開徵件外部委員審查",
+      "title": "美國會通過NASA授權法案 促擴大美台太空合作",
       "category": "政治",
-      "publishedAt": "2026-12-19T14:21:18+08:00",
-      "url": "https://www.cna.com.tw/news/aipl/202612190097.aspx"
+      "publishedAt": "2026-12-20T07:37:01+08:00",
+      "url": "https://www.cna.com.tw/news/aipl/202612200009.aspx"
     },
     {
-      "title": "美國會通過法案納台美太空合作 外交部：持續關注緊密溝通",
-      "category": "政治",
-      "publishedAt": "2026-12-19T14:17:16+08:00",
-      "url": "https://www.cna.com.tw/news/aipl/202612190096.aspx"
+      "title": "日本通過新版安保3文書 美國務院：推進共同安全強化同盟",
+      "category": "國際",
+      "publishedAt": "2026-12-20T07:16:58+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612200008.aspx"
+    },
+    {
+      "title": "最後一記反拍畫下句點 瓦林卡揮別24年職業網球生涯",
+      "category": "運動",
+      "publishedAt": "2026-12-20T07:03:56+08:00",
+      "url": "https://www.cna.com.tw/news/aspt/202612200007.aspx"
+    },
+    {
+      "title": "川普：調查中國是否介選尋獲敏感文件 專案小組續運作至明年",
+      "category": "國際",
+      "publishedAt": "2026-12-20T05:52:51+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612200006.aspx"
+    },
+    {
+      "title": "古巴總統：不願與美交戰 侵略者將面臨人間煉獄",
+      "category": "國際",
+      "publishedAt": "2026-12-20T04:33:47+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612200005.aspx"
+    },
+    {
+      "title": "紐時稱AI擬接手部分航管工作 美FAA駁斥",
+      "category": "國際",
+      "publishedAt": "2026-12-20T03:57:45+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612200004.aspx"
+    },
+    {
+      "title": "塞爾維亞炸藥工廠大爆炸 紐時：美情報指俄軍情局主使",
+      "category": "國際",
+      "publishedAt": "2026-12-20T03:08:42+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612200003.aspx"
+    },
+    {
+      "title": "黑海3商船遭無人機攻擊 羅馬尼亞總統控俄羅斯幕後操縱",
+      "category": "國際",
+      "publishedAt": "2026-12-20T02:02:39+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612200002.aspx"
     }
   ]
 }
