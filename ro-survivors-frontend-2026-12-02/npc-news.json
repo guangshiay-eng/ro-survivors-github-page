@@ -1,60 +1,150 @@
 {
   "date": "2026-12-20",
-  "updatedAt": "2026-12-20T08:59:46.905755+08:00",
+  "updatedAt": "2026-12-20T12:46:57.012755+08:00",
   "articles": [
     {
-      "title": "喬丹實戰球衣裁片親簽卡拍出555萬美元 創他單人卡最高價",
+      "title": "台中疑街友住處遭噴辣椒水拍片上網 少年等3人送辦",
+      "category": "社會",
+      "publishedAt": "2026-12-20T11:57:37+08:00",
+      "url": "https://www.cna.com.tw/news/asoc/202612200053.aspx"
+    },
+    {
+      "title": "台北馬拉松巴林貝萊破場地紀錄封后 提前慶祝30歲生日",
       "category": "運動",
-      "publishedAt": "2026-12-20T07:58:03+08:00",
-      "url": "https://www.cna.com.tw/news/aspt/202612200010.aspx"
+      "publishedAt": "2026-12-20T11:50:35+08:00",
+      "url": "https://www.cna.com.tw/news/aspt/202612200052.aspx"
     },
     {
-      "title": "美國會通過NASA授權法案 促擴大美台太空合作",
-      "category": "政治",
-      "publishedAt": "2026-12-20T07:37:01+08:00",
-      "url": "https://www.cna.com.tw/news/aipl/202612200009.aspx"
+      "title": "合歡山武嶺現追雪族 警加強疏導拖吊取締違規",
+      "category": "社會",
+      "publishedAt": "2026-12-20T11:47:32+08:00",
+      "url": "https://www.cna.com.tw/news/asoc/202612200051.aspx"
     },
     {
-      "title": "日本通過新版安保3文書 美國務院：推進共同安全強化同盟",
+      "title": "大陸冷氣團急凍 消防署籲防電暖器火災和一氧化碳中毒",
+      "category": "社會",
+      "publishedAt": "2026-12-20T11:47:30+08:00",
+      "url": "https://www.cna.com.tw/news/asoc/202612200050.aspx"
+    },
+    {
+      "title": "雇主團體批移工制度失衡 要求公開就安基金收支補助",
+      "category": "生活",
+      "publishedAt": "2026-12-20T11:45:28+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612200049.aspx"
+    },
+    {
+      "title": "風雨交加夜襲苗栗 獅潭仙草花節活動緊急喊停",
+      "category": "地方",
+      "publishedAt": "2026-12-20T11:33:22+08:00",
+      "url": "https://www.cna.com.tw/news/aloc/202612200046.aspx"
+    },
+    {
+      "title": "美國新增實體出口管制清單 日本3家企業入列",
       "category": "國際",
-      "publishedAt": "2026-12-20T07:16:58+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612200008.aspx"
+      "publishedAt": "2026-12-20T11:22:09+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612200040.aspx"
     },
     {
-      "title": "最後一記反拍畫下句點 瓦林卡揮別24年職業網球生涯",
+      "title": "Garmin台灣扛9成產值 整合自製是企業DNA不吃「低成本鴉片」【專訪】",
+      "category": "財經",
+      "publishedAt": "2026-12-20T11:20:59+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612200035.aspx"
+    },
+    {
+      "title": "以色列新任總理首度與阿聯總統通話 承諾深化雙邊合作",
+      "category": "國際",
+      "publishedAt": "2026-12-20T11:10:57+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612200034.aspx"
+    },
+    {
+      "title": "中國陝西西安賽格商場顧客墜樓身亡 半年內第2起",
+      "category": "兩岸",
+      "publishedAt": "2026-12-20T11:03:54+08:00",
+      "url": "https://www.cna.com.tw/news/acn/202612200033.aspx"
+    },
+    {
+      "title": "美民主黨掌國會將出招 調查伊朗開戰、全面制衡川普",
+      "category": "國際",
+      "publishedAt": "2026-12-20T11:02:52+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612200032.aspx"
+    },
+    {
+      "title": "台南強化麻豆區治水 海埔中排抽水站拚汛期運作",
+      "category": "生活",
+      "publishedAt": "2026-12-20T11:00:50+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612200031.aspx"
+    },
+    {
+      "title": "疑疲勞駕駛轎車失控撞進桃園店家 釀1人受傷",
+      "category": "社會",
+      "publishedAt": "2026-12-20T10:57:48+08:00",
+      "url": "https://www.cna.com.tw/news/asoc/202612200030.aspx"
+    },
+    {
+      "title": "新北等5縣市防低溫 今明下探10度",
+      "category": "生活",
+      "publishedAt": "2026-12-20T10:57:46+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612200029.aspx"
+    },
+    {
+      "title": "台北馬拉松周庭印全馬國內男子奪冠 張芷瑄蟬聯女子冠軍",
       "category": "運動",
-      "publishedAt": "2026-12-20T07:03:56+08:00",
-      "url": "https://www.cna.com.tw/news/aspt/202612200007.aspx"
+      "publishedAt": "2026-12-20T10:55:44+08:00",
+      "url": "https://www.cna.com.tw/news/aspt/202612200028.aspx"
     },
     {
-      "title": "川普：調查中國是否介選尋獲敏感文件 專案小組續運作至明年",
-      "category": "國際",
-      "publishedAt": "2026-12-20T05:52:51+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612200006.aspx"
+      "title": "MLB持續支持驕傲之夜 惟場上禁穿特殊主題球衣",
+      "category": "運動",
+      "publishedAt": "2026-12-20T10:44:41+08:00",
+      "url": "https://www.cna.com.tw/news/aspt/202612200027.aspx"
     },
     {
-      "title": "古巴總統：不願與美交戰 侵略者將面臨人間煉獄",
-      "category": "國際",
-      "publishedAt": "2026-12-20T04:33:47+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612200005.aspx"
+      "title": "AI病歷3秒終結護理交班與紀錄痛點 陳志鴻讚智慧醫療應用",
+      "category": "生活",
+      "publishedAt": "2026-12-20T10:30:39+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612200026.aspx"
     },
     {
-      "title": "紐時稱AI擬接手部分航管工作 美FAA駁斥",
+      "title": "澳洲內政部遇網攻 暫關部分線上表單與入口網站",
       "category": "國際",
-      "publishedAt": "2026-12-20T03:57:45+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612200004.aspx"
+      "publishedAt": "2026-12-20T10:26:37+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612200025.aspx"
     },
     {
-      "title": "塞爾維亞炸藥工廠大爆炸 紐時：美情報指俄軍情局主使",
-      "category": "國際",
-      "publishedAt": "2026-12-20T03:08:42+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612200003.aspx"
+      "title": "電動機車銷售不如預期 經部擬提高汰舊換購補助",
+      "category": "財經",
+      "publishedAt": "2026-12-20T10:16:35+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612200024.aspx"
     },
     {
-      "title": "黑海3商船遭無人機攻擊 羅馬尼亞總統控俄羅斯幕後操縱",
+      "title": "電動機車市場需求趨緩 114年產量產值雙雙年減逾4成",
+      "category": "財經",
+      "publishedAt": "2026-12-20T10:16:33+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612200023.aspx"
+    },
+    {
+      "title": "美副總統范斯出席保守派集會遭嗆 抗議民眾高喊結束戰爭",
       "category": "國際",
-      "publishedAt": "2026-12-20T02:02:39+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612200002.aspx"
+      "publishedAt": "2026-12-20T10:13:30+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612200022.aspx"
+    },
+    {
+      "title": "遭影射與艾普斯坦案有關 梅蘭妮亞怒斥議員促道歉",
+      "category": "國際",
+      "publishedAt": "2026-12-20T10:10:28+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612200021.aspx"
+    },
+    {
+      "title": "當資金湧向AI 台灣青年靠食品、美妝登富比世榜單",
+      "category": "財經",
+      "publishedAt": "2026-12-20T10:09:26+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612200020.aspx"
+    },
+    {
+      "title": "3台裔創業家登富比世榜 台味QQ口感搶商機、果汁啟發千萬美妝品牌",
+      "category": "生活",
+      "publishedAt": "2026-12-20T10:09:26+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612200020.aspx"
     }
   ]
 }
