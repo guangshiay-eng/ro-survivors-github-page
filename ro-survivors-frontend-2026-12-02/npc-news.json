@@ -1,150 +1,24 @@
 {
-  "date": "2026-12-21",
-  "updatedAt": "2026-12-21T21:06:32.303735+08:00",
+  "date": "2026-12-22",
+  "updatedAt": "2026-12-22T04:49:08.750256+08:00",
   "articles": [
     {
-      "title": "柬埔寨跨境博弈集團洗錢近180億 刑事局逮在台15嫌",
-      "category": "社會",
-      "publishedAt": "2026-12-21T20:10:57+08:00",
-      "url": "https://www.cna.com.tw/news/asoc/202612210274.aspx"
-    },
-    {
-      "title": "男欠719萬稅費不繳涉脫產 行政執行署聲請管收獲准",
-      "category": "社會",
-      "publishedAt": "2026-12-21T19:53:51+08:00",
-      "url": "https://www.cna.com.tw/news/asoc/202612210271.aspx"
-    },
-    {
-      "title": "國3北向景美隧道前火燒車 駕駛和乘客及時逃出",
-      "category": "社會",
-      "publishedAt": "2026-12-21T19:27:42+08:00",
-      "url": "https://www.cna.com.tw/news/asoc/202612210267.aspx"
-    },
-    {
-      "title": "港特首北京述職 至今未表態會否競選連任",
-      "category": "兩岸",
-      "publishedAt": "2026-12-21T19:14:36+08:00",
-      "url": "https://www.cna.com.tw/news/acn/202612210264.aspx"
-    },
-    {
-      "title": "英國耳聾貓咪叫聲飆82.7分貝 獲最吵喵叫聲世界紀錄",
+      "title": "早稻田大學生涉買大麻菸油 台灣留學生獲不起訴",
       "category": "國際",
-      "publishedAt": "2026-12-21T19:07:33+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612210263.aspx"
+      "publishedAt": "2026-12-22T02:43:39+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612220004.aspx"
     },
     {
-      "title": "內政部：宣誓應公開 當選人遭羈押禁見無法就職",
-      "category": "政治",
-      "publishedAt": "2026-12-21T19:05:31+08:00",
-      "url": "https://www.cna.com.tw/news/aipl/202612210262.aspx"
-    },
-    {
-      "title": "菲律賓「參院喬王」索托接受副總統提名 承諾全力輔政",
+      "title": "歐盟與英國再延電動車關稅 盼減輕車廠負擔",
       "category": "國際",
-      "publishedAt": "2026-12-21T19:02:29+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612210261.aspx"
+      "publishedAt": "2026-12-22T01:49:36+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612220003.aspx"
     },
     {
-      "title": "乳房檢查遭控揉胸 健檢中心啟動調查前暫停醫師看診",
-      "category": "生活",
-      "publishedAt": "2026-12-21T19:01:27+08:00",
-      "url": "https://www.cna.com.tw/news/ahel/202612210260.aspx"
-    },
-    {
-      "title": "泰警方南部小島救出240名外來移民 追查人口販運集團",
-      "category": "國際",
-      "publishedAt": "2026-12-21T18:59:25+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612210259.aspx"
-    },
-    {
-      "title": "新北：116年推13項新措施 打造幸福宜居城",
-      "category": "地方",
-      "publishedAt": "2026-12-21T18:53:22+08:00",
-      "url": "https://www.cna.com.tw/news/aloc/202612210258.aspx"
-    },
-    {
-      "title": "華爾街日報：輝達靠東南亞業者大賺中國算力商機",
-      "category": "國際",
-      "publishedAt": "2026-12-21T18:52:20+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612210257.aspx"
-    },
-    {
-      "title": "卓榮泰：廉能治理導入AI科技 強化韌性、提升信任",
-      "category": "政治",
-      "publishedAt": "2026-12-21T18:46:16+08:00",
-      "url": "https://www.cna.com.tw/news/aipl/202612210255.aspx"
-    },
-    {
-      "title": "藍敏煌、蔡旺璉退黨 國民黨：違黨團決議就開除黨籍",
-      "category": "地方",
-      "publishedAt": "2026-12-21T18:44:14+08:00",
-      "url": "https://www.cna.com.tw/news/aloc/202612210254.aspx"
-    },
-    {
-      "title": "日經：日本政府干預匯市 渡邊太太套利意外成為贏家",
-      "category": "國際",
-      "publishedAt": "2026-12-21T18:41:09+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612210252.aspx"
-    },
-    {
-      "title": "日本2230萬台冰箱列回收對象 製冰機零件雙酚A超標",
-      "category": "國際",
-      "publishedAt": "2026-12-21T18:23:05+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612210250.aspx"
-    },
-    {
-      "title": "凱基銀行虛擬資產保管擴至企業法人 首波攜手威剛等4公司",
+      "title": "歐元區12月消費者信心改善 歐洲股市收高",
       "category": "財經",
-      "publishedAt": "2026-12-21T18:20:03+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612210249.aspx"
-    },
-    {
-      "title": "竇靖童重塑五月天「擁抱」 MV帶歌迷返七號公園",
-      "category": "娛樂",
-      "publishedAt": "2026-12-21T18:20:01+08:00",
-      "url": "https://www.cna.com.tw/news/amov/202612210248.aspx"
-    },
-    {
-      "title": "沙烏地阿拉伯吉贊港遇襲 釀1死2傷",
-      "category": "國際",
-      "publishedAt": "2026-12-21T18:18:59+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612210247.aspx"
-    },
-    {
-      "title": "爆米花楊棕皓開轟敲4安6打點 合庫預賽第1直晉冠軍戰",
-      "category": "運動",
-      "publishedAt": "2026-12-21T18:16:56+08:00",
-      "url": "https://www.cna.com.tw/news/aspt/202612210246.aspx"
-    },
-    {
-      "title": "韓金融監管首長：股市穩定基金已啟動 基金規模擬擴大",
-      "category": "國際",
-      "publishedAt": "2026-12-21T18:15:54+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612210245.aspx"
-    },
-    {
-      "title": "不滿美軍部署 澳洲YouTuber登英國航艦拍片偷藏追蹤器",
-      "category": "國際",
-      "publishedAt": "2026-12-21T18:13:52+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612210244.aspx"
-    },
-    {
-      "title": "僑委會：物價上漲及議程延長 盼勿刪凍會議預算",
-      "category": "政治",
-      "publishedAt": "2026-12-21T18:10:50+08:00",
-      "url": "https://www.cna.com.tw/news/aipl/202612210243.aspx"
-    },
-    {
-      "title": "明天起回溫至24日 耶誕節迎強烈大陸冷氣團",
-      "category": "生活",
-      "publishedAt": "2026-12-21T18:09:48+08:00",
-      "url": "https://www.cna.com.tw/news/ahel/202612210242.aspx"
-    },
-    {
-      "title": "立凱電搶AI儲能商機 擬建非中最大前驅體基地",
-      "category": "財經",
-      "publishedAt": "2026-12-21T18:09:46+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612210241.aspx"
+      "publishedAt": "2026-12-22T01:24:33+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612220002.aspx"
     }
   ]
 }
