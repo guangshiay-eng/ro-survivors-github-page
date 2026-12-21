@@ -1,42 +1,150 @@
 {
   "date": "2026-12-21",
-  "updatedAt": "2026-12-21T09:34:30.186091+08:00",
+  "updatedAt": "2026-12-21T13:03:37.546279+08:00",
   "articles": [
     {
-      "title": "美股連3紅、台指期夜盤漲842點 台股伺機挑戰4萬點關卡",
+      "title": "國際轉機客遊桃園 免費參觀橫山書法藝術館及桃園市兒童美術館",
+      "category": "生活",
+      "publishedAt": "2026-12-21T12:40:20+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612210090.aspx"
+    },
+    {
+      "title": "金門縣長當選人陳玉珍宣布 陳春長出任金門副縣長",
+      "category": "地方",
+      "publishedAt": "2026-12-21T12:25:03+08:00",
+      "url": "https://www.cna.com.tw/news/aloc/202612210082.aspx"
+    },
+    {
+      "title": "央行揭AI發展存風險 中國擴張非美市場恐排擠台廠訂單",
       "category": "財經",
-      "publishedAt": "2026-12-21T07:59:22+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612210007.aspx"
+      "publishedAt": "2026-12-21T12:24:01+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612210081.aspx"
     },
     {
-      "title": "歐洲之星傳資安事件 強調客戶護照資料及密碼未外洩",
-      "category": "國際",
-      "publishedAt": "2026-12-21T05:54:16+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612210006.aspx"
+      "title": "新台幣午盤升4.8分 暫收33.057元",
+      "category": "財經",
+      "publishedAt": "2026-12-21T12:07:48+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612210075.aspx"
     },
     {
-      "title": "真主黨反政府集會後爆槍擊1死多傷 加劇黎巴嫩宗派暴力擔憂",
-      "category": "國際",
-      "publishedAt": "2026-12-21T05:10:13+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612210005.aspx"
+      "title": "鐵道局人力缺額達14% 局長：從AI技術應用等3方面留才",
+      "category": "生活",
+      "publishedAt": "2026-12-21T11:56:44+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612210073.aspx"
     },
     {
-      "title": "美國會接連爆性醜聞 參院修規禁議員與幕僚發生性關係",
-      "category": "國際",
-      "publishedAt": "2026-12-21T03:59:10+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612210004.aspx"
+      "title": "中華電啟用5G SA服務涵蓋全台八都 迎差異化連網",
+      "category": "財經",
+      "publishedAt": "2026-12-21T11:47:35+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612210069.aspx"
     },
     {
-      "title": "緩解天然氣短缺 伊朗宣布22日政府機關停擺一天",
-      "category": "國際",
-      "publishedAt": "2026-12-21T02:38:06+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612210003.aspx"
+      "title": "台中七期商圈工地天降鋁片砸車 都發局：開罰1.8萬元",
+      "category": "地方",
+      "publishedAt": "2026-12-21T11:41:29+08:00",
+      "url": "https://www.cna.com.tw/news/aloc/202612210066.aspx"
     },
     {
-      "title": "美參院通過晶片出口管制法案 眾院料於21日表決",
+      "title": "涉酒駕擦撞路旁車輛持續踩油門 彰警破窗強制拉出送辦",
+      "category": "地方",
+      "publishedAt": "2026-12-21T11:38:27+08:00",
+      "url": "https://www.cna.com.tw/news/asoc/202612210065.aspx"
+    },
+    {
+      "title": "防檢署查違規網購檢疫品 非洲豬瘟違規件數降",
+      "category": "生活",
+      "publishedAt": "2026-12-21T11:36:22+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612210063.aspx"
+    },
+    {
+      "title": "中國商務部：2027年促消費 加速培育銀髮經濟、旅遊等產業",
+      "category": "兩岸",
+      "publishedAt": "2026-12-21T11:18:18+08:00",
+      "url": "https://www.cna.com.tw/news/acn/202612210061.aspx"
+    },
+    {
+      "title": "林信吾殺警案改判無期 潘孟安：沒辦法接受",
+      "category": "政治",
+      "publishedAt": "2026-12-21T11:17:16+08:00",
+      "url": "https://www.cna.com.tw/news/aipl/202612210060.aspx"
+    },
+    {
+      "title": "14家旅行業者遭勒令停業或廢照 37家停業中",
+      "category": "生活",
+      "publishedAt": "2026-12-21T11:11:53+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612210049.aspx"
+    },
+    {
+      "title": "荷莫茲海峽2船遭不明物擊中起火 航運安全再受關注",
       "category": "國際",
-      "publishedAt": "2026-12-21T01:30:03+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612210002.aspx"
+      "publishedAt": "2026-12-21T11:11:51+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612210048.aspx"
+    },
+    {
+      "title": "Alphabet歐盟營收千億 愛爾蘭外僅繳3.6億美元惹議",
+      "category": "財經",
+      "publishedAt": "2026-12-21T11:10:49+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612210047.aspx"
+    },
+    {
+      "title": "中國電影市場寒冬 沙丘3能否上映外界觀望",
+      "category": "兩岸",
+      "publishedAt": "2026-12-21T11:08:46+08:00",
+      "url": "https://www.cna.com.tw/news/acn/202612210046.aspx"
+    },
+    {
+      "title": "環球晶：2027年各尺寸晶圓產能已賣完 產品漲價",
+      "category": "財經",
+      "publishedAt": "2026-12-21T11:03:44+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612210045.aspx"
+    },
+    {
+      "title": "阿里山公路緋寒櫻盛開 奮起湖河津櫻也綻放",
+      "category": "地方",
+      "publishedAt": "2026-12-21T11:03:42+08:00",
+      "url": "https://www.cna.com.tw/news/aloc/202612210044.aspx"
+    },
+    {
+      "title": "鴻海首次參展CES 聚焦AI基建、機器人和車用零組件",
+      "category": "財經",
+      "publishedAt": "2026-12-21T11:01:40+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612210043.aspx"
+    },
+    {
+      "title": "森林亂丟垃圾增加 林保署南投分署強化科技查緝",
+      "category": "地方",
+      "publishedAt": "2026-12-21T10:58:38+08:00",
+      "url": "https://www.cna.com.tw/news/aloc/202612210042.aspx"
+    },
+    {
+      "title": "西藏台灣人權連線成立10週年 宣示持續捍衛自由民主人權價值",
+      "category": "兩岸",
+      "publishedAt": "2026-12-21T10:58:36+08:00",
+      "url": "https://www.cna.com.tw/news/acn/202612210041.aspx"
+    },
+    {
+      "title": "批鄭麗文未辭職擔責 國民黨基市議員藍敏煌宣布退黨",
+      "category": "政治",
+      "publishedAt": "2026-12-21T10:54:34+08:00",
+      "url": "https://www.cna.com.tw/news/aipl/202612210040.aspx"
+    },
+    {
+      "title": "環球晶股臨會通過5億美元可轉債 美光為唯一應募人",
+      "category": "財經",
+      "publishedAt": "2026-12-21T10:50:31+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612210039.aspx"
+    },
+    {
+      "title": "台股勁揚逾1100點收復月線 權值股齊漲資安股飆漲停",
+      "category": "財經",
+      "publishedAt": "2026-12-21T10:46:29+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612210038.aspx"
+    },
+    {
+      "title": "台南殺警案二審改判無期 檢方提第三審上訴",
+      "category": "社會",
+      "publishedAt": "2026-12-21T10:41:27+08:00",
+      "url": "https://www.cna.com.tw/news/asoc/202612210037.aspx"
     }
   ]
 }
