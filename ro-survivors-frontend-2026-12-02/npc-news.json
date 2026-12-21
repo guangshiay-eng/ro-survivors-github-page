@@ -1,7 +1,31 @@
 {
   "date": "2026-12-21",
-  "updatedAt": "2026-12-21T04:59:41.200164+08:00",
+  "updatedAt": "2026-12-21T09:34:30.186091+08:00",
   "articles": [
+    {
+      "title": "美股連3紅、台指期夜盤漲842點 台股伺機挑戰4萬點關卡",
+      "category": "財經",
+      "publishedAt": "2026-12-21T07:59:22+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612210007.aspx"
+    },
+    {
+      "title": "歐洲之星傳資安事件 強調客戶護照資料及密碼未外洩",
+      "category": "國際",
+      "publishedAt": "2026-12-21T05:54:16+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612210006.aspx"
+    },
+    {
+      "title": "真主黨反政府集會後爆槍擊1死多傷 加劇黎巴嫩宗派暴力擔憂",
+      "category": "國際",
+      "publishedAt": "2026-12-21T05:10:13+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612210005.aspx"
+    },
+    {
+      "title": "美國會接連爆性醜聞 參院修規禁議員與幕僚發生性關係",
+      "category": "國際",
+      "publishedAt": "2026-12-21T03:59:10+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612210004.aspx"
+    },
     {
       "title": "緩解天然氣短缺 伊朗宣布22日政府機關停擺一天",
       "category": "國際",
