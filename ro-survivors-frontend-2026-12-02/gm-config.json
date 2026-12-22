@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T11:49:48.079Z",
+  "updatedAt": "2026-12-22T11:55:10.691Z",
   "expMultiplier": 10,
   "jobExpMultiplier": 10,
   "dropMultiplier": 1,
@@ -1613,6 +1613,63 @@
           "petId": null,
           "affixes": [],
           "createdAt": "2026-12-22T11:49:17.555Z",
+          "note": "卡崙之牙"
+        }
+      ]
+    },
+    {
+      "id": "m-mxyncwrn-v4qhh7",
+      "target": "GM",
+      "subject": "GM 禮物",
+      "body": "測試",
+      "sentAt": "2026-12-22T11:55:10.691Z",
+      "attachments": [
+        {
+          "id": "g-mxyncwrn-qy1dw6",
+          "target": "GM",
+          "type": "gacha",
+          "itemId": 12355,
+          "qty": 99,
+          "refine": 0,
+          "slots": 0,
+          "cardTier": 0,
+          "gearTier": 1,
+          "quality": 0,
+          "petId": null,
+          "affixes": [],
+          "createdAt": "2026-12-22T11:55:10.691Z",
+          "note": "聖誕禮物"
+        },
+        {
+          "id": "g-mxyncwrn-1q17cj",
+          "target": "GM",
+          "type": "gacha",
+          "itemId": 22685,
+          "qty": 99,
+          "refine": 0,
+          "slots": 0,
+          "cardTier": 0,
+          "gearTier": 1,
+          "quality": 0,
+          "petId": null,
+          "affixes": [],
+          "createdAt": "2026-12-22T11:55:10.691Z",
+          "note": "冰暴騎士的禮物"
+        },
+        {
+          "id": "g-mxyncwrn-40bkrq",
+          "target": "GM",
+          "type": "gacha",
+          "itemId": 7036,
+          "qty": 99,
+          "refine": 0,
+          "slots": 0,
+          "cardTier": 0,
+          "gearTier": 1,
+          "quality": 0,
+          "petId": null,
+          "affixes": [],
+          "createdAt": "2026-12-22T11:55:10.691Z",
           "note": "卡崙之牙"
         }
       ]
