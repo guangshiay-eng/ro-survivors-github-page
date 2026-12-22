@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T11:55:10.691Z",
+  "updatedAt": "2026-12-22T12:03:43.999Z",
   "expMultiplier": 10,
   "jobExpMultiplier": 10,
   "dropMultiplier": 1,
@@ -1671,6 +1671,52 @@
           "affixes": [],
           "createdAt": "2026-12-22T11:55:10.691Z",
           "note": "卡崙之牙"
+        }
+      ]
+    },
+    {
+      "id": "m-mxynnwu7-ln5aaq",
+      "target": "GM",
+      "subject": "GM 禮物",
+      "body": "",
+      "sentAt": "2026-12-22T12:03:43.999Z",
+      "attachments": [
+        {
+          "id": "g-mxynnwu8-nv53c9",
+          "target": "GM",
+          "type": "gear",
+          "itemId": 2115,
+          "qty": 1,
+          "refine": 10,
+          "slots": 4,
+          "cardTier": 0,
+          "gearTier": 10,
+          "quality": 5,
+          "petId": null,
+          "affixes": [
+            {
+              "stat": "agi",
+              "value": 4
+            },
+            {
+              "stat": "dex",
+              "value": 4
+            },
+            {
+              "stat": "cd",
+              "value": 0.04
+            },
+            {
+              "stat": "spd",
+              "value": 0.04
+            },
+            {
+              "stat": "basic",
+              "value": 0.2
+            }
+          ],
+          "createdAt": "2026-12-22T12:03:44.000Z",
+          "note": "巴基力亞鋼盾"
         }
       ]
     }
