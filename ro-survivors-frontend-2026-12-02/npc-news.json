@@ -1,7 +1,67 @@
 {
   "date": "2026-12-22",
-  "updatedAt": "2026-12-22T04:49:08.750256+08:00",
+  "updatedAt": "2026-12-22T09:06:22.463170+08:00",
   "articles": [
+    {
+      "title": "首屆綠色證券認證結果揭曉 44家上市櫃公司獲證",
+      "category": "財經",
+      "publishedAt": "2026-12-22T08:14:12+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612220016.aspx"
+    },
+    {
+      "title": "今晨新竹關西8.6度 吳德榮：24日前回溫耶誕節再轉冷",
+      "category": "生活",
+      "publishedAt": "2026-12-22T08:09:09+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612220015.aspx"
+    },
+    {
+      "title": "費半跌0.67% 投顧：台股聚焦量能與美通膨數據",
+      "category": "財經",
+      "publishedAt": "2026-12-22T07:58:05+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612220013.aspx"
+    },
+    {
+      "title": "AI交易情緒回升 美國股市多收漲",
+      "category": "財經",
+      "publishedAt": "2026-12-22T06:24:57+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612220011.aspx"
+    },
+    {
+      "title": "美眾院通過晶片出口管制法案 將交由川普簽署",
+      "category": "國際",
+      "publishedAt": "2026-12-22T05:56:54+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612220010.aspx"
+    },
+    {
+      "title": "市場關注中東航運持續遇襲 國際油價小升",
+      "category": "財經",
+      "publishedAt": "2026-12-22T05:44:52+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612220009.aspx"
+    },
+    {
+      "title": "安理會選出聯合國代理秘書長 待聯大會議批准",
+      "category": "國際",
+      "publishedAt": "2026-12-22T05:34:50+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612220008.aspx"
+    },
+    {
+      "title": "Anthropic修訂Claude章程 以防範AI代理遭濫用",
+      "category": "科技",
+      "publishedAt": "2026-12-22T04:49:47+08:00",
+      "url": "https://www.cna.com.tw/news/ait/202612220007.aspx"
+    },
+    {
+      "title": "黃仁勳年終信向輝達員工致歉 並敦促在AI保持領先",
+      "category": "國際",
+      "publishedAt": "2026-12-22T04:43:45+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612220006.aspx"
+    },
+    {
+      "title": "以色列新總理將會晤川普 預告主要商討議題為伊朗",
+      "category": "國際",
+      "publishedAt": "2026-12-22T03:19:41+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612220005.aspx"
+    },
     {
       "title": "早稻田大學生涉買大麻菸油 台灣留學生獲不起訴",
       "category": "國際",
