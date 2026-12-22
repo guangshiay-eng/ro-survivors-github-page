@@ -205,16 +205,74 @@
   // cfg.mailGrants: [{id,target,subject,body,sentAt,attachments:[grant...]}]
   // Claimed mail ids are recorded in ro-survivors.gm-grants.v1 (shared ledger
   // with direct grants), so each letter can be claimed exactly once.
+  // Character names: since 2.5.0 progress lives in IndexedDB
+  // (ro-survivors.progress.v1 / progress store, slot-prefixed keys) and the
+  // plain localStorage characters key is removed after migration, so scan
+  // every localStorage key plus IndexedDB records ending in characters.v1.
+  function collectNames(done) {
+    var names = [];
+    function add(list) {
+      (Array.isArray(list) ? list : []).forEach(function (c) {
+        if (c && c.name && names.indexOf(c.name) === -1) names.push(c.name);
+      });
+    }
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.slice(-"ro-survivors.characters.v1".length) === "ro-survivors.characters.v1") add(readJson(k, []));
+      }
+    } catch (e) { /* fall through to IndexedDB */ }
+    if (!window.indexedDB) { done(names); return; }
+    try {
+      var req = indexedDB.open("ro-survivors.progress.v1", 1);
+      req.onerror = function () { done(names); };
+      req.onsuccess = function () {
+        try {
+          var tx = req.result.transaction("progress", "readonly");
+          var store = tx.objectStore("progress");
+          var keysReq = store.getAllKeys(), valsReq = store.getAll();
+          tx.oncomplete = function () {
+            (keysReq.result || []).forEach(function (k, i) {
+              if (typeof k === "string" && k.slice(-"ro-survivors.characters.v1".length) === "ro-survivors.characters.v1") {
+                try { add(JSON.parse(valsReq.result[i] || "[]")); } catch (e) { /* skip bad record */ }
+              }
+            });
+            req.result.close();
+            done(names);
+          };
+          tx.onerror = function () { done(names); };
+        } catch (e) { done(names); }
+      };
+    } catch (e) { done(names); }
+  }
   function mountGmMail() {
     var all = cfg && Array.isArray(cfg.mailGrants) ? cfg.mailGrants : [];
     if (!all.length) return;
-    var chars = readJson("ro-survivors.characters.v1", []);
-    var names = (Array.isArray(chars) ? chars : []).map(function (c) { return c && c.name; }).filter(Boolean);
-    var mails = all.filter(function (m) {
-      return m && m.id && Array.isArray(m.attachments) &&
-        (m.target === "*" || names.indexOf(m.target) !== -1);
-    });
-    if (!mails.length) return;
+    var panel0 = document.getElementById("mailbox");
+    if (!panel0) return;
+    var mounted = false, checking = false;
+    function tryMount() {
+      if (mounted || checking) return;
+      checking = true;
+      collectNames(function (names) {
+        checking = false;
+        var mails = all.filter(function (m) {
+          return m && m.id && Array.isArray(m.attachments) &&
+            (m.target === "*" || names.indexOf(m.target) !== -1);
+        });
+        if (!mails.length || mounted) return;
+        mounted = true;
+        mountGmMailRows(mails);
+      });
+    }
+    tryMount();
+    // Character may be created / save slot selected after load: re-check
+    // whenever the mailbox panel is opened.
+    new MutationObserver(function () {
+      if (!panel0.classList.contains("hidden")) tryMount();
+    }).observe(panel0, { attributes: true, attributeFilter: ["class"] });
+  }
+  function mountGmMailRows(mails) {
     var panel = document.getElementById("mailbox");
     if (!panel) return; // DOM changed upstream: stay silent, never block the game
     var list = panel.querySelector("#mb-list");
