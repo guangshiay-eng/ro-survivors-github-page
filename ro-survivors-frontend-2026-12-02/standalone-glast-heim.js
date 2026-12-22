@@ -1,3 +1,4 @@
+const __sp=(id,key,def)=>{const v=globalThis.__GM?.specialOverrides?.[id]?.[key];return typeof v==="number"&&Number.isFinite(v)?v:def};
 import { SONIC_BLOW_ON_HIT } from "./standalone-card-triggers.js";
 
 // Glast Heim Castle (Lv 52–56): the stage after Labyrinth Forest. It plays on the
@@ -153,20 +154,18 @@ export const PRISON_STAGE = {
   climb: 2.059, hpClimb: 2.091, mobHp: .791, mobAtk: .857, mobDmg: .75, gemExp: 1.38,
 };
 
-// Gear the other tier 4 stages lack: one-handed swords, spears and axes, whips
-// and instruments, revolvers, books, and middle and lower headgear. A tier 4
-// piece can also roll second job skills, whatever stage first dropped it.
+// Tier-4 Glast Heim gear, shared with the Chivalry hall.
 export const PRISON_GEAR = {
-  skel_prisoner: [{ id: 1416, rate: 30 }, { id: 2288, rate: 15 }],
-  zombie_prisoner: [{ id: 1304, rate: 30 }, { id: 2212, rate: 15 }],
-  prison_cramp: [{ id: 13104, rate: 30 }, { id: 2292, rate: 15 }],
-  prison_hunter_fly: [{ id: 2286, rate: 15 }, { id: 5089, rate: 15 }],
-  injustice: [{ id: 1135, rate: 30 }, { id: 5113, rate: 15 }],
-  rybio: [{ id: 1555, rate: 30 }, { id: 2297, rate: 15 }],
-  phendark: [{ id: 1954, rate: 25 }, { id: 1905, rate: 25 }],
-  rybio_boss: [{ id: 1131, rate: 200 }, { id: 1913, rate: 150 }, { id: 5090, rate: 100 }],
-  injustice_boss: [{ id: 1133, rate: 200 }, { id: 1416, rate: 150 }, { id: 2268, rate: 100 }],
-  zealotus: [{ id: 1964, rate: 250 }, { id: 1138, rate: 200 }, { id: 1416, rate: 150 }, { id: 2263, rate: 100 }],
+  skel_prisoner: [{ id: 2367, rate: 20 }, { id: 2614, rate: 10 }],
+  zombie_prisoner: [{ id: 2353, rate: 20 }, { id: 2679, rate: 10 }],
+  prison_cramp: [{ id: 2418, rate: 20 }, { id: 2678, rate: 10 }],
+  prison_hunter_fly: [{ id: 2515, rate: 20 }, { id: 2679, rate: 10 }],
+  injustice: [{ id: 2507, rate: 20 }, { id: 2614, rate: 10 }],
+  rybio: [{ id: 2418, rate: 20 }, { id: 2678, rate: 10 }],
+  phendark: [{ id: 2353, rate: 20 }, { id: 2614, rate: 10 }],
+  rybio_boss: [{ id: 2509, rate: 200 }, { id: 1648, rate: 150 }, { id: 2616, rate: 100 }],
+  injustice_boss: [{ id: 1166, rate: 200 }, { id: 2108, rate: 150 }, { id: 1722, rate: 100 }],
+  zealotus: [{ id: 1477, rate: 250 }, { id: 1189, rate: 200 }, { id: 2114, rate: 150 }, { id: 2615, rate: 100 }],
 };
 
 // The borrowed sheets keep their original cards.
@@ -177,8 +176,8 @@ export function linkPrisonDrops(drops) {
   drops.injustice_boss = drops.injustice;
 }
 
-export const PRISON_STUN = Object.freeze({ chance: .03, seconds: 2, dex: 77, dexFactor: 3 });
-export const PRISON_SLEEP = Object.freeze({ chance: .03, seconds: 3 });
+export const PRISON_STUN = Object.freeze({ chance: .03, seconds: __sp(4194,"seconds",2), dex: __sp(4194,"dexThreshold",77), dexFactor: __sp(4194,"dexFactor",3) });
+export const PRISON_SLEEP = Object.freeze({ chance: .03, seconds: __sp(4222,"seconds",3) });
 // Bards and Dancers have these two attacks in place of Musical Strike and Slinging Arrow.
 const performerAttacks = new Set(["arrow_vulcan", "dissonance"]);
 
@@ -386,9 +385,9 @@ export function linkKnightsDrops(drops) {
   drops.mighty_raydric = drops.raydric;
 }
 
-export const GIANT_WHISPER = Object.freeze({ threshold: 80, atk: 20, hp: .03, crit: .03 });
+export const GIANT_WHISPER = Object.freeze({ threshold: __sp(4303,"threshold",80), atk: __sp(4303,"atkBonus",20), hp: __sp(4303,"hpPercent",3)/100, crit: __sp(4303,"critPercent",3)/100 });
 
-const DARK_ILLUSION_SET_HP = .10;
+const DARK_ILLUSION_SET_HP = __sp(4169,"setHpPercent",10)/100;
 
 export function registerKnightsCards(define, { neutral, flee, dex, extra, text }) {
   define(4133, "raydric", "garment", [neutral(.20)]);
@@ -417,9 +416,9 @@ export function registerKnightsCards(define, { neutral, flee, dex, extra, text }
   // As on Orc Baby, RO's FLEE +10 maps to two percentage points here.
   define(4303, "whisper_boss", "garment", [
     flee(.02), extra("giantWhisper", copies => {
-      const str = "STR ≥ 80 → ATK +" + GIANT_WHISPER.atk * copies;
-      const vit = "VIT ≥ 80 → HP +" + Math.round(GIANT_WHISPER.hp * copies * 100) + "%";
-      const luk = "LUK ≥ 80 → CRI +" + Math.round(GIANT_WHISPER.crit * copies * 100) + "%";
+      const str = "STR ≥ " + GIANT_WHISPER.threshold + " → ATK +" + GIANT_WHISPER.atk * copies;
+      const vit = "VIT ≥ " + GIANT_WHISPER.threshold + " → HP +" + Math.round(GIANT_WHISPER.hp * copies * 100) + "%";
+      const luk = "LUK ≥ " + GIANT_WHISPER.threshold + " → CRI +" + Math.round(GIANT_WHISPER.crit * copies * 100) + "%";
       const bonuses = [str, vit, luk].join("\n");
       return text("Atributos base\n", "Base attributes\n", "依基本素質分別判定\n", "Atributos base\n", "基本ステータスで個別判定\n") + bonuses;
     })(1),
