@@ -43,7 +43,7 @@ const url = await new Promise((resolve, reject) => {
 });
 
 const hook = `
-window.__wbTest={st,io,OI,II,_e,An,Xe,Bc,Pt,Ca,jt,Zt,dg,Lh,ig,vb,yg,
+window.__wbTest={stageEnemyDamage,st,io,OI,II,_e,An,Xe,Bc,Pt,Ca,jt,Zt,dg,Lh,ig,vb,yg,
  make(job,id='wb-test'){const c={...OI(job),id,name:'世界王測試',slot:0,job,look:{gender:'m',hair:1,hairColor:0,cloth:0},
   record:II(),createdAt:Date.now(),level:50,jobLevel:50};if((_e(job).rank??1)===2)c.promotion=job;io(c);return st(id);},
  app:Es,getWorld:()=>W,close:cl,start:Zi,hideSplash:()=>Gt.hide(),openSpecialDungeons,
@@ -289,7 +289,7 @@ try {
     t.run(w, 1);
     state.eliteEvery = w.eliteEvery;
     const maya = w.bosses.find(b => b.def.id === "maya");
-    state.queen = maya ? { at: Math.round(w.time), fromSpot: Math.round(Math.hypot(maya.x - mvp.x, maya.y - mvp.y)), scale: maya.def.scale, radius: maya.def.radius,
+    state.queen = maya ? { at: Math.round(w.time), fromSpot: Math.round(Math.hypot(maya.x - mvp.x, maya.y - mvp.y)), scale: maya.def.scale, radius: maya.def.radius, drawn: maya.sprite.scale.x, attack: maya.damage / t.stageEnemyDamage(w, { def: maya.def, damage: maya.def.damage }),
       fromPlayer: Math.round(Math.hypot(maya.x - w.player.x, maya.y - w.player.y)), hud: !!document.querySelector("#wb-hud") } : null;
     // Unlike a stage's final MVP, the queen does not stop the waves: ants keep coming to level on.
     t.run(w, 300);
@@ -304,7 +304,7 @@ try {
     throw Error("World boss entry did not start at the standard difficulty: " + JSON.stringify(entry));
   console.log("Blocked states:", JSON.stringify(blocked));
   const L = entry.layout, Q = entry.queen;
-  if (L.bossAt !== 0 || L.fromStart > 64 || L.mapCentre > 20 || !Q || Q.fromSpot > 120 || Q.scale !== 2 || Q.radius !== 72 || !Q.hud)
+  if (L.bossAt !== 0 || L.fromStart > 64 || L.mapCentre > 20 || !Q || Q.fromSpot > 120 || Q.scale !== 2 || Q.radius !== 72 || Q.drawn !== 2 || Q.attack !== 1 || !Q.hud)
     throw Error("World layout: " + JSON.stringify({ L, Q }));
   if (entry.eliteEvery !== 15 || entry.afterQueen < 15)
     throw Error("The ant waves stopped during the hunt");

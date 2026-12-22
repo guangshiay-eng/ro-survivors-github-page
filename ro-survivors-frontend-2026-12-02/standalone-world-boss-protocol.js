@@ -9,11 +9,13 @@
 //   copy. It keeps the original /world-boss address, so its saved records, its
 //   settings and game pages cached before the split go on working.
 // The rewards are separate so that one event can be tuned without the other.
+// attack and size multiply the queen's own damage and body (worldBossQueen in
+// build/main); the soldiers she calls are the same in both.
 // boss names the queen in every title (bossTitle in standalone-world-boss.js).
 // Hints in the wiki (mayaLastHitHint in build/main) state the numbers they share.
 export const BOSS_MODES = Object.freeze({
-  world: Object.freeze({ boss: "maya", path: "shared-boss", startMinute: 30, rewards: Object.freeze({ lastHitCard: .1, rankLimit: 5, burrowLoot: .1 }) }),
-  dungeon: Object.freeze({ boss: "maya", path: "world-boss", startMinute: 0, rewards: Object.freeze({ lastHitCard: .1, rankLimit: 5, burrowLoot: .1 }) }),
+  world: Object.freeze({ boss: "maya", path: "shared-boss", startMinute: 30, attack: 3, size: 1.5, rewards: Object.freeze({ lastHitCard: .1, rankLimit: 5, burrowLoot: .1 }) }),
+  dungeon: Object.freeze({ boss: "maya", path: "world-boss", startMinute: 0, attack: 1, size: 1, rewards: Object.freeze({ lastHitCard: .1, rankLimit: 5, burrowLoot: .1 }) }),
 });
 
 // Taking a whole bar off your own queen is 1000 points, whatever her HP.

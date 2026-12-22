@@ -16,6 +16,11 @@ import { bossTitle, createWorldBossRun, mayaPrizesHtml, mountWorldBossTicker, sa
 const zh = (es, en, text) => text, MINUTE = 6e4, NOON = Date.parse("2026-12-22T12:00:00+08:00");
 const PID = "player-aaaaaaaaaaaa", who = { kind: "anon", id: PID, name: "測試", job: "knight" };
 
+test("the world boss hits three times as hard as the dungeon boss and is half as big again", () => {
+  const { world, dungeon } = BOSS_MODES;
+  assert.deepEqual([world.attack, world.size, dungeon.attack, dungeon.size], [3, 1.5, 1, 1]);
+});
+
 test("the world boss opens at half past, the dungeon boss on the hour, never together", () => {
   let now = NOON;
   const world = createWorldBoss({ mode: "world", now: () => now }), dungeon = createWorldBoss({ now: () => now });

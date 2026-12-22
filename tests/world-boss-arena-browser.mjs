@@ -41,6 +41,7 @@ window.__arena={st,io,OI,II,_e,hideSplash:()=>Gt.hide(),world:()=>W,openSpecialD
  make(job,name){const c={...OI(job),id:'arena-test',name,slot:0,job,look:{gender:'m',hair:1,hairColor:0,cloth:0},
   record:II(),createdAt:Date.now(),level:50,jobLevel:50};if((_e(job).rank??1)===2)c.promotion=job;io(c);return st(c.id);},
  state(){const w=W,b=w?.bosses?.find(b=>b.def.id==='maya'),r=w?.wbRun;return b&&{status:r?.arena?.status(),count:r?.arena?.count,x:b.x,y:b.y,
+  body:[b.def.radius,b.def.scale,b.sprite.scale.x],attack:b.damage/stageEnemyDamage(w,{def:b.def,damage:b.def.damage}),
   bar:r?.arena?.bar,shown:parseFloat(document.querySelector("#boss-bar .bar > div")?.style.width)/100,hidden:b.hiddenUntil>w.time,alpha:b.view.alpha,visible:b.view.visible,sink:b.sprite.y,busy:b.busyUntil>w.time,px:w.player.x,py:w.player.y,earned:r.earned,sent:r.sent,time:w.time,state:w.state,labels:document.querySelectorAll('.hunt-mate').length,
   names:[...document.querySelectorAll('.hunt-mate b')].map(n=>n.textContent),hud:document.querySelector('#wb-hud')?.innerText}}};`;
 const chrome = process.env.CHROME_PATH ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
@@ -97,6 +98,11 @@ try {
   console.log("Knight:", JSON.stringify({ ...one, names: one.names.length }), "\nWizard:", JSON.stringify({ ...two, names: two.names.length }), "\nGaps:", gaps.map(Math.round).join(" "));
   assert.ok(gaps[4] < 60, "both screens show the same Maya: " + gaps);
   for (const s of [one, two]) { assert.equal(s.status, "live"); assert.match(s.hud, /同場 100 人/); }
+  // Against the dungeon boss: three times the attack (1.3 more when enraged), one and a half times the size.
+  for (const s of [one, two]) {
+    assert.ok([3, 3.9].some(times => Math.abs(s.attack - times) < .02), "attack: " + s.attack);
+    assert.deepEqual(s.body, [108, 3, 3]);
+  }
   assert.ok(one.labels >= 30 && one.labels <= 48, "desktop draws the nearest players: " + one.labels);
   assert.ok(two.labels >= 10 && two.labels <= 18, "phones draw fewer: " + two.labels);
   // Photograph her above ground, with the crowd around her.

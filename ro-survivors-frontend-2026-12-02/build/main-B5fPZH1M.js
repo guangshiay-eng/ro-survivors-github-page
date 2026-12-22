@@ -2055,6 +2055,13 @@ function worldBossQueen(game,boss){
   const run=claimWorldBossRun(game);if(!run)return;
   boss.wbInit=!0;
   game.wbRun=run;
+  const {attack,size}=BOSS_MODES[run.mode];
+  boss.damage=Math.round(boss.damage*attack);
+  if(size!==1){
+    // Picture, shadow and the area that can be hit grow together.
+    boss.def=Object.freeze({...boss.def,radius:boss.def.radius*size,scale:(boss.def.scale??1)*size});
+    for(const part of boss.view.children)part.scale.set(part.scale.x*size,part.scale.y*size);
+  }
   const party=!!game.coop,host=()=>!game.coop?.replica,mates=()=>game.coop?game.coop.players():1;
   const endAt=game.time+WORLD_BOSS_RUN_SECS;
   run.left=()=>run.ended?null:Math.max(0,endAt-game.time);
@@ -10114,6 +10121,7 @@ async function LV(){var c;const offline=isStandaloneGame();if(offline)installPar
       isStage:stage=>Object.hasOwn(pt,stage)&&stage!=="endless",
     });
   }
+  window.roBoot?.done();
   xq();const a=DR();qK(),jD(),N4(()=>!!W&&W.state!=="over"),offline||HB(),at.enabled=!offline,at.login=async(u,h)=>{await YB(u,h),ff()},at.register=JB,at.checkRecovery=QB,at.recover=async(u,h)=>{await ZB(u,h),ff()},at.current=()=>{var u;return((u=ws())==null?void 0:u.name)??null},at.logout=t2,at.hasGuest=sT,Q7(),ec||v4(),I4(),UC(u=>{u.state==="maintenance"?T3():(u.state==="warn"||u.state==="info")&&(ce==null||ce.notice(oh()))}),A4(u=>ce==null?void 0:ce.notice(d(u===1?"El mantenimiento empieza en 1 minuto: termina lo que estés haciendo.":"El mantenimiento empieza en {n} minutos.",{n:u}))),b4({quiet:()=>!W&&!ce,playing:()=>!!W}),Gt=ZK(),ec||$d().then(_V);const e=document.getElementById("wiki-btn");e.onclick=()=>i3(),bV(),ec||G4(),a.then(u=>{u.length&&$d().then(()=>u.forEach(h=>QC(h)))}),$d().then(()=>Q4(js())),await Es.init({resizeTo:window,backgroundAlpha:0,antialias:!1,resolution:Hk(Be.resolution),autoDensity:!0}),Qc(u=>{const h=Hk(u.resolution);Es.renderer.resolution!==h&&Es.renderer.resize(window.innerWidth,window.innerHeight,h)}),document.getElementById("stage").appendChild(Es.canvas);const t=()=>{(Es.renderer.screen.width!==window.innerWidth||Es.renderer.screen.height!==window.innerHeight)&&window.dispatchEvent(new Event("resize"))},s=()=>{t(),setTimeout(t,400)};document.addEventListener("visibilitychange",()=>{battleEffects.suspend();document.hidden||s()}),window.addEventListener("pageshow",s),(c=window.visualViewport)==null||c.addEventListener("resize",s);const n=document.querySelector("#loading .loading-text");await Ib;let o=Date.now(),lastPercent=-1;const i=window.setInterval(()=>{Date.now()-o<AV||(clearInterval(i),Gt.fail(d("No se pudo cargar el juego. Pulsa para reintentar."),()=>location.reload()))},5e3);try{await re.load(u=>{o=Date.now();const percent=Math.round(u*100);if(percent===lastPercent)return;lastPercent=percent;n.textContent=d("Cargando assets de Ragnarok… {p}%",{p:percent});Gt.progress(u)}),clearInterval(i)}catch(u){if(clearInterval(i),await Rb())return;n.textContent=d("No se encontraron los assets. Ejecuta primero: npm run extract"),Gt.fail(d("No se pudo cargar el juego. Pulsa para reintentar.")),console.error(u);return}
   // Invalid extension data is deterministic. Do not run service worker repair
   // or clear the player's offline cache on failure or on an explicit retry.

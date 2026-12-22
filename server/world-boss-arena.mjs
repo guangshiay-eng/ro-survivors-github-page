@@ -12,7 +12,7 @@ import {
   ARENA_BONUS_SHARE, ARENA_ALIVE, ARENA_NO_TARGET, encodeArenaFrame, decodeArenaInput, validArenaAct,
   ARENA_MAX_HELP, ARENA_HELP_RANGE, validArenaHelp,
 } from "../ro-survivors-frontend-2026-12-02/standalone-world-boss-arena-protocol.js";
-import { WORLD_BOSS_PACE, WORLD_BOSS_POINTS_PER_BAR, WORLD_BOSS_MAX_POINTS_PER_SEC, validWorldBossRequest }
+import { BOSS_MODES, WORLD_BOSS_PACE, WORLD_BOSS_POINTS_PER_BAR, WORLD_BOSS_MAX_POINTS_PER_SEC, validWorldBossRequest }
   from "../ro-survivors-frontend-2026-12-02/standalone-world-boss-protocol.js";
 import { validatePartyProfile } from "../ro-survivors-frontend-2026-12-02/standalone-party-protocol.js";
 
@@ -27,7 +27,7 @@ const inChamber = (x, y) => { const cx = cell(x), cy = cell(y); return cx >= x0 
 const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 
 // Speed 100 at the game's movement scale, on the hunt's fixed pace.
-const SPEED = 100 * 1.3 * WORLD_BOSS_PACE, REACH = 72 + 40;
+const SPEED = 100 * 1.3 * WORLD_BOSS_PACE, REACH = 72 * BOSS_MODES.world.size + 40;
 // A player sends about 13 messages a second. After a network stall they all
 // arrive at once, so half a minute of them may; a steady flood may not.
 const MESSAGE_RATE = 30, MESSAGE_BURST = 400;
