@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-22",
+  "updatedAt": "2026-12-22T04:49:08.750256+08:00",
+  "articles": [
+    {
+      "title": "早稻田大學生涉買大麻菸油 台灣留學生獲不起訴",
+      "category": "國際",
+      "publishedAt": "2026-12-22T02:43:39+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612220004.aspx"
+    },
+    {
+      "title": "歐盟與英國再延電動車關稅 盼減輕車廠負擔",
+      "category": "國際",
+      "publishedAt": "2026-12-22T01:49:36+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612220003.aspx"
+    },
+    {
+      "title": "歐元區12月消費者信心改善 歐洲股市收高",
+      "category": "財經",
+      "publishedAt": "2026-12-22T01:24:33+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612220002.aspx"
+    }
+  ]
+}

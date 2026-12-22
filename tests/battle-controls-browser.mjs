@@ -134,7 +134,7 @@ try {
     }
     assert.equal(await control("speed").locator(".battle-control-label").textContent(), `${expected}×`);
   }
-  for (const expected of [2, 3, 1]) {
+  for (const expected of [2, 3, 4, 5, 6, 7, 8, 9, 10, 1]) {
     await control("speed").click();
     await checkSpeed(expected);
     assert.deepEqual(await graphics(), desktop, "Speed changes alone preserve both renderers and effects");
