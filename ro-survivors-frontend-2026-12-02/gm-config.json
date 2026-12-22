@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T12:03:43.999Z",
+  "updatedAt": "2026-12-22T12:28:21.513Z",
   "expMultiplier": 10,
   "jobExpMultiplier": 10,
   "dropMultiplier": 1,
@@ -1717,6 +1717,31 @@
           ],
           "createdAt": "2026-12-22T12:03:44.000Z",
           "note": "巴基力亞鋼盾"
+        }
+      ]
+    },
+    {
+      "id": "m-mxyojkw9-reikgx",
+      "target": "GM",
+      "subject": "GM 禮物",
+      "body": "",
+      "sentAt": "2026-12-22T12:28:21.513Z",
+      "attachments": [
+        {
+          "id": "g-mxyojkw9-9xnyi1",
+          "target": "GM",
+          "type": "card",
+          "itemId": 4318,
+          "qty": 4,
+          "refine": 0,
+          "slots": 0,
+          "cardTier": 5,
+          "gearTier": 1,
+          "quality": 0,
+          "petId": null,
+          "affixes": [],
+          "createdAt": "2026-12-22T12:28:21.513Z",
+          "note": "冰暴騎士卡片"
         }
       ]
     }
