@@ -1,84 +1,150 @@
 {
   "date": "2026-12-22",
-  "updatedAt": "2026-12-22T09:06:22.463170+08:00",
+  "updatedAt": "2026-12-22T12:56:55.340573+08:00",
   "articles": [
     {
-      "title": "首屆綠色證券認證結果揭曉 44家上市櫃公司獲證",
-      "category": "財經",
-      "publishedAt": "2026-12-22T08:14:12+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612220016.aspx"
+      "title": "研究：中國施壓西藏農牧民轉業 扶貧為名強迫勞動",
+      "category": "兩岸",
+      "publishedAt": "2026-12-22T12:39:02+08:00",
+      "url": "https://www.cna.com.tw/news/acn/202612220095.aspx"
     },
     {
-      "title": "今晨新竹關西8.6度 吳德榮：24日前回溫耶誕節再轉冷",
+      "title": "林國漳公布小內閣 陳鑫益、韓瑩任宜蘭副縣長",
+      "category": "地方",
+      "publishedAt": "2026-12-22T12:36:59+08:00",
+      "url": "https://www.cna.com.tw/news/aloc/202612220094.aspx"
+    },
+    {
+      "title": "國發會推地方創生新春型錄 逾120項好禮及遊程迎羊年",
+      "category": "財經",
+      "publishedAt": "2026-12-22T12:31:55+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612220092.aspx"
+    },
+    {
+      "title": "上海清退網約車 消費者喊苦、合規車叫好",
+      "category": "兩岸",
+      "publishedAt": "2026-12-22T12:21:53+08:00",
+      "url": "https://www.cna.com.tw/news/acn/202612220091.aspx"
+    },
+    {
+      "title": "2批日本草莓農藥超標 176公斤退運銷毀未流入市場",
       "category": "生活",
-      "publishedAt": "2026-12-22T08:09:09+08:00",
-      "url": "https://www.cna.com.tw/news/ahel/202612220015.aspx"
+      "publishedAt": "2026-12-22T12:20:51+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612220090.aspx"
     },
     {
-      "title": "費半跌0.67% 投顧：台股聚焦量能與美通膨數據",
+      "title": "陳素月公布彰化小內閣 謝昌達、賴博司任副縣長",
+      "category": "地方",
+      "publishedAt": "2026-12-22T12:11:49+08:00",
+      "url": "https://www.cna.com.tw/news/aloc/202612220089.aspx"
+    },
+    {
+      "title": "韓國估2027年經濟成長率3.9% 盼改善K型兩極化",
+      "category": "國際",
+      "publishedAt": "2026-12-22T12:10:46+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612220088.aspx"
+    },
+    {
+      "title": "韓國政府估2027年經濟成長率3.9% 盼改善K型兩極化",
       "category": "財經",
-      "publishedAt": "2026-12-22T07:58:05+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612220013.aspx"
+      "publishedAt": "2026-12-22T12:10:46+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612220088.aspx"
     },
     {
-      "title": "AI交易情緒回升 美國股市多收漲",
+      "title": "盧秀燕主持任內最後市政會議 專案報告8年施政成果",
+      "category": "地方",
+      "publishedAt": "2026-12-22T12:10:44+08:00",
+      "url": "https://www.cna.com.tw/news/aloc/202612220087.aspx"
+    },
+    {
+      "title": "新台幣午盤貶8.3分 暫收33.115元",
       "category": "財經",
-      "publishedAt": "2026-12-22T06:24:57+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612220011.aspx"
+      "publishedAt": "2026-12-22T12:05:42+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612220086.aspx"
     },
     {
-      "title": "美眾院通過晶片出口管制法案 將交由川普簽署",
+      "title": "新疆出現MERS確診3例 迄未引起中國輿論注意",
+      "category": "兩岸",
+      "publishedAt": "2026-12-22T12:03:40+08:00",
+      "url": "https://www.cna.com.tw/news/acn/202612220085.aspx"
+    },
+    {
+      "title": "美國會通過最嚴晶片管制法案 後續發展及影響重點一次看",
       "category": "國際",
-      "publishedAt": "2026-12-22T05:56:54+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612220010.aspx"
+      "publishedAt": "2026-12-22T12:02:38+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612220084.aspx"
     },
     {
-      "title": "市場關注中東航運持續遇襲 國際油價小升",
+      "title": "「黑白大廚3」明年1/5上線 新賽制改40間餐廳組隊對決",
+      "category": "娛樂",
+      "publishedAt": "2026-12-22T12:01:36+08:00",
+      "url": "https://www.cna.com.tw/news/amov/202612220083.aspx"
+    },
+    {
+      "title": "重大案件精神鑑定 石崇良：醫師依司法檢調需求專業判斷",
+      "category": "政治",
+      "publishedAt": "2026-12-22T12:00:34+08:00",
+      "url": "https://www.cna.com.tw/news/aipl/202612220082.aspx"
+    },
+    {
+      "title": "九九峰秋海棠復育有成 南投草屯平林社區迎來盛開",
+      "category": "生活",
+      "publishedAt": "2026-12-22T11:58:32+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612220081.aspx"
+    },
+    {
+      "title": "輝達收購Hugging Face案 華倫籲嚴審以利公平競爭",
       "category": "財經",
-      "publishedAt": "2026-12-22T05:44:52+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612220009.aspx"
+      "publishedAt": "2026-12-22T11:54:29+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612220080.aspx"
     },
     {
-      "title": "安理會選出聯合國代理秘書長 待聯大會議批准",
+      "title": "殺警案檢提第三審上訴 藍：請最高法院正視案件惡性",
+      "category": "政治",
+      "publishedAt": "2026-12-22T11:53:27+08:00",
+      "url": "https://www.cna.com.tw/news/aipl/202612220079.aspx"
+    },
+    {
+      "title": "冬季風暴橫掃北美恐影響近3億人 耶誕假期交通面臨嚴峻考驗",
       "category": "國際",
-      "publishedAt": "2026-12-22T05:34:50+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612220008.aspx"
+      "publishedAt": "2026-12-22T11:53:25+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612220078.aspx"
     },
     {
-      "title": "Anthropic修訂Claude章程 以防範AI代理遭濫用",
-      "category": "科技",
-      "publishedAt": "2026-12-22T04:49:47+08:00",
-      "url": "https://www.cna.com.tw/news/ait/202612220007.aspx"
+      "title": "高雄春捲中毒案消基會提團訟 62人求償逾780萬",
+      "category": "社會",
+      "publishedAt": "2026-12-22T11:52:23+08:00",
+      "url": "https://www.cna.com.tw/news/asoc/202612220077.aspx"
     },
     {
-      "title": "黃仁勳年終信向輝達員工致歉 並敦促在AI保持領先",
+      "title": "延攬吳達偉掌資訊局遭批找網軍 蔣萬安力挺其專業",
+      "category": "地方",
+      "publishedAt": "2026-12-22T11:49:21+08:00",
+      "url": "https://www.cna.com.tw/news/aloc/202612220076.aspx"
+    },
+    {
+      "title": "傳剖腹產自費無上限 健保署：調整指標未開放任意收費",
+      "category": "生活",
+      "publishedAt": "2026-12-22T11:47:19+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612220075.aspx"
+    },
+    {
+      "title": "傳將任張善政副手 饒慶鈴：請大家再給我一點時間",
+      "category": "政治",
+      "publishedAt": "2026-12-22T11:45:17+08:00",
+      "url": "https://www.cna.com.tw/news/aipl/202612220074.aspx"
+    },
+    {
+      "title": "AI風險難估推升保費看漲 保險業2027年面臨嚴峻考驗",
       "category": "國際",
-      "publishedAt": "2026-12-22T04:43:45+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612220006.aspx"
+      "publishedAt": "2026-12-22T11:41:14+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612220073.aspx"
     },
     {
-      "title": "以色列新總理將會晤川普 預告主要商討議題為伊朗",
-      "category": "國際",
-      "publishedAt": "2026-12-22T03:19:41+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612220005.aspx"
-    },
-    {
-      "title": "早稻田大學生涉買大麻菸油 台灣留學生獲不起訴",
-      "category": "國際",
-      "publishedAt": "2026-12-22T02:43:39+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612220004.aspx"
-    },
-    {
-      "title": "歐盟與英國再延電動車關稅 盼減輕車廠負擔",
-      "category": "國際",
-      "publishedAt": "2026-12-22T01:49:36+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612220003.aspx"
-    },
-    {
-      "title": "歐元區12月消費者信心改善 歐洲股市收高",
+      "title": "中華電AI構築保育 守住黑面琵鷺濕地和石虎回家路",
       "category": "財經",
-      "publishedAt": "2026-12-22T01:24:33+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612220002.aspx"
+      "publishedAt": "2026-12-22T11:38:12+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612220072.aspx"
     }
   ]
 }
