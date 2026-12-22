@@ -48,7 +48,7 @@
 // into the account stash and reloads so the game picks them up.
 // Config is written by the GM panel space.
 (function () {
-  window.__GM = Object.assign(window.__GM||{}, { expMultiplier: 1, jobExpMultiplier: 1, dropMultiplier: 1, kafraMultiplier: 1, magnetMultiplier: 1, meatMultiplier: 1, refineRates: null, socketRates: [100, 80, 50, 30], socketCosts: [0, 0, 0, 0], announcement: "", grants: [], cardTiers: {}, cardOverrides: {}, specialOverrides: {} });
+  window.__GM = Object.assign(window.__GM||{}, { expMultiplier: 1, jobExpMultiplier: 1, dropMultiplier: 1, kafraMultiplier: 1, magnetMultiplier: 1, meatMultiplier: 1, refineRates: null, socketRates: [100, 80, 50, 30], socketCosts: [0, 0, 0, 0], announcement: "", grants: [], cardTiers: {}, cardOverrides: {}, specialOverrides: {}, mailGrants: [] });
   function readJson(key, fallback) {
     try { var v = JSON.parse(localStorage.getItem(key) || "null"); return v == null ? fallback : v; } catch (e) { return fallback; }
   }
@@ -62,9 +62,9 @@
   } catch (e) { /* offline / not deployed yet: defaults */ }
   if (cfg) Object.assign(window.__GM, cfg, { cardTiers: window.__GM.cardTiers });
 
-  function applyGrant(g) {
+  function applyGrant(g, stash) {
     if (!g) return false;
-    var account = readJson("ro-survivors.account.v1", {}) || {};
+    var account = stash || readJson("ro-survivors.account.v1", {}) || {};
     account.inventory = Array.isArray(account.inventory) ? account.inventory : [];
     account.cards = account.cards || {};
     account.materials = account.materials || {};
@@ -89,6 +89,7 @@
         var tiers = readJson("ro-survivors.gm-card-tiers.v1", {}) || {};
         tiers[g.itemId] = Math.max(tiers[g.itemId] || 0, tier);
         localStorage.setItem("ro-survivors.gm-card-tiers.v1", JSON.stringify(tiers));
+        window.__GM.cardTiers = tiers;
       }
     } else if (g.type === "material" && Number.isSafeInteger(g.itemId)) {
       account.materials[g.itemId] = (account.materials[g.itemId] || 0) + qty;
@@ -134,7 +135,7 @@
         if (changed) localStorage.setItem(key, JSON.stringify(chars));
       });
     }
-    localStorage.setItem("ro-survivors.account.v1", JSON.stringify(account));
+    if (!stash) localStorage.setItem("ro-survivors.account.v1", JSON.stringify(account));
     return true;
   }
 
@@ -189,7 +190,8 @@
 
 
   function mailLabel(g) {
-    var label = g.note || g.type;
+    var typeNames = { gear: "裝備", card: "卡片", material: "材料", gacha: "扭蛋", pet: "寵物蛋", kafra: "Kafra 幣", dust: "Dust", tower: "塔點數" };
+    var label = g.note || typeNames[g.type] || g.type;
     if (g.type === "card" && g.cardTier) label += "・改" + g.cardTier;
     if (g.type === "gear") {
       if (g.refine) label += " +" + g.refine;
@@ -197,6 +199,168 @@
     }
     if (g.qty && g.qty > 1) label += " ×" + g.qty;
     return label;
+  }
+
+  // --- GM mail grants: claim at the postman mailbox, not auto-delivered ---
+  // cfg.mailGrants: [{id,target,subject,body,sentAt,attachments:[grant...]}]
+  // Claimed mail ids are recorded in ro-survivors.gm-grants.v1 (shared ledger
+  // with direct grants), so each letter can be claimed exactly once.
+  function mountGmMail() {
+    var all = cfg && Array.isArray(cfg.mailGrants) ? cfg.mailGrants : [];
+    if (!all.length) return;
+    var chars = readJson("ro-survivors.characters.v1", []);
+    var names = (Array.isArray(chars) ? chars : []).map(function (c) { return c && c.name; }).filter(Boolean);
+    var mails = all.filter(function (m) {
+      return m && m.id && Array.isArray(m.attachments) &&
+        (m.target === "*" || names.indexOf(m.target) !== -1);
+    });
+    if (!mails.length) return;
+    var panel = document.getElementById("mailbox");
+    if (!panel) return; // DOM changed upstream: stay silent, never block the game
+    var list = panel.querySelector("#mb-list");
+    var detail = panel.querySelector("#mb-read");
+    var claimBtn = panel.querySelector("#mb-claim");
+    var deleteBtn = panel.querySelector("#mb-delete");
+    var note = panel.querySelector("#mb-note");
+    if (!list || !detail || !claimBtn) return;
+    var selectedId = null;
+    var origClaimLabel = claimBtn.textContent;
+    var lastUnclaimed = -1;
+
+    function claimedIds() {
+      var v = readJson("ro-survivors.gm-grants.v1", []);
+      return Array.isArray(v) ? v : [];
+    }
+    function isClaimed(m) { return claimedIds().indexOf(m.id) !== -1; }
+    function el(tag, cls, text) {
+      var n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text !== undefined) n.textContent = text;
+      return n;
+    }
+    function dateText(m) {
+      var d = m.sentAt ? new Date(m.sentAt) : null;
+      return d && !isNaN(d) ? d.toLocaleString("zh-TW") : "";
+    }
+    function updateAlert() {
+      var n = mails.filter(function (m) { return !isClaimed(m); }).length;
+      try {
+        var lobby = window.__GM && window.__GM.lobby;
+        if (!lobby || !lobby.setNpcAlert) return;
+        if (n > 0) {
+          // Public-letter refresh also drives this alert and may clear it;
+          // re-assert ours unless the badge is already showing.
+          var npc = (lobby.npcs || []).find(function (x) { return x.id === "postman"; });
+          var showing = npc && npc.label && npc.label.querySelector(".npc-alert");
+          if (!showing) lobby.setNpcAlert("postman", true);
+        } else if (lastUnclaimed > 0) {
+          var publicUnread = Array.prototype.some.call(list.children, function (r) {
+            return !r.dataset.gmMail && r.querySelector(".mb-tag");
+          });
+          if (!publicUnread) lobby.setNpcAlert("postman", false);
+        }
+      } catch (e) { /* alert is best-effort */ }
+      lastUnclaimed = n;
+    }
+    function showMail(mail, row) {
+      selectedId = mail.id;
+      Array.prototype.forEach.call(list.children, function (other) {
+        other.classList.toggle("sel", other === row);
+        other.setAttribute("aria-pressed", String(other === row));
+      });
+      var body = el("div", "mb-body", mail.body || "");
+      body.style.whiteSpace = "pre-wrap";
+      var attach = el("div", "mb-attach");
+      attach.appendChild(el("div", "mb-attach-head", "附件"));
+      var ul = el("ul");
+      ul.style.margin = "4px 0 0 18px";
+      mail.attachments.forEach(function (a) { ul.appendChild(el("li", "", mailLabel(a || {}))); });
+      attach.appendChild(ul);
+      var wrap = el("div");
+      wrap.dataset.gmMailDetail = mail.id;
+      wrap.append(el("div", "mb-title", mail.subject || "GM 信件"),
+        el("div", "mb-meta", "GM 寄信" + (dateText(mail) ? " · " + dateText(mail) : "")),
+        body, attach);
+      detail.replaceChildren(wrap);
+      detail.scrollTop = 0;
+      if (deleteBtn) deleteBtn.hidden = true;
+      if (note) note.textContent = "";
+      var done = isClaimed(mail);
+      claimBtn.hidden = false;
+      claimBtn.disabled = done;
+      claimBtn.textContent = done ? "已領取" : "領取附件";
+      claimBtn.onclick = function () { claimMail(mail); };
+    }
+    function claimMail(mail) {
+      var applied = claimedIds();
+      if (applied.indexOf(mail.id) !== -1) { showMail(mail, rowFor(mail)); return; }
+      // Write through the game's own account stash when available so an
+      // in-memory save cannot clobber the claimed items.
+      var stash = null;
+      try { if (window.__GM.loadAccount) stash = window.__GM.loadAccount(); } catch (e) { stash = null; }
+      mail.attachments.forEach(function (a, i) {
+        if (!a || typeof a !== "object") return;
+        var g = Object.assign({}, a, {
+          id: a.id || (mail.id + "-" + i),
+          target: a.target || mail.target
+        });
+        applyGrant(g, stash || undefined);
+      });
+      try { if (stash && window.__GM.saveAccount) window.__GM.saveAccount(stash); } catch (e) { /* storage already written by fallback */ }
+      applied.push(mail.id);
+      localStorage.setItem("ro-survivors.gm-grants.v1", JSON.stringify(applied));
+      showMail(mail, rowFor(mail));
+      if (note) note.textContent = "已領取，附件已入帳；若背包沒看到請重新整理頁面。";
+      inject();
+    }
+    function rowFor(mail) {
+      return list.querySelector('[data-gm-mail="' + CSS.escape(String(mail.id)) + '"]');
+    }
+    function makeRow(mail) {
+      var row = el("button", "chr-ach mb-row");
+      row.type = "button";
+      row.dataset.gmMail = mail.id;
+      var info = el("span", "chr-info");
+      info.append(el("b", "", mail.subject || "GM 信件"), el("small", "", dateText(mail)));
+      row.append(el("span", "pk-icon mb-icon", "🎁"), info);
+      row.addEventListener("click", function () { showMail(mail, row); });
+      return row;
+    }
+    function syncRow(mail, row) {
+      var done = isClaimed(mail);
+      if (row.classList.contains("done") !== done) row.classList.toggle("done", done);
+      var tag = row.querySelector(".mb-tag");
+      if (!done && !tag) row.appendChild(el("span", "mb-tag", "未領取"));
+      if (done && tag) tag.remove();
+    }
+    function inject() {
+      // Re-insert rows after the public-letter refresh re-renders #mb-list;
+      // idempotent so our own mutations do not loop.
+      var frag = null;
+      mails.forEach(function (mail) {
+        var row = rowFor(mail);
+        if (!row) {
+          row = makeRow(mail);
+          if (!frag) frag = document.createDocumentFragment();
+          frag.appendChild(row);
+        }
+        syncRow(mail, row);
+      });
+      if (frag) list.insertBefore(frag, list.firstChild);
+      // Public letter selected (detail overwritten): withdraw our claim button.
+      if (selectedId && !detail.querySelector("[data-gm-mail-detail]")) {
+        selectedId = null;
+        if (!claimBtn.hidden) claimBtn.hidden = true;
+        claimBtn.onclick = null;
+        claimBtn.disabled = false;
+        claimBtn.textContent = origClaimLabel;
+      }
+      updateAlert();
+    }
+    inject();
+    new MutationObserver(inject).observe(panel, {
+      childList: true, subtree: true, attributes: true, attributeFilter: ["class", "hidden"]
+    });
   }
 
   // --- announcement banner + mailbox button ---
@@ -428,6 +592,6 @@
     inject();
     new MutationObserver(inject).observe(document.body, { childList: true, subtree: true });
   }
-  function mountAll() { mountSmithSocket(); mount(); mountFlipToggle(); mountLootToggle(); mountJewelerCraft10(); }
+  function mountAll() { mountSmithSocket(); mount(); mountGmMail(); mountFlipToggle(); mountLootToggle(); mountJewelerCraft10(); }
   if (document.body) mountAll(); else document.addEventListener("DOMContentLoaded", mountAll);
 })();
