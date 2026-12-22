@@ -105,7 +105,7 @@ try {
   });
   assert.match(sync.messages[0], /連線中斷/);
   assert.match(sync.messages[1], /請求逾時/);
-  assert.match(sync.messages[2], /世界王服務暫時無法使用/);
+  assert.match(sync.messages[2], /討伐服務暫時無法使用/);
   assert.match(sync.messages[3], /伺服器限流.*0:10.*重試/);
   assert.doesNotMatch(sync.messages.join(" "), /待確認|待補送/);
   assert.deepEqual(sync.messages.slice(4), ["", ""]);
@@ -123,7 +123,7 @@ try {
     window.fetch = original;
     const state = { world: !!document.querySelector("#sd-detail [data-world]"), mode: !!document.querySelector("[data-nest]"),
       disabled:document.querySelector("#sd-go").disabled,
-      asked: asked.filter(url => url.includes("world-boss")).length };
+      asked: asked.filter(url => /world-boss|shared-boss/.test(url)).length };
     document.querySelector("#sd-close").click();
     return state;
   });
@@ -246,7 +246,7 @@ try {
     document.querySelector('#sd-list .stg-card[data-stage="ant_nest"]').click();
     for (let i = 0; i < 100 && !document.querySelector("#sd-detail .wb-head"); i++) await new Promise(r => setTimeout(r, 50));
     if (document.querySelector("[data-nest]") || document.querySelector("#sd-go").disabled ||
-        document.querySelector("#sd-detail .stg-banner-text b").textContent !== "螞蟻地獄")
+        document.querySelector("#sd-detail .stg-banner-text b").textContent !== "副本王：蟻后")
       throw Error("Ant Hell should have one direct departure");
     const note = document.querySelector('#sd-detail [data-out="nest"]').textContent;
     const card = document.querySelector('#sd-detail .stg-boss[data-mob="maya"] small').textContent;
