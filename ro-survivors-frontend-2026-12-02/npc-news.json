@@ -1,120 +1,150 @@
 {
   "date": "2026-12-23",
-  "updatedAt": "2026-12-23T09:09:40.630815+08:00",
+  "updatedAt": "2026-12-23T12:58:07.483898+08:00",
   "articles": [
     {
-      "title": "輝達組臨時營運團隊 防範突發危機接手運作",
-      "category": "國際",
-      "publishedAt": "2026-12-23T08:38:17+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612230020.aspx"
+      "title": "經部明年加碼25.5億 助攻全台逾200處市場商圈硬體升級",
+      "category": "財經",
+      "publishedAt": "2026-12-23T12:39:43+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612230116.aspx"
     },
     {
-      "title": "耶誕老人飛越日內瓦湖市集 美景節慶盛妝冬日蒙特勒",
+      "title": "黃仁勳回任後首度專訪6大重點 談輝達接班與晶片「只租不賣」",
       "category": "國際",
-      "publishedAt": "2026-12-23T08:38:15+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612230019.aspx"
+      "publishedAt": "2026-12-23T12:36:41+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612230115.aspx"
     },
     {
-      "title": "義大利駁斥援烏12架颱風戰機 軍援、民生資源拉鋸",
-      "category": "國際",
-      "publishedAt": "2026-12-23T08:26:13+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612230018.aspx"
+      "title": "黃仁勳回任首訪談接班與晶片「只租不賣」 6大重點一次看",
+      "category": "財經",
+      "publishedAt": "2026-12-23T12:36:41+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612230115.aspx"
     },
     {
-      "title": "研究示警Anthropic AI代理若失控 現有機制難以偵測",
+      "title": "台南搖滾耶誕演唱會將登場 周邊23日晚上8時起交管",
+      "category": "地方",
+      "publishedAt": "2026-12-23T12:35:39+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612230114.aspx"
+    },
+    {
+      "title": "新北道士幫女收驚假借淨身猥褻摸胸 判7月、緩刑3年",
+      "category": "社會",
+      "publishedAt": "2026-12-23T12:31:36+08:00",
+      "url": "https://www.cna.com.tw/news/asoc/202612230113.aspx"
+    },
+    {
+      "title": "台電2027年僱員招考584名額 起薪最高逾4萬元",
+      "category": "財經",
+      "publishedAt": "2026-12-23T12:30:34+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612230112.aspx"
+    },
+    {
+      "title": "立院初審通過 國安基金可護盤規模翻倍至1兆元",
+      "category": "財經",
+      "publishedAt": "2026-12-23T12:27:30+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612230110.aspx"
+    },
+    {
+      "title": "川普低價出售紅十字會總部 民主黨質疑違法誓言調查",
+      "category": "國際",
+      "publishedAt": "2026-12-23T12:25:19+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612230105.aspx"
+    },
+    {
+      "title": "配合施工 捷運動物園站地下停車場12/31起結束營運",
+      "category": "地方",
+      "publishedAt": "2026-12-23T12:20:17+08:00",
+      "url": "https://www.cna.com.tw/news/aloc/202612230104.aspx"
+    },
+    {
+      "title": "Meta：有惡意程式鎖定舊版iOS 籲iPhone用戶速更新",
       "category": "科技",
-      "publishedAt": "2026-12-23T08:23:11+08:00",
-      "url": "https://www.cna.com.tw/news/ait/202612230017.aspx"
+      "publishedAt": "2026-12-23T12:17:15+08:00",
+      "url": "https://www.cna.com.tw/news/ait/202612230103.aspx"
     },
     {
-      "title": "黃仁勳再喊美國晶片稱霸全球 盼AI技術市占高達9成",
-      "category": "國際",
-      "publishedAt": "2026-12-23T08:18:08+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612230016.aspx"
-    },
-    {
-      "title": "北韓警告日本列島恐成打擊目標 批日擴軍魯莽",
-      "category": "國際",
-      "publishedAt": "2026-12-23T08:06:06+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612230015.aspx"
-    },
-    {
-      "title": "白宮尚未回應晶片管制法案 市場觀望川普後續動作",
+      "title": "美晶片出口管制措施 施振榮：AI晶片都要靠台灣 影響應不大",
       "category": "財經",
-      "publishedAt": "2026-12-23T07:54:04+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612230014.aspx"
+      "publishedAt": "2026-12-23T12:17:13+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612230102.aspx"
     },
     {
-      "title": "台積電ADR挫3%台指期夜盤跌334點 台股關注AI權值股",
+      "title": "台灣三星首位女總經理 朴惠隣接任",
       "category": "財經",
-      "publishedAt": "2026-12-23T07:51:02+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612230013.aspx"
+      "publishedAt": "2026-12-23T12:16:09+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612230100.aspx"
     },
     {
-      "title": "美國推動晶片出口管制 歐盟重申溝通並捍衛正當利益",
+      "title": "竹縣公告土地現值調漲2.74% 喜來登飯店為地王",
+      "category": "地方",
+      "publishedAt": "2026-12-23T12:14:07+08:00",
+      "url": "https://www.cna.com.tw/news/aloc/202612230099.aspx"
+    },
+    {
+      "title": "客家幣2.0擴大發放 學習客語滿30小時可領1000元",
+      "category": "生活",
+      "publishedAt": "2026-12-23T12:12:05+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612230098.aspx"
+    },
+    {
+      "title": "鄭汝芬宣布謝典霖退出議長選舉 支持「顧張配」選正副議長",
+      "category": "地方",
+      "publishedAt": "2026-12-23T12:11:03+08:00",
+      "url": "https://www.cna.com.tw/news/aipl/202612230097.aspx"
+    },
+    {
+      "title": "印度來台單日約120人 疾管署提醒立百病毒3風險",
+      "category": "生活",
+      "publishedAt": "2026-12-23T12:08:00+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612230096.aspx"
+    },
+    {
+      "title": "新台幣午盤貶2.3分 暫收33.143元",
+      "category": "財經",
+      "publishedAt": "2026-12-23T12:05:56+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612230094.aspx"
+    },
+    {
+      "title": "百億元補助地方治水 水利署：治理率年底升至47%",
+      "category": "財經",
+      "publishedAt": "2026-12-23T12:04:54+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612230093.aspx"
+    },
+    {
+      "title": "降低網攻風險 澳洲證券監管機構暫停線上登記與交易服務",
       "category": "國際",
-      "publishedAt": "2026-12-23T07:46:00+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612230012.aspx"
+      "publishedAt": "2026-12-23T12:04:52+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612230092.aspx"
     },
     {
-      "title": "泰山新五路傢俱行大火 警消灌救籲民眾緊閉門窗",
+      "title": "警報成日常！基輔人恐懼麻木 戰火下選擇繼續生活",
+      "category": "國際",
+      "publishedAt": "2026-12-23T11:54:50+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612230091.aspx"
+    },
+    {
+      "title": "美商務部傳擱置黑名單逾1年 Megaspeed早在名單上",
+      "category": "國際",
+      "publishedAt": "2026-12-23T11:53:47+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612230090.aspx"
+    },
+    {
+      "title": "日本預算規模上看150兆日圓 3.5兆基金成財源",
+      "category": "國際",
+      "publishedAt": "2026-12-23T11:45:45+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612230089.aspx"
+    },
+    {
+      "title": "IMF批16億美元援助難解困 示警烏克蘭債務難以持續",
+      "category": "國際",
+      "publishedAt": "2026-12-23T11:45:43+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612230088.aspx"
+    },
+    {
+      "title": "林姿妙2子、楊吉雄涉貪洗錢 宜檢聲請羈押禁見",
       "category": "社會",
-      "publishedAt": "2026-12-23T07:02:55+08:00",
-      "url": "https://www.cna.com.tw/news/asoc/202612230011.aspx"
-    },
-    {
-      "title": "市場憂美中重啟晶片戰 美股收黑費半重挫逾4%",
-      "category": "財經",
-      "publishedAt": "2026-12-23T06:04:52+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612230010.aspx"
-    },
-    {
-      "title": "荷莫茲海峽附近再傳油輪遇襲 油價勁揚逾3%",
-      "category": "財經",
-      "publishedAt": "2026-12-23T05:57:49+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612230009.aspx"
-    },
-    {
-      "title": "星艦上節太空船順利著陸 SpaceX首次完整回收火箭",
-      "category": "國際",
-      "publishedAt": "2026-12-23T05:35:47+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612230008.aspx"
-    },
-    {
-      "title": "美參院委員會1月傳喚防長赫格塞斯 就伊朗戰爭議題作證",
-      "category": "國際",
-      "publishedAt": "2026-12-23T05:23:45+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612230007.aspx"
-    },
-    {
-      "title": "三重警車支援勤務深夜和機車碰撞 騎士傷重不治",
-      "category": "社會",
-      "publishedAt": "2026-12-23T04:13:41+08:00",
-      "url": "https://www.cna.com.tw/news/asoc/202612230006.aspx"
-    },
-    {
-      "title": "標普將輝達信評降1級至AA-展望負面 點名監督與治理缺失",
-      "category": "國際",
-      "publishedAt": "2026-12-23T03:31:39+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612230005.aspx"
-    },
-    {
-      "title": "烏克蘭：FP-7彈道飛彈首度成功打擊俄羅斯目標",
-      "category": "國際",
-      "publishedAt": "2026-12-23T02:04:35+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612230004.aspx"
-    },
-    {
-      "title": "烏克蘭外交人事大變動 澤倫斯基任命駐美英法等10多國新大使",
-      "category": "國際",
-      "publishedAt": "2026-12-23T01:52:33+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612230003.aspx"
-    },
-    {
-      "title": "美祭出口管制重燃晶片戰疑慮 歐股收高不受影響",
-      "category": "財經",
-      "publishedAt": "2026-12-23T01:50:31+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612230002.aspx"
+      "publishedAt": "2026-12-23T11:43:33+08:00",
+      "url": "https://www.cna.com.tw/news/asoc/202612230083.aspx"
     }
   ]
 }
