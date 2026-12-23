@@ -1,150 +1,54 @@
 {
-  "date": "2026-12-23",
-  "updatedAt": "2026-12-23T21:03:23.154712+08:00",
+  "date": "2026-12-24",
+  "updatedAt": "2026-12-24T04:49:22.266117+08:00",
   "articles": [
     {
-      "title": "中嘉案宏泰公益信託承諾執行遭質疑 NCC：監理標準一致",
-      "category": "財經",
-      "publishedAt": "2026-12-23T20:10:19+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612230329.aspx"
-    },
-    {
-      "title": "嘉義縣議員與議員當選人父子涉賄選 檢聲押獲准",
-      "category": "社會",
-      "publishedAt": "2026-12-23T20:02:17+08:00",
-      "url": "https://www.cna.com.tw/news/asoc/202612230328.aspx"
-    },
-    {
-      "title": "財部：青安3.0一段式利率升至1.9% 補貼維持2碼",
-      "category": "財經",
-      "publishedAt": "2026-12-23T19:57:13+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612230326.aspx"
-    },
-    {
-      "title": "北極星藥業售竹南廠 美國裁員北加州廠停產",
-      "category": "財經",
-      "publishedAt": "2026-12-23T19:42:08+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612230324.aspx"
-    },
-    {
-      "title": "殺警案林信吾二審逃死 台南藍營遊行抗議未釀衝突",
-      "category": "社會",
-      "publishedAt": "2026-12-23T19:38:06+08:00",
-      "url": "https://www.cna.com.tw/news/asoc/202612230323.aspx"
-    },
-    {
-      "title": "燁輝擬售印尼投資股權 估處分利益28.52億元",
-      "category": "財經",
-      "publishedAt": "2026-12-23T19:38:04+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612230322.aspx"
-    },
-    {
-      "title": "持退伍軍人證赴陸旅遊可享優待？陸委會：已有9人遭中共留置盤查",
-      "category": "兩岸",
-      "publishedAt": "2026-12-23T19:35:59+08:00",
-      "url": "https://www.cna.com.tw/news/acn/202612230320.aspx"
-    },
-    {
-      "title": "新北三重警趕支援闖紅燈撞死男大生 10萬元交保",
-      "category": "社會",
-      "publishedAt": "2026-12-23T19:34:57+08:00",
-      "url": "https://www.cna.com.tw/news/asoc/202612230319.aspx"
-    },
-    {
-      "title": "北京擴大平潭免稅政策 陸委會：拉攏台商赴陸需警惕投資風險",
-      "category": "兩岸",
-      "publishedAt": "2026-12-23T19:28:53+08:00",
-      "url": "https://www.cna.com.tw/news/acn/202612230317.aspx"
-    },
-    {
-      "title": "北京稅務部門公開點名潘石屹妻子 提醒申報離岸信託所得稅",
-      "category": "兩岸",
-      "publishedAt": "2026-12-23T19:26:51+08:00",
-      "url": "https://www.cna.com.tw/news/acn/202612230316.aspx"
-    },
-    {
-      "title": "11月工業生產指數創高 經部：美方出口管制影響僅短期",
-      "category": "財經",
-      "publishedAt": "2026-12-23T19:24:49+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612230315.aspx"
-    },
-    {
-      "title": "歲末迎婚嫁喜事 府提醒新人可申請總統副總統賀電",
-      "category": "政治",
-      "publishedAt": "2026-12-23T19:15:46+08:00",
-      "url": "https://www.cna.com.tw/news/aipl/202612230314.aspx"
-    },
-    {
-      "title": "屏東發布失智友善部落指引 納排灣族語篩檢量表",
-      "category": "地方",
-      "publishedAt": "2026-12-23T19:11:44+08:00",
-      "url": "https://www.cna.com.tw/news/aloc/202612230313.aspx"
-    },
-    {
-      "title": "綠營立委補選盤點人選 蘇治芬翁章梁陳世凱獲點名",
-      "category": "政治",
-      "publishedAt": "2026-12-23T19:07:42+08:00",
-      "url": "https://www.cna.com.tw/news/aipl/202612230312.aspx"
-    },
-    {
-      "title": "沉浸互動展串連繪本作品 幾米笑讚「目不暇給」",
-      "category": "生活",
-      "publishedAt": "2026-12-23T19:06:40+08:00",
-      "url": "https://www.cna.com.tw/news/acul/202612230311.aspx"
-    },
-    {
-      "title": "馬太鞍溪施工便道進度逾8成 陳金德盼明年3月前完工",
-      "category": "政治",
-      "publishedAt": "2026-12-23T19:00:38+08:00",
-      "url": "https://www.cna.com.tw/news/aipl/202612230310.aspx"
-    },
-    {
-      "title": "普發1萬時程出爐 財部：5管道領取、1/20起分流登記",
-      "category": "財經",
-      "publishedAt": "2026-12-23T18:57:35+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612230309.aspx"
-    },
-    {
-      "title": "台版「藍調」創佳績 柴智屏喊可發展台灣在地故事",
-      "category": "娛樂",
-      "publishedAt": "2026-12-23T18:55:33+08:00",
-      "url": "https://www.cna.com.tw/news/amov/202612230308.aspx"
-    },
-    {
-      "title": "立委追醫療機構偷拍事件 衛福部擬下週公布隱私指引",
-      "category": "政治",
-      "publishedAt": "2026-12-23T18:55:31+08:00",
-      "url": "https://www.cna.com.tw/news/aipl/202612230307.aspx"
-    },
-    {
-      "title": "複合式威脅成常態 賴總統籲整合三軍戰力",
-      "category": "政治",
-      "publishedAt": "2026-12-23T18:54:29+08:00",
-      "url": "https://www.cna.com.tw/news/aipl/202612230306.aspx"
-    },
-    {
-      "title": "爆米花棒球聯盟列特博搶第8勝 力拚最後一席晉級資格",
-      "category": "運動",
-      "publishedAt": "2026-12-23T18:53:27+08:00",
-      "url": "https://www.cna.com.tw/news/aspt/202612230305.aspx"
-    },
-    {
-      "title": "巴基斯坦稱打擊阿富汗東部2處塔利班據點 造成19死",
+      "title": "英媒：中俄聯手監控英國國會政要 鎖定批評中國者",
       "category": "國際",
-      "publishedAt": "2026-12-23T18:46:25+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612230304.aspx"
+      "publishedAt": "2026-12-24T03:23:14+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612240009.aspx"
     },
     {
-      "title": "國光客運又擅自減班 公路局再罰9萬元",
-      "category": "生活",
-      "publishedAt": "2026-12-23T18:42:23+08:00",
-      "url": "https://www.cna.com.tw/news/ahel/202612230303.aspx"
+      "title": "馬斯克打造光明之路 「盲視」首植人體只待核准",
+      "category": "科技",
+      "publishedAt": "2026-12-24T02:35:11+08:00",
+      "url": "https://www.cna.com.tw/news/ait/202612240008.aspx"
     },
     {
-      "title": "AI利空頻傳台股重挫 新台幣逆勢收升2.4分",
+      "title": "美議員警告：美若對古巴動武 恐給中國犯台理由",
+      "category": "政治",
+      "publishedAt": "2026-12-24T01:59:09+08:00",
+      "url": "https://www.cna.com.tw/news/aipl/202612240007.aspx"
+    },
+    {
+      "title": "美通膨升溫增添升息疑慮 歐股仍收高",
       "category": "財經",
-      "publishedAt": "2026-12-23T18:40:20+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612230302.aspx"
+      "publishedAt": "2026-12-24T01:31:06+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612240006.aspx"
+    },
+    {
+      "title": "紐時：SpaceX明年預計採購2500億美元輝達晶片",
+      "category": "國際",
+      "publishedAt": "2026-12-24T00:48:03+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612240005.aspx"
+    },
+    {
+      "title": "川普悼銀幕牛仔克林伊斯威特 盛讚為保守派思想發聲",
+      "category": "娛樂",
+      "publishedAt": "2026-12-24T00:46:01+08:00",
+      "url": "https://www.cna.com.tw/news/amov/202612240004.aspx"
+    },
+    {
+      "title": "AI熱潮帶旺半導體設備商 美對中管制恐衝擊營收",
+      "category": "國際",
+      "publishedAt": "2026-12-24T00:12:58+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612240003.aspx"
+    },
+    {
+      "title": "韓國大學生寒冬上街發聲 盼成為不畏任何權力的世代",
+      "category": "國際",
+      "publishedAt": "2026-12-24T00:07:56+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612240002.aspx"
     }
   ]
 }
