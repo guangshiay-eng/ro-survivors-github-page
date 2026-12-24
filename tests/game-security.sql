@@ -51,6 +51,17 @@ begin
   candidate := jsonb_set(doc,'{data,ro-survivors.characters.v1,0,level}','100');
   head := (public.ro_cloud_commit(lease,head,candidate)->>'revision')::uuid;
   assert head is not null;
+  -- All 20 character slots can be backed up, and a 21st character is refused.
+  candidate := jsonb_set(doc,'{data,ro-survivors.characters.v1}',
+    (select jsonb_agg(jsonb_build_object('id','c'||n,'slot',n,'level',1,'jobLevel',1) order by n) from generate_series(0,19) n));
+  head := (public.ro_cloud_commit(lease,head,candidate)->>'revision')::uuid;
+  assert head is not null and (select save=candidate from public.ro_cloud_saves);
+  begin
+    perform public.ro_cloud_commit(lease,head,jsonb_insert(candidate,'{data,ro-survivors.characters.v1,-1}','{"id":"extra","slot":20}',true));
+    raise exception 'Extra character accepted';
+  exception when sqlstate 'PT422' then
+    assert sqlerrm='Invalid character count';
+  end;
   candidate := jsonb_set(doc,'{data,ro-survivors.run.v1.alpha}',
       '{"runLoot":[{"id":1101,"quality":999}],"runCards":[4001]}');
   head := (public.ro_cloud_commit(lease,head,candidate)->>'revision')::uuid;
@@ -70,7 +81,7 @@ begin
     {"format":"other"},{"version":2},{"data":null},{"data":{"ro-survivors.characters.v1":{}}},
     {"data":{"ro-survivors.characters.v1":[{"id":"alpha","slot":0},{"id":"alpha","slot":1}]}},
     {"data":{"ro-survivors.characters.v1":[{"id":"a","slot":0},{"id":"b","slot":0}]}},
-    {"data":{"ro-survivors.characters.v1":[{"id":"a","slot":15}]}},
+    {"data":{"ro-survivors.characters.v1":[{"id":"a","slot":20}]}},
     {"data":{"ro-survivors.characters.v1":[{"id":"a","slot":0,"level":"9"}]}},
     {"data":{"ro-survivors.characters.v1":[],"ro-survivors.account.v1":{"kafra":"4"}}},
     {"data":{"ro-survivors.characters.v1":[],"ro-survivors.account.v1":{"cards":[]}}},
