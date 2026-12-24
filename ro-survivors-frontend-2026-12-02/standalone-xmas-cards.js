@@ -123,11 +123,11 @@ export function registerXmasCards(define, { vit, agi, str, armor, flee, crit, sp
   ]);
   define(4318, "knight_of_windstorm", "weapon", [
     damage(STORM_GUST.damage), extra("xmasStormGust", chance => text(
-      `<strong>Al golpear</strong>, ${percent(chance)} de probabilidad de lanzar Tormenta de nieve en el objetivo: inflige 3 veces tu mayor valor entre ATK y MATK a los enemigos a ${STORM_GUST.radius} y congela ${STORM_GUST.freeze} s a los monstruos normales y de élite.\nRecarga de ${STORM_GUST.cooldown} s.`,
-      `<strong>On hit</strong>, ${percent(chance)} chance to cast Storm Gust on the target: deals 3× the higher of ATK and MATK to enemies within ${STORM_GUST.radius} and freezes normal and elite monsters for ${STORM_GUST.freeze}s.\n${STORM_GUST.cooldown}-second cooldown.`,
-      `<strong>攻擊命中時</strong>有 ${percent(chance)} 機率在目標處施放暴風雪：對半徑 ${STORM_GUST.radius} 內的敵人造成 ATK 或 MATK 較高者 ×3 的傷害，並凍結一般及菁英怪物 ${STORM_GUST.freeze} 秒。\n冷卻 ${STORM_GUST.cooldown} 秒。`,
-      `<strong>Ao acertar</strong>, ${percent(chance)} de chance de lançar Nevasca no alvo: causa 3× o maior entre ATK e MATK aos inimigos a até ${STORM_GUST.radius} e congela monstros normais e de elite por ${STORM_GUST.freeze} s.\nRecarga de ${STORM_GUST.cooldown} s.`,
-      `<strong>攻撃命中時</strong>、${percent(chance)}の確率で対象にストームガストを発動：半径${STORM_GUST.radius}内の敵にATKとMATKの高い方の3倍のダメージを与え、一般・エリートモンスターを${STORM_GUST.freeze}秒間凍結。\n再使用まで${STORM_GUST.cooldown}秒。`
+      `<strong>Al golpear</strong>, ${percent(chance)} de probabilidad de lanzar Tormenta de nieve en el objetivo: inflige ${STORM_GUST.power} veces tu mayor valor entre ATK y MATK a los enemigos a ${STORM_GUST.radius} y congela ${STORM_GUST.freeze} s a los monstruos normales y de élite.\nRecarga de ${STORM_GUST.cooldown} s.`,
+      `<strong>On hit</strong>, ${percent(chance)} chance to cast Storm Gust on the target: deals ${STORM_GUST.power}× the higher of ATK and MATK to enemies within ${STORM_GUST.radius} and freezes normal and elite monsters for ${STORM_GUST.freeze}s.\n${STORM_GUST.cooldown}-second cooldown.`,
+      `<strong>攻擊命中時</strong>有 ${percent(chance)} 機率在目標處施放暴風雪：對半徑 ${STORM_GUST.radius} 內的敵人造成 ATK 或 MATK 較高者 ×${STORM_GUST.power} 的傷害，並凍結一般及菁英怪物 ${STORM_GUST.freeze} 秒。\n冷卻 ${STORM_GUST.cooldown} 秒。`,
+      `<strong>Ao acertar</strong>, ${percent(chance)} de chance de lançar Nevasca no alvo: causa ${STORM_GUST.power}× o maior entre ATK e MATK aos inimigos a até ${STORM_GUST.radius} e congela monstros normais e de elite por ${STORM_GUST.freeze} s.\nRecarga de ${STORM_GUST.cooldown} s.`,
+      `<strong>攻撃命中時</strong>、${percent(chance)}の確率で対象にストームガストを発動：半径${STORM_GUST.radius}内の敵にATKとMATKの高い方の${STORM_GUST.power}倍のダメージを与え、一般・エリートモンスターを${STORM_GUST.freeze}秒間凍結。\n再使用まで${STORM_GUST.cooldown}秒。`
     ))(STORM_GUST.chance),
   ]);
   define(4324, "garm", "accessory", [

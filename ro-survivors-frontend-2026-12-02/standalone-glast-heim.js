@@ -389,7 +389,7 @@ export function linkKnightsDrops(drops) {
 
 export const GIANT_WHISPER = Object.freeze({ threshold: __sp(4303,"threshold",80), atk: __sp(4303,"atkBonus",20), hp: __sp(4303,"hpPercent",3)/100, crit: __sp(4303,"critPercent",3)/100 });
 
-const DARK_ILLUSION_SET_HP = .10;
+const DARK_ILLUSION_SET_HP = __sp(4169,"setHpPercent",10)/100;
 // The one card set. Both cards list it apart from their own effects, and it counts once.
 export const DARK_SET_CARDS = Object.freeze([4169, 4168]);
 export function darkSetText(text) {
