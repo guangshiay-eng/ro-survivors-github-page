@@ -117,7 +117,7 @@ function createUI(lobby, area, onExit, onCharacter, onRetry, chatUI) {
   });
   $("#town-retry").addEventListener("click", onRetry);
   const unwatchProfile = watchLocalProfile(({signedIn, playerId}) => {
-    $("#town-account").textContent = signedIn ? " · 已登入" : "";
+    $("#town-account").textContent = signedIn ? uiText(" · 已登入") : "";
     $("#town-player-id").textContent = playerId ? `ID：${playerId}` : "";
     $("#town-player-id").hidden = !playerId;
   });
@@ -238,7 +238,7 @@ export async function mountSouthGateTown({ lobby, area, three, camera, tileSize,
     if (!disposed && quickEnded) chatUI.system(uiText("快速組隊的戰鬥結束，隊伍已解散。想再出發可以再次快速組隊。"));
     else if (!disposed && controller?.room && party.resume) chatUI.system(uiText("戰鬥結束，隊伍仍保留。全員準備後，隊長可以再次出發；不想繼續可在組隊視窗離開隊伍。"));
   }).catch(error => { party.resume?.close(); console.warn("[party] Could not mount", error.name); }) : Promise.resolve();
-  chatUI.system("歡迎來到南門入口廣場。請在小地圖標示的範圍內活動。");
+  chatUI.system(uiText("歡迎來到南門入口廣場。請在小地圖標示的範圍內活動。"));
   spawnVirtualPlayers();
   const botRespawn = setInterval(() => { if (disposed) { clearInterval(botRespawn); return; } if (![...lobby.others.keys()].some(id => String(id).startsWith("gm-bot-"))) spawnVirtualPlayers(); }, 5000);
   // Local virtual players wandering the plaza so the town feels alive.
