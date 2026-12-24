@@ -59,7 +59,7 @@ try {
   const back = () => page.click("#wk-back");
   const chapter = id => page.click(`#wk-nav [data-sec="${id}"]`);
   const ids = await page.locator("#wk-nav [data-sec]").evaluateAll(nodes=>nodes.map(el=>el.dataset.sec));
-  assert.equal(new Set(ids).size,33);
+  assert.equal(new Set(ids).size,34);
   assert.ok(!ids.includes("knights"));
   assert.equal(await page.locator('#wk-select option[value="knights"]').count(),0);
   assert.equal(await detail.locator(".wk-featured button").count(),3);

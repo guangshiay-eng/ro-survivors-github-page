@@ -394,6 +394,43 @@ begin
 end;
 $$;
 
+-- Base Lv 99 is the highest a character can earn. An edited save above it is
+-- stored at Lv 99 with Lv 99's stat points; the points it could not have come
+-- off the highest stat first (the earlier stat on a tie). Refusing the save
+-- would cost the player every other change in it.
+-- Keep in step with trimStats in standalone-awakening.js.
+create or replace function ro_guard.cap_level(hero jsonb) returns jsonb
+language plpgsql immutable set search_path = '' as $$
+declare
+  names constant text[] := array['str','agi','vit','int','dex','luk'];
+  points integer[] := '{}';
+  budget integer;
+  spent integer;
+  top integer;
+  v jsonb;
+begin
+  if jsonb_typeof(hero->'level') is distinct from 'number' or (hero->>'level')::numeric<=99 then
+    return hero;
+  end if;
+  select 48+sum(lv/5+3) into budget from generate_series(1,98) lv;
+  for i in 1..6 loop
+    v := hero->'stats'->names[i];
+    points := points || case when jsonb_typeof(v)='number'
+      then greatest(1,least(99,floor(v::numeric)))::integer else 1 end;
+  end loop;
+  -- Raising a stat from n costs (n-1)/10+2 points.
+  select coalesce(sum((n-1)/10+2),0) into spent
+    from unnest(points) p cross join lateral generate_series(1,p-1) n;
+  while spent>budget loop
+    top := array_position(points,(select max(p) from unnest(points) p));
+    points[top] := points[top]-1;
+    spent := spent-((points[top]-1)/10+2);
+  end loop;
+  return hero || jsonb_build_object('level',99,'exp',0,
+    'stats',(select jsonb_object_agg(names[i],points[i]) from generate_series(1,6) i));
+end;
+$$;
+
 create or replace function ro_guard.validate_save() returns trigger
 language plpgsql security definer set search_path = '' as $$
 declare
@@ -424,6 +461,13 @@ begin
       when current_setting('ro_guard.save_operation',true)='restore' then 'restore'
       when current_setting('ro_guard.save_operation',true)='manual' then 'manual' else 'sync' end;
     perform ro_guard.record_save_event(new.owner_id,operation,problem,new.save,'warning');
+  end if;
+  -- After the audit, so the warning still shows the level that was sent.
+  if exists(select from jsonb_array_elements(new.save#>'{data,ro-survivors.characters.v1}') c
+      where jsonb_typeof(c->'level')='number' and (c->>'level')::numeric>99) then
+    new.save := jsonb_set(new.save,'{data,ro-survivors.characters.v1}',
+      (select jsonb_agg(ro_guard.cap_level(c) order by n)
+        from jsonb_array_elements(new.save#>'{data,ro-survivors.characters.v1}') with ordinality t(c,n)));
   end if;
   return new;
 end;
