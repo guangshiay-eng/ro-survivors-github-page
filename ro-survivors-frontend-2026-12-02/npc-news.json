@@ -1,150 +1,42 @@
 {
-  "date": "2026-12-24",
-  "updatedAt": "2026-12-24T21:01:45.585959+08:00",
+  "date": "2026-12-25",
+  "updatedAt": "2026-12-25T04:47:33.978389+08:00",
   "articles": [
     {
-      "title": "馬來西亞執政聯盟分裂 國家元首諭令內閣留任穩定政局",
+      "title": "新加坡醫療集團疑遭AI駭客入侵 逾百萬居民個資恐外洩",
+      "category": "生活",
+      "publishedAt": "2026-12-25T03:38:41+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612250007.aspx"
+    },
+    {
+      "title": "美中延長貿易休兵提振市場 美股耶誕夜多收高",
+      "category": "財經",
+      "publishedAt": "2026-12-25T03:08:39+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612250006.aspx"
+    },
+    {
+      "title": "烏克蘭與俄羅斯實施耶誕停火 雙方互控違規",
       "category": "國際",
-      "publishedAt": "2026-12-24T20:32:15+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612240340.aspx"
+      "publishedAt": "2026-12-25T02:49:36+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612250005.aspx"
     },
     {
-      "title": "李四川上任後將視察新北大巨蛋 列首項施政願景",
-      "category": "地方",
-      "publishedAt": "2026-12-24T20:25:10+08:00",
-      "url": "https://www.cna.com.tw/news/aloc/202612240338.aspx"
-    },
-    {
-      "title": "賴總統：明年演訓深化軍民整合 擴大地方及民間參與",
-      "category": "政治",
-      "publishedAt": "2026-12-24T20:24:08+08:00",
-      "url": "https://www.cna.com.tw/news/aipl/202612240337.aspx"
-    },
-    {
-      "title": "故宮「龍藏經」特展帶動百萬商品熱賣 2027年3月移師高雄",
-      "category": "文化",
-      "publishedAt": "2026-12-24T20:15:06+08:00",
-      "url": "https://www.cna.com.tw/news/acul/202612240336.aspx"
-    },
-    {
-      "title": "傳黎智英健康惡化住院 總統府籲立即釋放",
-      "category": "政治",
-      "publishedAt": "2026-12-24T20:12:04+08:00",
-      "url": "https://www.cna.com.tw/news/aipl/202612240335.aspx"
-    },
-    {
-      "title": "花蓮新縣府人事 沈中元接文化局長、陳建村任縣長室主任",
-      "category": "地方",
-      "publishedAt": "2026-12-24T20:09:01+08:00",
-      "url": "https://www.cna.com.tw/news/aloc/202612240334.aspx"
-    },
-    {
-      "title": "日本新安保3文書 外交部：政策基調延續高度關切台海",
-      "category": "政治",
-      "publishedAt": "2026-12-24T20:01:59+08:00",
-      "url": "https://www.cna.com.tw/news/aipl/202612240333.aspx"
-    },
-    {
-      "title": "竹市準教育處長謝大才延後上任 林立生留任",
-      "category": "政治",
-      "publishedAt": "2026-12-24T19:55:57+08:00",
-      "url": "https://www.cna.com.tw/news/aipl/202612240332.aspx"
-    },
-    {
-      "title": "黃志偉接任空軍司令 顧立雄期勉持續推展鳳翔專案",
-      "category": "政治",
-      "publishedAt": "2026-12-24T19:55:55+08:00",
-      "url": "https://www.cna.com.tw/news/aipl/202612240331.aspx"
-    },
-    {
-      "title": "北捷估跨年320萬人次 42小時不打烊、2處進站免費搭",
-      "category": "地方",
-      "publishedAt": "2026-12-24T19:54:53+08:00",
-      "url": "https://www.cna.com.tw/news/ahel/202612240330.aspx"
-    },
-    {
-      "title": "陳世凱：2027加強複雜情境演練 納多重運輸中斷複合情境",
-      "category": "生活",
-      "publishedAt": "2026-12-24T19:38:44+08:00",
-      "url": "https://www.cna.com.tw/news/ahel/202612240326.aspx"
-    },
-    {
-      "title": "巴基斯坦自殺炸彈攻擊增至27死 另37人受傷",
+      "title": "川普：很快會簽署晶片出口管制法案",
       "category": "國際",
-      "publishedAt": "2026-12-24T19:29:42+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612240325.aspx"
+      "publishedAt": "2026-12-25T02:38:34+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612250004.aspx"
     },
     {
-      "title": "旗津觀光廊帶升級 海水浴場、旅服中心拚2027年暑假前啟用",
-      "category": "地方",
-      "publishedAt": "2026-12-24T19:29:40+08:00",
-      "url": "https://www.cna.com.tw/news/aloc/202612240324.aspx"
+      "title": "Meta智慧眼鏡易用於偷拍 荷蘭法院禁售",
+      "category": "國際",
+      "publishedAt": "2026-12-25T01:43:31+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612250003.aspx"
     },
     {
-      "title": "阿Ken談AI幻覺與詐騙陷阱 籲使用者應思辨與查證",
-      "category": "娛樂",
-      "publishedAt": "2026-12-24T19:27:38+08:00",
-      "url": "https://www.cna.com.tw/news/amov/202612240323.aspx"
-    },
-    {
-      "title": "桃園航空城優先產專區 健策首階段廠房擬2027首季完工",
-      "category": "地方",
-      "publishedAt": "2026-12-24T19:25:33+08:00",
-      "url": "https://www.cna.com.tw/news/aloc/202612240321.aspx"
-    },
-    {
-      "title": "聘外籍看護家庭 衛福部擬放寬長照給付項目及額度",
-      "category": "政治",
-      "publishedAt": "2026-12-24T19:22:31+08:00",
-      "url": "https://www.cna.com.tw/news/aipl/202612240320.aspx"
-    },
-    {
-      "title": "中職統一獅續約2洋投 陳重羽、潘傑楷達合約共識",
-      "category": "運動",
-      "publishedAt": "2026-12-24T19:15:25+08:00",
-      "url": "https://www.cna.com.tw/news/aspt/202612240317.aspx"
-    },
-    {
-      "title": "高雄下水道工程疑氣體外洩 5移工送醫2人不治",
-      "category": "社會",
-      "publishedAt": "2026-12-24T19:15:22+08:00",
-      "url": "https://www.cna.com.tw/news/asoc/202612240316.aspx"
-    },
-    {
-      "title": "桃園機場年旅運量再創新高 首破5000萬人次",
-      "category": "地方",
-      "publishedAt": "2026-12-24T19:13:20+08:00",
-      "url": "https://www.cna.com.tw/news/aloc/202612240315.aspx"
-    },
-    {
-      "title": "日本國際漫畫獎 台灣漫畫家摘1銀、2銅",
-      "category": "生活",
-      "publishedAt": "2026-12-24T19:09:16+08:00",
-      "url": "https://www.cna.com.tw/news/acul/202612240313.aspx"
-    },
-    {
-      "title": "行憲紀念日連假國道10路段易塞 國5南向恐塞12小時",
-      "category": "生活",
-      "publishedAt": "2026-12-24T19:08:14+08:00",
-      "url": "https://www.cna.com.tw/news/ahel/202612240312.aspx"
-    },
-    {
-      "title": "彰化議長選舉 國民黨推曾温泉、民進黨挺藍綠合",
-      "category": "地方",
-      "publishedAt": "2026-12-24T19:06:12+08:00",
-      "url": "https://www.cna.com.tw/news/aloc/202612240311.aspx"
-    },
-    {
-      "title": "韓國瑜受邀任特使訪馬紹爾 盼立法行政發揮外交綜效",
-      "category": "政治",
-      "publishedAt": "2026-12-24T19:01:10+08:00",
-      "url": "https://www.cna.com.tw/news/aipl/202612240310.aspx"
-    },
-    {
-      "title": "周春米25日連任就職典禮 結合屏東風土展現共融",
-      "category": "地方",
-      "publishedAt": "2026-12-24T18:58:07+08:00",
-      "url": "https://www.cna.com.tw/news/aloc/202612240309.aspx"
+      "title": "美中延長貿易休兵 倫敦、巴黎股市收高",
+      "category": "財經",
+      "publishedAt": "2026-12-25T00:40:28+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612250002.aspx"
     }
   ]
 }
