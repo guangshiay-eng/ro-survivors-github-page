@@ -16,7 +16,7 @@ const url=await new Promise((resolve,reject)=>{
 const hook=`
 window.__towerTest={
  st,io,Pt,Yo,OI,II,Ps,Wc,Xn,mA,rf,ve,Rw,MI,sC,e3,b9,g9,Cn,Qs,Ta,Rf,iS,yv,Al,
- app:Es,scene:()=>re,world:()=>W,character:()=>Ht,transport:()=>Qt,
+ app:Es,scene:()=>re,world:()=>W,character:()=>Ht,transport:()=>Qt,speed:()=>gh,
  store:standaloneTower,close:cl,settle:Pc,suspend:QV,skills:dB,upgrade:lB,reset:LB,resetFloors:cB,
  syncDyes:syncStandaloneTowerDyes,rewards:towerDyeRewards,
  hideOver(){ve('gameover');ve('npc-dialog');ve('towerkeeper');rf();},
@@ -105,6 +105,13 @@ try{
   if(await page.locator('#npc-dialog').isVisible())await page.locator('#npc-options button').first().click();
   await worldReady();
   assert.deepEqual(await page.evaluate(()=>window.towerEntry), { stage: "endless", resumed: false });
+  const towerSpeed = page.locator('[data-battle-control="speed"]');
+  assert.equal(await towerSpeed.count(), 1, "Monster Tower exposes its speed control");
+  for (const expected of [2,3,4,5,6,7,8,9,10,1]) {
+    await towerSpeed.click();
+    assert.equal(await page.evaluate(()=>window.__towerTest.speed()), expected);
+    assert.equal(await towerSpeed.locator(".battle-control-label").textContent(), `${expected}×`);
+  }
   report.scoreCheckpoint=await page.evaluate(()=>{
     const t=window.__towerTest,w=t.world();
     // Wait at the initial choice to produce a nonzero replay cut without

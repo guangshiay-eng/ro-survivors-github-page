@@ -226,6 +226,11 @@ export function createClient(send, notify) {
         }
       });
     },
+    detach() {
+      if (!view) return;
+      view.close();
+      view = null;
+    },
     receive(m) {
       if (closed || !m) return;
       if (battle) battle.receive(m);

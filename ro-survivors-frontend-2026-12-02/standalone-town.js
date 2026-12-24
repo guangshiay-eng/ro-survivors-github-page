@@ -117,7 +117,7 @@ function createUI(lobby, area, onExit, onCharacter, onRetry, chatUI) {
   });
   $("#town-retry").addEventListener("click", onRetry);
   const unwatchProfile = watchLocalProfile(({signedIn, playerId}) => {
-    $("#town-account").textContent = signedIn ? uiText(" · 已登入") : uiText(" · 訪客");
+    $("#town-account").textContent = signedIn ? uiText(" · 已登入") : "";
     $("#town-player-id").textContent = playerId ? `ID：${playerId}` : "";
     $("#town-player-id").hidden = !playerId;
   });
@@ -239,6 +239,78 @@ export async function mountSouthGateTown({ lobby, area, three, camera, tileSize,
     else if (!disposed && controller?.room && party.resume) chatUI.system(uiText("戰鬥結束，隊伍仍保留。全員準備後，隊長可以再次出發；不想繼續可在組隊視窗離開隊伍。"));
   }).catch(error => { party.resume?.close(); console.warn("[party] Could not mount", error.name); }) : Promise.resolve();
   chatUI.system(uiText("歡迎來到南門入口廣場。請在小地圖標示的範圍內活動。"));
+  spawnVirtualPlayers();
+  const botRespawn = setInterval(() => { if (disposed) { clearInterval(botRespawn); return; } if (![...lobby.others.keys()].some(id => String(id).startsWith("gm-bot-"))) spawnVirtualPlayers(); }, 5000);
+  // Local virtual players wandering the plaza so the town feels alive.
+  // They exist only on this device; they are not networked or synced.
+  function spawnVirtualPlayers() {
+    const botNames = ["阿哲", "小芬", "夜貓子", "奶茶半糖", "路過的騎士", "補師小安", "獵人阿凱", "法師星塵", "鐵匠大叔", "吟遊詩人", "舞孃小舞", "十字軍小光", "劍心", "影子刺客", "小月", "大熊", "阿亮", "珊珊", "老王", "小玉", "風行者", "火球法師", "冰霜女王", "雷電俠", "阿國", "美美", "小強", "阿花", "戰神呂布", "射手座", "聖光騎士", "暗影行者", "小草", "阿明", "玲玲", "大頭", "小飛", "阿珍", "勇者無懼", "魔法少女", "弓箭手小林", "治療師", "坦克大哥", "輸出機器", "划水王", "歐皇本皇", "非洲酋長", "肝帝", "鹹魚翻身", "路人甲"];
+    const jobCycle = [
+      { job: "swordsman", gender: "m" }, { job: "acolyte", gender: "f" },
+      { job: "thief", gender: "m" }, { job: "mage", gender: "f" },
+      { job: "knight", gender: "m" }, { job: "priest", gender: "f" },
+      { job: "archer", gender: "m" }, { job: "merchant", gender: "m" },
+      { job: "bard", gender: "m" }, { job: "dancer", gender: "f" },
+      { job: "crusader", gender: "f" }, { job: "mage", gender: "m" },
+    ];
+    const bots = botNames.map((name, i) => {
+      const base = jobCycle[i % jobCycle.length];
+      return { name, job: base.job, gender: base.gender, hair: (i * 3 + 1) % 18, hairColor: i % 6, cloth: i % 4 };
+    });
+    const phrases = ["有人要組隊嗎？", "今天南門好熱鬧", "剛打完一場，休息一下", "賣卡片喔～", "這裡風景不錯", "等等去打王", "補師求組", "有人看到我的寵物嗎？", "精練又爆了…", "新來的嗎？歡迎！"];
+    const cell = area.cellSize;
+    const randomPoint = (radiusCells = 22) => {
+      for (let tries = 0; tries < 60; tries++) {
+        const angle = Math.random() * Math.PI * 2;
+        const radius = Math.sqrt(Math.random()) * radiusCells * cell;
+        const x = area.spawn.x + Math.cos(angle) * radius;
+        const y = area.spawn.y + Math.sin(angle) * radius;
+        if (area.contains(x, y)) return { x, y };
+      }
+      return { x: area.spawn.x, y: area.spawn.y };
+    };
+    bots.forEach((bot, index) => {
+      const id = `gm-bot-${index + 1}`;
+      if (lobby.others.has(id)) return;
+      const start = randomPoint(16);
+      lobby.addOther({
+        id, name: bot.name, x: start.x, y: start.y, f: 0,
+        look: { job: jobs?.has(bot.job) ? bot.job : (look?.job ?? "novice"), gender: bot.gender, hair: bot.hair, hairColor: bot.hairColor, cloth: bot.cloth, equip: {} },
+      });
+      const avatar = lobby.others.get(id);
+      if (!avatar) return;
+      avatar.label.classList.add("town-player-name");
+      let target = randomPoint();
+      let pauseUntil = performance.now() + Math.random() * 3000;
+      let nextPhrase = performance.now() + 30000 + Math.random() * 120000;
+      avatar.update = dt => {
+        if (disposed) return;
+        const now = performance.now();
+        let dx = 0, dy = 0;
+        if (now >= pauseUntil) {
+          const vx = target.x - avatar.x, vy = target.y - avatar.y;
+          const dist = Math.hypot(vx, vy);
+          if (dist < cell * 0.6) {
+            target = randomPoint();
+            pauseUntil = now + 1000 + Math.random() * 4000;
+          } else {
+            const step = Math.min(dist, area.speed * 0.42 * dt);
+            const next = area.resolve(avatar.x, avatar.y, avatar.x + vx / dist * step, avatar.y + vy / dist * step);
+            dx = next.x - avatar.x; dy = next.y - avatar.y;
+            if (Math.hypot(dx, dy) < 0.01) { target = randomPoint(); pauseUntil = now + 500; }
+            avatar.x = next.x; avatar.y = next.y;
+          }
+        }
+        const facing = Math.round(Math.atan2(dy, dx) / (Math.PI * 2) * 256) & 255;
+        avatar.pet?.update(dt, avatar.x, avatar.y);
+        if (avatar.player) applyPeerPose(avatar.player, { x: avatar.x, y: avatar.y }, facing, dx, dy, dt);
+        if (now >= nextPhrase) {
+          nextPhrase = now + 90000 + Math.random() * 180000;
+          if (Math.random() < 0.4) lobby.bubble?.(id, phrases[Math.floor(Math.random() * phrases.length)]);
+        }
+      };
+    });
+  }
   const makeMotion = () => {
     const p = lobby.player;
     const base = { x: p.x, y: p.y, at: Date.now(), seq, f: encodeFacing(p) };

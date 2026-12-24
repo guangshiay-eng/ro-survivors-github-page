@@ -1,3 +1,4 @@
+const __sp=(id,key,def)=>{const v=globalThis.__GM?.specialOverrides?.[id]?.[key];return typeof v==="number"&&Number.isFinite(v)?v:def};
 // Snow Festival T4 cards (docs/xmas-cards.md). Normal monsters drop their cards in battle; the
 // boss cards come out of the Christmas balls at Santa's, like the Lantern Festival's boss cards.
 // Christmas Jakk uses the unused Jakk card ID and art; Christmas Goblin and Christmas Orc get new
@@ -18,17 +19,17 @@ export const XMAS_BALL_CARDS = Object.freeze({
 });
 export const XMAS_BALL_CARD_RATES = Object.freeze({ 3: .01, 4: .02, 5: .02 });
 
-export const COOKIE_FEAST = Object.freeze({ kills: 25, heal: .05 });
-export const MARIN_CHILL = Object.freeze({ chance: .05, seconds: 2 });
+export const COOKIE_FEAST = Object.freeze({ kills: __sp(4235,"kills",25), heal: .05 });
+export const MARIN_CHILL = Object.freeze({ chance: .05, seconds: __sp(4196,"seconds",2) });
 export const GARM_BABY_BITE = .25;
 export const CRUISER_RANGED_DAMAGE = .08;
-export const PUMPKIN = Object.freeze({ crit: .03, radius: 90, cooldown: 3, delay: .12 });
-export const ICE_TITAN_GUARD = Object.freeze({ chance: .10, seconds: 2 });
-export const ANTONIO_GIFT = Object.freeze({ every: 20, heal: .05, distance: 70 });
-export const GOBLIN_SNOWBALL = Object.freeze({ chance: .05, seconds: 3 });
+export const PUMPKIN = Object.freeze({ crit: .03, radius: __sp(4109,"radius",90), cooldown: __sp(4109,"cooldown",3), delay: .12 });
+export const ICE_TITAN_GUARD = Object.freeze({ chance: .10, seconds: __sp(4417,"seconds",2) });
+export const ANTONIO_GIFT = Object.freeze({ every: __sp(4243,"everySeconds",20), heal: .05, distance: __sp(4243,"distance",70) });
+export const GOBLIN_SNOWBALL = Object.freeze({ chance: .05, seconds: __sp(95101,"seconds",3) });
 export const ORC_RAGE = Object.freeze({ reduction: .10, damage: .05 });
-export const STORM_GUST = Object.freeze({ damage: .10, chance: .03, radius: 140, power: 3, freeze: 2, cooldown: 8, delay: .1 });
-export const GARM_HOWL = Object.freeze({ hp: .04, speed: .05, threshold: .30, radius: 300, freeze: 3, immune: 2, cooldown: 60 });
+export const STORM_GUST = Object.freeze({ damage: .10, chance: .03, radius: __sp(4318,"radius",140), power: __sp(4318,"powerFactor",3), freeze: __sp(4318,"freezeSeconds",2), cooldown: __sp(4318,"cooldown",8), delay: .1 });
+export const GARM_HOWL = Object.freeze({ hp: .04, speed: .05, threshold: __sp(4324,"thresholdPercent",30)/100, radius: __sp(4324,"radius",300), freeze: __sp(4324,"freezeSeconds",3), immune: __sp(4324,"immuneSeconds",2), cooldown: __sp(4324,"cooldown",60) });
 
 // The two MVP cards count once per character, like Timeholder.
 export const XMAS_UNIQUE_CARDS = Object.freeze([4318, 4324]);
@@ -113,11 +114,11 @@ export function registerXmasCards(define, { vit, agi, str, armor, flee, crit, sp
   ]);
   define(95102, "xmas_orc", "shield", [
     str(1), armor(1), lowHpDamage(ORC_RAGE.damage), extra("xmasLowHpGuard", amount => text(
-      `Con menos del 40% de vida recibes un ${percent(amount)} menos de daño.`,
-      `Below 40% HP, damage taken -${percent(amount)}.`,
-      `HP 低於 40% 時，受到的傷害 -${percent(amount)}。`,
-      `Com menos de 40% de HP, dano recebido -${percent(amount)}.`,
-      `HPが40%未満の時、被ダメージ-${percent(amount)}。`
+      `Con menos del ${__sp(95102,"thresholdPercent",40)}% de vida recibes un ${percent(amount)} menos de daño.`,
+      `Below ${__sp(95102,"thresholdPercent",40)}% HP, damage taken -${percent(amount)}.`,
+      `HP 低於 ${__sp(95102,"thresholdPercent",40)}% 時，受到的傷害 -${percent(amount)}。`,
+      `Com menos de ${__sp(95102,"thresholdPercent",40)}% de HP, dano recebido -${percent(amount)}.`,
+      `HPが${__sp(95102,"thresholdPercent",40)}%未満の時、被ダメージ-${percent(amount)}。`
     ))(ORC_RAGE.reduction),
   ]);
   define(4318, "knight_of_windstorm", "weapon", [
@@ -167,7 +168,8 @@ export function xmasCardDamage(game, enemy, hit, isRangedPhysicalSkill) {
 // Below 40% HP (the game's lowHp, which Berserk also turns on). Added to the damage reduction sum, under its cap.
 export function xmasCardResistance(game) {
   const guard = game.stats.ext.xmasLowHpGuard ?? 0;
-  return guard && !game.pvp && game.lowHp() ? guard : 0;
+  const th = __sp(95102,"thresholdPercent",40);
+  return guard && !game.pvp && (game.lowHp() || game.hp < game.stats.maxHp * th / 100) ? guard : 0;
 }
 
 export function xmasCardOnHit(game, enemy, damage, fx) {
