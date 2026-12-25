@@ -65,6 +65,7 @@ test("temporary effects stay within the latest manual choice and never overwrite
 test("party speed and skip controls stay absent before coop initialization while auto choices remain available",()=>{
   assert.deepEqual(battleControlKeys({standaloneParty:{}}),["autoPick","autoChest","autoDeity","autoSell"]);
   assert.deepEqual(battleControlKeys({}),["speed","compact","autoPick","autoChest","autoDeity","autoSell"]);
+  assert.deepEqual(battleControlKeys({endless:{state:"fight"}}),["speed"],"Monster Tower exposes only the speed shortcut");
   // A world boss run keeps its fixed speed: no speed button (practice keeps it).
   assert.deepEqual(battleControlKeys({script:{worldRun:true}}),["autoPick","autoChest","autoDeity","autoSell"]);
   assert.deepEqual(battleControlKeys({script:{guildWar:true}}),["autoPick","autoChest","autoDeity","autoSell"]);
@@ -141,7 +142,7 @@ test("drop simplification preserves roll decisions and unlock presentations", ()
     assert.equal(canSimplifyBattleDrop({kind,result:{}}),false);
   }
   for(const kind of ["dye","cosmetic"])assert.equal(canSimplifyBattleDrop({kind}),false);
-  assert.deepEqual([1,2,3].map(nextBattleSpeed),[2,3,1]);
+  assert.deepEqual([1,2,3,4,5,6,7,8,9,10].map(nextBattleSpeed),[2,3,4,5,6,7,8,9,10,1]);
 });
 
 test("auto sell covers the chosen quality and everything below it, and is off by default", () => {

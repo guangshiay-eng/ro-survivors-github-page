@@ -1,4 +1,4 @@
-const SPEEDS = [1, 2, 3];
+const SPEEDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 const COMPACT_KEY = "ro-survivors:battle-compact-drops";
 const AUTO_OPEN_KEY = "ro-survivors:battle-auto-open";
 const AUTO_SELL_KEY = "ro-survivors:battle-auto-sell";

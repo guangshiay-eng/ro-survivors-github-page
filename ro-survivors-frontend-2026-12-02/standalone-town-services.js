@@ -30,7 +30,8 @@ export const TOWN_PLAZA_LAYOUT = Object.freeze({
   vendor: { x: 9, y: -4, dir: 3 },
   librarian: { x: -4, y: -1, dir: 5 },
   armory: { x: 4, y: -1, dir: 3 },
-  postman: { x: 10, y: 1.5, dir: 3 },
+  // postman moved back to Prontera main town (211,910), mirrored with the
+  // librarian (-211,910); south gate no longer mounts the postman.
 });
 export const TOWN_SERVICE_LAYOUT = Object.freeze(Object.fromEntries(
   Object.entries(TOWN_PLAZA_LAYOUT).filter(([id]) => id !== "captain")));
