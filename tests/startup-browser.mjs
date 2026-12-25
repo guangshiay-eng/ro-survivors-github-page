@@ -74,7 +74,8 @@ try {
     // 133: the per-skill auto-cast switch (standalone-skill-toggle.js) is part of the engine.
     // 134: the costume MOD (extensions/costumes/index.js) registers its hooks at startup.
     // 135: the Turtle Island stage and its cards (standalone-turtle-island.js).
-    assert.ok(metrics.requests <= 135, "title request budget exceeded");
+    // 136: translated release notes (release-translations.json) are kept out of release.json.
+    assert.ok(metrics.requests <= 136, "title request budget exceeded");
     // Worker responses can appear as already decompressed in Resource Timing.
     if (serviceWorkers === "block") assert.ok(metrics.bytes <= 4_000_000, "compressed title byte budget exceeded");
     console.log(metrics);
