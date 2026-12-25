@@ -23,6 +23,8 @@
     "test:browser": "node tests/standalone-browser.mjs",
     "test:wiki": "node --test tests/standalone-wiki.test.mjs && node tests/standalone-wiki-browser.mjs",
     "test:phone": "node tests/phone-ui-browser.mjs",
+    "test:costumes": "node --test tests/standalone-costumes.test.mjs && node tests/costumes-browser.mjs && node tests/costumes-online-browser.mjs",
+    "costumes": "node scripts/costumes.mjs",
     "test:presets": "node tests/standalone-presets-browser.mjs",
     "test:saves": "node --test tests/save-transfer.test.mjs tests/save-slots.test.mjs tests/cloud-save-sync.test.mjs && node tests/save-storage-browser.mjs && node tests/save-transfer-browser.mjs && node tests/cloud-save-browser.mjs",
     "test:jeweler": "node --test tests/standalone-jeweler.test.mjs && node tests/jeweler-browser.mjs",

@@ -25,6 +25,17 @@ export function validateSharedPartyLoot(value) {
     ...(value.src ? {src:partyText(value.src,40)} : {})};
 }
 
+// A costume is a name for the viewer's MODs to draw. Servers and players without
+// that MOD pass it on or show the normal look, so new ones need no update here.
+export function costumeFields(look) {
+  if (typeof look?.costume !== "string" || !/^[a-z][a-z0-9_-]{0,31}$/.test(look.costume)) return {};
+  return {costume:look.costume,...look.costumeFx === false ? {costumeFx:false} : {}};
+}
+export function withoutCostume(look) {
+  const {costume, costumeFx, ...plain} = look;
+  return plain;
+}
+
 export function validatePartyProfile(value) {
   const name = partyText(value?.name,16), look = value?.look;
   if (!/^[\p{L}\p{N} _-]{2,16}$/u.test(name) || !record(look) || !jobs.has(look.job) || !["m", "f"].includes(look.gender)) return null;
@@ -41,6 +52,7 @@ export function validatePartyProfile(value) {
   if (look.peco === true) result.look.peco = true;
   if (look.advancedOutfit === true) result.look.advancedOutfit = true;
   if (look.hideShield === true) result.look.hideShield = true;
+  Object.assign(result.look,costumeFields(look));
   if (look.pet !== undefined) {
     if (typeof look.pet !== "string" || !/^[a-z0-9_]{1,64}$/.test(look.pet)) return null;
     result.look.pet = look.pet;

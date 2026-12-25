@@ -16,6 +16,23 @@
     "[預告] 副本王：蟻后即將關閉，目前仍可照常挑戰。",
     "[預告] 戰功：公會戰戰功將開放兌換物品與材料，可做成伺服器認證裝備。"
   ],
+  "translations": {
+    "pt-BR": [
+      "[Novo] Masmorra da Esfinge B5 (T4, Nv. 76–84): derrote Zealotus na Prisão Subterrânea de Glast Heim 2F e alcance 650 de GS para enfrentar o Faraó a sós ou em grupo. Há também 7 novas cartas.",
+      "[Novo] Despertar de Mestre Taekwon e Espiritualista: conclua o resgate em Glast Heim para despertar, elevar o nível máximo de classe para 100 e escolher uma segunda especialização. Quem já concluiu o resgate desperta automaticamente. Os chutes de Taekwon e as habilidades de Mestre Taekwon e Espiritualista agora causam muito mais dano.",
+      "[Novo] Lago do Abismo no modo Pesadelo: os inimigos são mais fortes e as chances de saque são maiores que no modo Difícil. Os chefes também podem se teleportar para perto de quem gera mais ameaça.",
+      "[Novo] Habilidades de movimento: você pode desativar o uso automático de 7 habilidades, entre elas Passo das Sombras, Apunhalar e Avanço Ofensivo. No computador, clique no ícone da habilidade ou pressione F. No celular, toque e segure o ícone.",
+      "[Melhoria] Grupos: agora cabem até 5 jogadores. Grupos com mais de 3 jogadores só podem participar de grandes expedições. Nelas, o contorno da placa com o nome de cada jogador indica a ameaça. O vermelho mostra quem o chefe está perseguindo.",
+      "[Ajuste] Guerra de Clãs: o HP do Emperium aumentou um pouco. Ele começa a recuperar HP após 8 segundos sem sofrer ataques.",
+      "[Ajuste] Escudo Mágico e Kaupe: ao melhorar essas habilidades, a opção de aumentar a duração deixou de aparecer, pois não tinha efeito. O talento Muralha Eterna agora permite que o Escudo Mágico bloqueie mais 2 golpes. Na Guerra de Clãs, o talento mantém o efeito original.",
+      "[Correção] Uso da CPU: as telas de login e seleção de personagem agora consomem bem menos CPU no computador e no celular. As animações decorativas do fundo ficam paradas, mas os monstros continuam andando.",
+      "[Melhoria] Seleção de personagem: o número de espaços para personagens aumentou de 15 para 20.",
+      "[Melhoria] Wiki: consulte o novo capítulo “Afixos de habilidade” para ver quais habilidades podem aparecer nos equipamentos de cada classe.",
+      "[Correção] Save na nuvem: quem joga em um único celular deixou de receber por engano o aviso “Volte à tela inicial para carregar o save da nuvem.”",
+      "[Em breve] Chefe de masmorra: o desafio contra Maya será encerrado em breve. Por enquanto, você ainda pode enfrentá-la normalmente.",
+      "[Em breve] Mérito: você poderá trocar o Mérito da Guerra de Clãs por itens e materiais para criar equipamentos certificados pelo servidor."
+    ]
+  },
   "history": [
     {
       "version": "2.8.0",
