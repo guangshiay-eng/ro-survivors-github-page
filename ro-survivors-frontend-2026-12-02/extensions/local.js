@@ -1,6 +1,8 @@
 // Register reviewed, same-site MODs here. See docs/extensions.md.
 import { supabaseTown } from "./supabase-town/index.js";
 import { costumes } from "./costumes/index.js";
+import { guide } from "./guide/index.js";
+import { pkArena } from "./pk-arena/index.js";
 
 // Fullarea v1. Each value is the fraction of the cast radius hit per tick.
 const fullarea = {
@@ -8,7 +10,7 @@ const fullarea = {
   groundCoverage: { storm_gust: 1, lord_of_vermilion: 1, meteor_storm: 1 },
 };
 
-const mods = [supabaseTown, fullarea, costumes];
+const mods = [supabaseTown, fullarea, costumes, guide, pkArena];
 const query = new URLSearchParams(globalThis.location?.search);
 const disabled = new Set(query.getAll("nomod"));
 export const localExtensions = mods.filter(mod => !disabled.has(mod.id));
