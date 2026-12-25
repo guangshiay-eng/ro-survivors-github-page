@@ -1,10 +1,70 @@
 {
   "date": "2026-12-25",
-  "updatedAt": "2026-12-25T04:47:33.978389+08:00",
+  "updatedAt": "2026-12-25T09:07:54.314857+08:00",
   "articles": [
     {
-      "title": "新加坡醫療集團疑遭AI駭客入侵 逾百萬居民個資恐外洩",
+      "title": "吳德榮：各地越晚越冷 跨年元旦再迎強冷空氣",
       "category": "生活",
+      "publishedAt": "2026-12-25T08:41:10+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612250017.aspx"
+    },
+    {
+      "title": "從工作痛點找解方 國泰金辦集團首屆AI黑客松吸185隊競逐",
+      "category": "財經",
+      "publishedAt": "2026-12-25T08:37:07+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612250016.aspx"
+    },
+    {
+      "title": "視AI算力為新能源 國泰金聯手OpenAI搶攻法金商機",
+      "category": "財經",
+      "publishedAt": "2026-12-25T08:37:05+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612250015.aspx"
+    },
+    {
+      "title": "川普稱將簽署晶片出口管制法案 強調美中關係良好",
+      "category": "國際",
+      "publishedAt": "2026-12-25T08:18:03+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612250014.aspx"
+    },
+    {
+      "title": "美中貿易休戰延長半年 前白宮官員：維持戰略穩定",
+      "category": "國際",
+      "publishedAt": "2026-12-25T07:31:00+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612250013.aspx"
+    },
+    {
+      "title": "伯利恆平安夜湧入數千人 戰火陰霾稍退重現耶誕歡樂",
+      "category": "國際",
+      "publishedAt": "2026-12-25T07:01:55+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612250012.aspx"
+    },
+    {
+      "title": "川普將簽晶片出口管制法案、北京揚言反制 美中貿易恐掀波瀾",
+      "category": "國際",
+      "publishedAt": "2026-12-25T06:18:53+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612250011.aspx"
+    },
+    {
+      "title": "詹姆斯出脫新興青少年聯賽持股 保住Nike終身合約",
+      "category": "運動",
+      "publishedAt": "2026-12-25T05:56:50+08:00",
+      "url": "https://www.cna.com.tw/news/aspt/202612250010.aspx"
+    },
+    {
+      "title": "川普接受NBC訪問 稱數週內決定是否對古巴動武",
+      "category": "國際",
+      "publishedAt": "2026-12-25T05:40:48+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612250009.aspx"
+    },
+    {
+      "title": "國際油價持穩 全年漲幅估至少4成",
+      "category": "財經",
+      "publishedAt": "2026-12-25T04:29:45+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612250008.aspx"
+    },
+    {
+      "title": "新加坡醫療集團疑遭AI駭客入侵 逾百萬居民個資恐外洩",
+      "category": "國際",
       "publishedAt": "2026-12-25T03:38:41+08:00",
       "url": "https://www.cna.com.tw/news/aopl/202612250007.aspx"
     },
