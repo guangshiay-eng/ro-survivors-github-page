@@ -1,6 +1,6 @@
 {
-  "version": 5,
-  "updatedAt": "2026-12-25T00:38:00.000Z",
+  "version": 1,
+  "updatedAt": "2026-12-25T07:07:25.675Z",
   "expMultiplier": 10,
   "jobExpMultiplier": 10,
   "dropMultiplier": 1,
@@ -2094,6 +2094,21 @@
       ]
     }
   ],
-  "cardOverrides": {},
-  "specialOverrides": {}
+  "cardOverrides": {
+    "4146": {
+      "effects": [
+        {
+          "label": "免傷反擊機率",
+          "value": 20,
+          "unit": "%",
+          "index": 0
+        }
+      ]
+    }
+  },
+  "specialOverrides": {
+    "4146": {
+      "counterFactor": 50
+    }
+  }
 }
