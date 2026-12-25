@@ -1,150 +1,24 @@
 {
-  "date": "2026-12-25",
-  "updatedAt": "2026-12-25T20:56:40.491687+08:00",
+  "date": "2026-12-26",
+  "updatedAt": "2026-12-26T04:44:12.660339+08:00",
   "articles": [
     {
-      "title": "宏都拉斯完成與台復交評估 外交部：願續推動交流合作",
-      "category": "政治",
-      "publishedAt": "2026-12-25T20:27:43+08:00",
-      "url": "https://www.cna.com.tw/news/aipl/202612250226.aspx"
-    },
-    {
-      "title": "劉和然接新北捷運公司董事長 李政安任總經理",
-      "category": "地方",
-      "publishedAt": "2026-12-25T20:06:41+08:00",
-      "url": "https://www.cna.com.tw/news/aloc/202612250225.aspx"
-    },
-    {
-      "title": "俄烏48小時耶誕停火進入尾聲 雙方互控違反協議",
+      "title": "科威特指控無人機攻擊來自伊拉克境內 警告危險升級",
       "category": "國際",
-      "publishedAt": "2026-12-25T19:59:38+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612250224.aspx"
+      "publishedAt": "2026-12-26T03:49:56+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612260004.aspx"
     },
     {
-      "title": "張麗善報到12/30補宣誓 李四川：3副市長共同治理",
-      "category": "地方",
-      "publishedAt": "2026-12-25T19:55:36+08:00",
-      "url": "https://www.cna.com.tw/news/aloc/202612250223.aspx"
-    },
-    {
-      "title": "龔明鑫：不擔心AI短期風雨 有廠商預定2030年後土地",
-      "category": "財經",
-      "publishedAt": "2026-12-25T19:35:34+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612250222.aspx"
-    },
-    {
-      "title": "彰化縣議員張雪如跑票 民眾黨移送中評會建請除名",
-      "category": "政治",
-      "publishedAt": "2026-12-25T19:35:32+08:00",
-      "url": "https://www.cna.com.tw/news/aipl/202612250221.aspx"
-    },
-    {
-      "title": "台語歌劇「行出性命的光」 訴說台灣女醫師蔡阿信人生",
-      "category": "生活",
-      "publishedAt": "2026-12-25T19:34:30+08:00",
-      "url": "https://www.cna.com.tw/news/acul/202612250220.aspx"
-    },
-    {
-      "title": "行憲紀念日連假第2天國道16路段易塞 國5北向恐塞至深夜",
-      "category": "生活",
-      "publishedAt": "2026-12-25T19:26:27+08:00",
-      "url": "https://www.cna.com.tw/news/ahel/202612250219.aspx"
-    },
-    {
-      "title": "陳玉珍公布金門縣府人事 注重專業分工與勇於任事",
-      "category": "地方",
-      "publishedAt": "2026-12-25T19:25:25+08:00",
-      "url": "https://www.cna.com.tw/news/aloc/202612250218.aspx"
-    },
-    {
-      "title": "日本名主持塔摩利將卸下主持棒 告別MUSIC STATION",
-      "category": "娛樂",
-      "publishedAt": "2026-12-25T19:21:23+08:00",
-      "url": "https://www.cna.com.tw/news/amov/202612250217.aspx"
-    },
-    {
-      "title": "英國王后卡蜜拉罹患流感 將缺席王室耶誕節禮拜",
+      "title": "伊朗：美伊戰爭期間曾助中國船隻安全通過荷莫茲海峽",
       "category": "國際",
-      "publishedAt": "2026-12-25T19:16:21+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612250216.aspx"
+      "publishedAt": "2026-12-26T02:38:52+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612260003.aspx"
     },
     {
-      "title": "台南柴油公車起火緊急疏散 同批6輛立刻停駛",
-      "category": "社會",
-      "publishedAt": "2026-12-25T19:14:19+08:00",
-      "url": "https://www.cna.com.tw/news/asoc/202612250215.aspx"
-    },
-    {
-      "title": "總統盃無人機競賽落幕 潘孟安盼產業成另一護國神山",
-      "category": "地方",
-      "publishedAt": "2026-12-25T19:08:17+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612250214.aspx"
-    },
-    {
-      "title": "馬爾地夫禁止慶祝耶誕節 澳洲更新赴當地旅遊警示",
+      "title": "奈及利亞耶誕節食物發放活動發生踩踏 至少19死12傷",
       "category": "國際",
-      "publishedAt": "2026-12-25T19:03:14+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612250213.aspx"
-    },
-    {
-      "title": "布魯斯威利額顳葉失智症惡化 再也說不出經典電影台詞",
-      "category": "娛樂",
-      "publishedAt": "2026-12-25T18:57:12+08:00",
-      "url": "https://www.cna.com.tw/news/amov/202612250212.aspx"
-    },
-    {
-      "title": "新北小內閣30歲楊智伃最年輕 盼當橋梁擴展青年創業舞台",
-      "category": "地方",
-      "publishedAt": "2026-12-25T18:56:10+08:00",
-      "url": "https://www.cna.com.tw/news/aloc/202612250211.aspx"
-    },
-    {
-      "title": "資誠高層與黃仁勳在台上共飲威士忌 引發審計疑慮",
-      "category": "國際",
-      "publishedAt": "2026-12-25T18:54:08+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612250210.aspx"
-    },
-    {
-      "title": "北市國推紀念音樂會 致敬國樂交響開拓者吳大江",
-      "category": "生活",
-      "publishedAt": "2026-12-25T18:54:06+08:00",
-      "url": "https://www.cna.com.tw/news/acul/202612250209.aspx"
-    },
-    {
-      "title": "網傳幼童遭強拉上車 竹市警查無此事將依法究責",
-      "category": "地方",
-      "publishedAt": "2026-12-25T18:48:04+08:00",
-      "url": "https://www.cna.com.tw/news/aloc/202612250208.aspx"
-    },
-    {
-      "title": "郁欣、申力安分享新年新希望 願工作再接再厲",
-      "category": "娛樂",
-      "publishedAt": "2026-12-25T18:44:02+08:00",
-      "url": "https://www.cna.com.tw/news/amov/202612250207.aspx"
-    },
-    {
-      "title": "花蓮藍營新科鄉代邱惠敏違紀參選主席 當選即宣布退黨",
-      "category": "地方",
-      "publishedAt": "2026-12-25T18:37:59+08:00",
-      "url": "https://www.cna.com.tw/news/aloc/202612250206.aspx"
-    },
-    {
-      "title": "新北校園命案3週年出書 楊承勳父母盼不再有下個受害者",
-      "category": "地方",
-      "publishedAt": "2026-12-25T18:27:57+08:00",
-      "url": "https://www.cna.com.tw/news/aloc/202612250205.aspx"
-    },
-    {
-      "title": "中國宣稱台灣東部海域執法 吳釗燮批擴張主義",
-      "category": "政治",
-      "publishedAt": "2026-12-25T18:22:55+08:00",
-      "url": "https://www.cna.com.tw/news/aipl/202612250204.aspx"
-    },
-    {
-      "title": "日本5年砸754億開發深海稀土 力拚2031年度商業化",
-      "category": "國際",
-      "publishedAt": "2026-12-25T18:13:53+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612250203.aspx"
+      "publishedAt": "2026-12-26T01:31:49+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612260002.aspx"
     }
   ]
 }
