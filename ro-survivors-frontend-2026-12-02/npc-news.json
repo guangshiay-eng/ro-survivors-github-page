@@ -1,60 +1,150 @@
 {
   "date": "2026-12-26",
-  "updatedAt": "2026-12-26T09:05:15.319992+08:00",
+  "updatedAt": "2026-12-26T12:52:30.451399+08:00",
   "articles": [
     {
-      "title": "主管、員工認知兩樣情 研究揭多數Z世代批AI反增工作難度",
-      "category": "財經",
-      "publishedAt": "2026-12-26T08:44:15+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612260010.aspx"
-    },
-    {
-      "title": "18縣市低溫特報 吳德榮：27至28日清晨探6度以下",
-      "category": "生活",
-      "publishedAt": "2026-12-26T08:35:13+08:00",
-      "url": "https://www.cna.com.tw/news/ahel/202612260009.aspx"
-    },
-    {
-      "title": "寒流來襲 宜蘭太平山飄冰霰成銀白世界[影]",
-      "category": "生活",
-      "publishedAt": "2026-12-26T07:53:10+08:00",
-      "url": "https://www.cna.com.tw/news/ahel/202612260008.aspx"
-    },
-    {
-      "title": "俄烏48小時耶誕節停火落幕 和平談判仍陷僵局",
+      "title": "美海軍軍艦耶誕現蹤古巴外海 軍事打擊疑慮升溫",
       "category": "國際",
-      "publishedAt": "2026-12-26T06:27:04+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612260007.aspx"
+      "publishedAt": "2026-12-26T12:14:36+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612260047.aspx"
     },
     {
-      "title": "溫班亞馬狂轟41分 馬刺耶誕大戰93比91險勝尼克",
+      "title": "大學生欲出國深造 耶誕深夜遭父母趕下車被尋獲",
+      "category": "社會",
+      "publishedAt": "2026-12-26T12:12:34+08:00",
+      "url": "https://www.cna.com.tw/news/asoc/202612260046.aspx"
+    },
+    {
+      "title": "男參與大甲媽遶境推倒刑警 彰化地院判1年1月",
+      "category": "社會",
+      "publishedAt": "2026-12-26T12:03:31+08:00",
+      "url": "https://www.cna.com.tw/news/asoc/202612260045.aspx"
+    },
+    {
+      "title": "機場周邊違規飛行無人機 最高罰150萬元",
+      "category": "生活",
+      "publishedAt": "2026-12-26T12:02:29+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612260044.aspx"
+    },
+    {
+      "title": "中俄邊界問題未平 中國遊客微信談海參崴是中國領土遭俄羅斯罰款",
+      "category": "兩岸",
+      "publishedAt": "2026-12-26T11:55:27+08:00",
+      "url": "https://www.cna.com.tw/news/acn/202612260043.aspx"
+    },
+    {
+      "title": "紐時：美AI領先中國約6個月 管制新法可望再添2個月",
+      "category": "國際",
+      "publishedAt": "2026-12-26T11:52:25+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612260042.aspx"
+    },
+    {
+      "title": "詹姆斯父子對決寫NBA歷史 耶誕大戰76人逆轉勝湖人[影]",
       "category": "運動",
-      "publishedAt": "2026-12-26T05:34:01+08:00",
-      "url": "https://www.cna.com.tw/news/aspt/202612260006.aspx"
+      "publishedAt": "2026-12-26T11:48:23+08:00",
+      "url": "https://www.cna.com.tw/news/aspt/202612260041.aspx"
     },
     {
-      "title": "民主剛果首都金夏沙暴雨成災 至少115人死亡、12人失蹤",
-      "category": "國際",
-      "publishedAt": "2026-12-26T04:46:59+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612260005.aspx"
+      "title": "中國經濟體感溫差大 學者：關鍵在民眾收入就業",
+      "category": "兩岸",
+      "publishedAt": "2026-12-26T11:46:21+08:00",
+      "url": "https://www.cna.com.tw/news/acn/202612260040.aspx"
     },
     {
-      "title": "科威特指控無人機攻擊來自伊拉克境內 警告危險升級",
-      "category": "國際",
-      "publishedAt": "2026-12-26T03:49:56+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612260004.aspx"
+      "title": "出席北市感恩茶會 鄭麗文：迎向2028國家美好未來也不遠了",
+      "category": "政治",
+      "publishedAt": "2026-12-26T11:43:18+08:00",
+      "url": "https://www.cna.com.tw/news/aipl/202612260039.aspx"
     },
     {
-      "title": "伊朗：美伊戰爭期間曾助中國船隻安全通過荷莫茲海峽",
-      "category": "國際",
-      "publishedAt": "2026-12-26T02:38:52+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612260003.aspx"
+      "title": "台語歌劇「行出性命的光」登衛武營 演唱女醫蔡阿信故事",
+      "category": "文化",
+      "publishedAt": "2026-12-26T11:38:16+08:00",
+      "url": "https://www.cna.com.tw/news/acul/202612260038.aspx"
     },
     {
-      "title": "奈及利亞耶誕節食物發放活動發生踩踏 至少19死12傷",
+      "title": "出生嬰兒從母姓比率6.5% 歷年新高",
+      "category": "政治",
+      "publishedAt": "2026-12-26T11:16:55+08:00",
+      "url": "https://www.cna.com.tw/news/aipl/202612260028.aspx"
+    },
+    {
+      "title": "大雪山森林遊樂區展繽紛 山櫻花、梅花提前綻放",
+      "category": "生活",
+      "publishedAt": "2026-12-26T11:12:53+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612260027.aspx"
+    },
+    {
+      "title": "蔣萬安談2028總統大選 盼黨中央盡快決定提名辦法及人選",
+      "category": "政治",
+      "publishedAt": "2026-12-26T11:11:51+08:00",
+      "url": "https://www.cna.com.tw/news/aipl/202612260026.aspx"
+    },
+    {
+      "title": "非約定轉帳OTP退場倒數 公股銀推生物辨識、搖一搖強化資安",
+      "category": "財經",
+      "publishedAt": "2026-12-26T11:07:49+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612260025.aspx"
+    },
+    {
+      "title": "南迴草埔森永隧道結構檢測 12/28、12/29夜間管制",
+      "category": "生活",
+      "publishedAt": "2026-12-26T10:51:46+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612260024.aspx"
+    },
+    {
+      "title": "俄烏耶誕停火結束逾1小時後 俄羅斯發射飛彈攻擊基輔",
       "category": "國際",
-      "publishedAt": "2026-12-26T01:31:49+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612260002.aspx"
+      "publishedAt": "2026-12-26T10:39:44+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612260023.aspx"
+    },
+    {
+      "title": "向習近平表忠 中共政治局召開年度民主生活會",
+      "category": "兩岸",
+      "publishedAt": "2026-12-26T10:38:42+08:00",
+      "url": "https://www.cna.com.tw/news/acn/202612260022.aspx"
+    },
+    {
+      "title": "駁斥聖多美 外交部：中華民國台灣是主權獨立國家、兩岸互不隸屬",
+      "category": "政治",
+      "publishedAt": "2026-12-26T10:30:40+08:00",
+      "url": "https://www.cna.com.tw/news/aipl/202612260021.aspx"
+    },
+    {
+      "title": "2026台股ETF績效排行榜 半導體主題型包辦前5名",
+      "category": "財經",
+      "publishedAt": "2026-12-26T10:30:38+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612260020.aspx"
+    },
+    {
+      "title": "連假第2天估省道午後湧車潮 台3線大溪等路段易塞",
+      "category": "生活",
+      "publishedAt": "2026-12-26T10:27:35+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612260019.aspx"
+    },
+    {
+      "title": "川普擬簽新法收緊晶片出口 中國商務部：嚴重破壞國際經貿秩序",
+      "category": "兩岸",
+      "publishedAt": "2026-12-26T10:03:33+08:00",
+      "url": "https://www.cna.com.tw/news/acn/202612260018.aspx"
+    },
+    {
+      "title": "毛誕韶山人潮洶湧 中國青年高喊「革命無罪、造反有理」",
+      "category": "兩岸",
+      "publishedAt": "2026-12-26T10:02:31+08:00",
+      "url": "https://www.cna.com.tw/news/acn/202612260017.aspx"
+    },
+    {
+      "title": "僑委會獎學金申請系統一度遭駭 籲僑生提高警覺",
+      "category": "政治",
+      "publishedAt": "2026-12-26T09:35:28+08:00",
+      "url": "https://www.cna.com.tw/news/aipl/202612260016.aspx"
+    },
+    {
+      "title": "芬蘭稱擊落物很可能是俄巡弋飛彈 再傳俄軍機侵領空",
+      "category": "國際",
+      "publishedAt": "2026-12-26T09:29:26+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612260015.aspx"
     }
   ]
 }
