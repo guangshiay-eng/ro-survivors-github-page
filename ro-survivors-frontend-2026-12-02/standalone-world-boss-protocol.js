@@ -27,7 +27,7 @@ export function bossStrength(mode, event) {
   return { attack: pick(sent?.attack, attack), size: pick(sent?.size, size) };
 }
 
-// Taking a whole bar off your own queen is 1000 points, whatever her HP.
+// Damage worth one plain bar of your own boss is 1000 points, whatever the HP.
 export const WORLD_BOSS_POINTS_PER_BAR = 1000;
 // When her bar empties she burrows, comes back at full HP, and this is added.
 export const WORLD_BOSS_BURROW_BONUS = 200;
@@ -57,20 +57,23 @@ export const WORLD_BOSS_RESULT_MINUTES = 15;
 export const WORLD_BOSS_NOTICES = Object.freeze(["phase", "low", "defeated", "escaped"]);
 // What belongs to a boss rather than to an event: the stage it is fought on, its
 // card (last hit only), its pet egg (eggIcon is the picture) and its gear.
+// bar: how many plain bars its own bar holds. A thicker one takes longer to empty,
+// so the boss burrows less often, and the points for the same damage stay the same.
 // gear weights: burrows and participation use them locally, the battle service for
 // the top-five contribution award. The last hit draws evenly from the same items.
 // These are defaults: the dashboard can replace the items and every chance (bossLoot).
 export const BOSSES = Object.freeze({
-  maya: Object.freeze({ stage: "ant_nest", card: 4146, egg: 9149, eggIcon: 9009, gear: Object.freeze([
+  maya: Object.freeze({ stage: "ant_nest", bar: 1, card: 4146, egg: 9149, eggIcon: 9009, gear: Object.freeze([
     Object.freeze({ id: 2234, weight: 4 }), // Tiara
     Object.freeze({ id: 2235, weight: 3 }), // Crown
     Object.freeze({ id: 2615, weight: 3 }), // Safety Ring
   ]) }),
-  phreeoni: Object.freeze({ stage: "sograt_desert", card: 4121, egg: 9151, eggIcon: 9151, gear: Object.freeze([
+  phreeoni: Object.freeze({ stage: "sograt_desert", bar: 2, card: 4121, egg: 9151, eggIcon: 9151, gear: Object.freeze([
     Object.freeze({ id: 2288, weight: 4 }), // Mr. Scream
     Object.freeze({ id: 2248, weight: 3 }), // Western Grace
     Object.freeze({ id: 2615, weight: 3 }), // Safety Ring
     Object.freeze({ id: 2604, weight: 3 }), // Glove
+    Object.freeze({ id: 1219, weight: 2 }), // Gladius: rarer, as not every class can use it
   ]) }),
 });
 export const bossOf = mode => BOSSES[BOSS_MODES[mode].boss];
@@ -184,9 +187,9 @@ export function worldBossPhase(share) {
   return share <= WORLD_BOSS_PHASES.enraged ? 3 : share <= WORLD_BOSS_PHASES.eggs ? 2 : 1;
 }
 
-// Points for damage on one's own queen: a share of her bar, scaled to 1000.
-export function worldBossPoints(damage, maxHp) {
-  return maxHp > 0 && damage > 0 ? damage / maxHp * WORLD_BOSS_POINTS_PER_BAR : 0;
+// Points for damage on one's own boss: 1000 for each plain bar (BOSSES) in its HP.
+export function worldBossPoints(damage, maxHp, bar = 1) {
+  return maxHp > 0 && damage > 0 ? damage / maxHp * bar * WORLD_BOSS_POINTS_PER_BAR : 0;
 }
 
 // The dashboard can change all three: first and max in points, ramp in seconds.

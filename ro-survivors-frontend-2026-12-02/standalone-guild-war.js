@@ -740,7 +740,7 @@ export function openGuildWar({profile,guild,member,native,current,emblem,ticket,
     const query=text("input");query.type="search";query.placeholder=uiText("搜尋卡名或效果");query.setAttribute("aria-label",query.placeholder);
     const slot=text("select");slot.setAttribute("aria-label",uiText("卡片部位"));slot.add(new Option(uiText("全部部位"),""));
     for(const [k,[name]] of Object.entries(slots))slot.add(new Option(name,k));
-    const mvp=button(uiText("只看王卡"),()=>{mvp.setAttribute("aria-pressed",String(mvp.getAttribute("aria-pressed")!=="true"));filter();});
+    const mvp=button(uiText("只看 MVP 卡片"),()=>{mvp.setAttribute("aria-pressed",String(mvp.getAttribute("aria-pressed")!=="true"));filter();});
     mvp.setAttribute("aria-pressed","false");
     const editor=text("div",null,"war-card-editor"),book=text("div",null,"war-book");
     const bar=text("div",null,"war-filters"),list=text("div",null,"war-cards");
@@ -759,7 +759,7 @@ export function openGuildWar({profile,guild,member,native,current,emblem,ticket,
       const b=button("",()=>toggle(card));
       b.className="war-choice";b.dataset.card=card.id;
       const desc=text("span"),name=text("b",card.name);
-      if(card.mvp)name.prepend(text("span",uiText("王卡"),"war-mvp"));
+      if(card.mvp)name.prepend(text("span","MVP","war-mvp"));
       desc.append(name,text("small",card.effects));
       if(card.set)desc.append(text("small",card.set,"card-set"));
       const state=text("strong");
@@ -793,7 +793,7 @@ export function openGuildWar({profile,guild,member,native,current,emblem,ticket,
       for(const row of rack.querySelectorAll("[data-equipment]")){
         row.querySelector(".war-socket-gear").setAttribute("aria-pressed",String(row.dataset.equipment===key));
       }
-      title.textContent=key?uiText("{0}可用卡片",targetName(key)):bossOnly?uiText("王卡"):uiText("卡片清單");
+      title.textContent=key?uiText("{0}可用卡片",targetName(key)):bossOnly?uiText("MVP 卡片"):uiText("卡片清單");
       count.textContent=uiText("{0} 種",shown);
       noResults.hidden=shown!==0;
       if(resetScroll)list.scrollTop=0;

@@ -48,13 +48,13 @@ export function registerClockTowerCards(define, { int, vit, flee, cast, extra, t
   define(4251, "elder", "weapon", [
     extra("magicBossDamage", amount => { const p = Math.round(amount * 100) + "%"; return text(
       `Daño mágico a minijefes y MVP +${p}.`, `Magic damage to minibosses and MVPs +${p}.`,
-      `對小王與 MVP 的魔法傷害 +${p}。`, `Dano mágico contra minichefes e MVPs +${p}.`, `中ボスとMVPへの魔法ダメージ+${p}。`
+      `對小頭目與 MVP 的魔法傷害 +${p}。`, `Dano mágico contra minichefes e MVPs +${p}.`, `中ボスとMVPへの魔法ダメージ+${p}。`
     ); })(.15),
   ]);
   define(4626, "angry_clock", "weapon", [
     extra("physicalMobDamage", amount => { const p = Math.round(amount * 100) + "%"; return text(
       `Daño físico a enemigos normales y de élite +${p}.`, `Physical damage to normal and elite monsters +${p}.`,
-      `對一般怪物及菁英怪物的物理傷害 +${p}。小王與 MVP 除外。`, `Dano físico contra monstros normais e de elite +${p}.`,
+      `對普怪與菁英怪的物理傷害 +${p}。小頭目與 MVP 除外。`, `Dano físico contra monstros normais e de elite +${p}.`,
       `一般・エリートモンスターへの物理ダメージ+${p}。ボスを除く。`
     ); })(.15),
   ]);
@@ -63,7 +63,7 @@ export function registerClockTowerCards(define, { int, vit, flee, cast, extra, t
     extra("timeholderMatk", amount => { const p = Math.round(amount * 100) + "%"; return text(
       `MATK +${p}.\n<strong>Al atacar a un enemigo con magia</strong>, detienes a los monstruos normales y de élite cercanos durante ${String(TIMEHOLDER.duration).replace(".", ",")} s.\nRecarga de ${TIMEHOLDER.cooldown} s.`,
       `MATK +${p}.\n<strong>When you attack an enemy with magic</strong>, nearby normal and elite monsters stop for ${TIMEHOLDER.duration} seconds.\n${TIMEHOLDER.cooldown}-second cooldown.`,
-      `MATK +${p}。\n<strong>當你使用魔法攻擊敵人時</strong>，使附近的一般及菁英怪物暫停 ${TIMEHOLDER.duration} 秒。\n冷卻時間 ${TIMEHOLDER.cooldown} 秒。`,
+      `MATK +${p}。\n<strong>當你使用魔法攻擊敵人時</strong>，使附近的普怪與菁英怪暫停 ${TIMEHOLDER.duration} 秒。\n冷卻時間 ${TIMEHOLDER.cooldown} 秒。`,
       `MATK +${p}.\n<strong>Ao atacar um inimigo com magia</strong>, você paralisa os monstros normais e de elite próximos por ${String(TIMEHOLDER.duration).replace(".", ",")} s.\nRecarga de ${TIMEHOLDER.cooldown} s.`,
       `MATK +${p}。\n<strong>魔法で敵を攻撃した時</strong>、付近の一般・エリートモンスターを${TIMEHOLDER.duration}秒間停止させる。\n再使用まで${TIMEHOLDER.cooldown}秒。`
     ); })(.15),

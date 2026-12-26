@@ -372,6 +372,7 @@ const format = n => worldBossWholePoints(n).toLocaleString("en-US");
 const clock = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
 
 const GEAR_NAMES = {
+  1219: text => text("Gladius", "Gladius", "長柄短劍", "Gládio", "グラディウス"),
   2234: text => text("Tiara", "Tiara", "后冠", "Diadema", "ティアラ"),
   2235: text => text("Corona", "Crown", "王冠", "Coroa", "王冠"),
   2248: text => text("Western Grace", "Western Grace", "牛仔帽", "Chapéu do Velho Oeste", "ウエスタングレイス"),

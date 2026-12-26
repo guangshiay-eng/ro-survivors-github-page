@@ -788,6 +788,16 @@ body.pad-nav #sd-close { display: none; }
 @container (max-width: 460px) {
   .wb-prizes dl { gap: 4px 8px; grid-template-columns: minmax(0, 4em) 1fr; }
 }
+/* Leave the space above the player clear for the MVP badge. */
+#announce.below-mvp { top: 61%; }
+#hud:has(#announce.below-mvp.show, #timer.loot:not(.mvp)) #toasts {
+  top: 42%; left: 22%; width: 40%;
+}
+@media (orientation: portrait) {
+  #hud:has(#announce.below-mvp.show, #timer.loot:not(.mvp)) #toasts {
+    top: 21%; left: 50%; width: 94%;
+  }
+}
 /* On direct entry the announcement and the world health panel appear together. */
 body:has(#wb-hud) #announce { top: auto; bottom: 24%; font-size: var(--fs-xl); }
 .wb-bar { position: relative; height: 10px; border-radius: 5px; background: rgba(40, 26, 20, .35); overflow: hidden; }

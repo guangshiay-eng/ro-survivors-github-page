@@ -1,4 +1,50 @@
 {
+  "2.11.0": {
+    "en": [
+      "[New] Talk to the PK Arena Manager at Prontera South Gate to fight solo or in a party of 2–3. Public rooms open daily from 20:30 to 23:00 (Taiwan time). To battle friends at any time, enter the same room code, regardless of Gearscore.",
+      "[New] Phreeoni has arrived in the Sograt Desert as a dungeon boss.",
+      "[New] Sign in with a registered account to ask the AI librarian in the Traditional Chinese Wiki about monster drops. You can use monster nicknames and ask follow-up questions. Each account can ask up to 15 questions a day.",
+      "[Improvement] Updated the effects of 105 skills, including Storm Gust, Lord of Vermilion and Sonic Blow. Damage, range and hit timing are unchanged.",
+      "[Improvement] More efficient pathfinding and rendering help battles run smoothly when the screen fills with monsters.",
+      "[Improvement] Past updates now come in Traditional Chinese, English, Spanish, Brazilian Portuguese and Japanese. We also translated missing text for large expeditions and party messages.",
+      "[Fix] On unstable connections, the game could mistake a resubmitted save for progress from another device and ask you to return to the title screen mid-battle. This has been fixed.",
+      "[New] When you defeat an MVP, “MVP” flashes above your character with fireworks and a victory sound.",
+      "[Improvement] The Traditional Chinese version now uses consistent terms for regular monsters, elites, minibosses and MVPs. On skills and cards, “boss” covers minibosses and MVPs."
+    ],
+    "es": [
+      "[Nuevo] Habla con el Encargado de la Arena PK en la Puerta Sur de Prontera para luchar a solas o en grupos de 2 o 3. Las salas públicas abren a diario de 20:30 a 23:00 (hora de Taiwán). Con el mismo código de sala puedes luchar con amigos a cualquier hora, sin límite de GS.",
+      "[Nuevo] Phreeoni llega al Desierto de Sograt como jefe de mazmorra.",
+      "[Nuevo] Inicia sesión con una cuenta registrada y pregunta al bibliotecario con IA de la Wiki en chino tradicional qué botín suelta cada monstruo. Puedes usar apodos de monstruos y hacer preguntas de seguimiento. Cada cuenta puede hacer hasta 15 preguntas al día.",
+      "[Mejora] Actualizamos los efectos de 105 habilidades, entre ellas Storm Gust, Lord of Vermilion y Sonic Blow. El daño, el alcance y el momento del impacto siguen igual.",
+      "[Mejora] Se redujeron los cálculos necesarios para trazar las rutas de los monstruos y dibujar los combates, lo que mejora la fluidez cuando hay muchos monstruos en pantalla.",
+      "[Mejora] Las notas de todas las versiones ya están en chino tradicional, inglés, español, portugués de Brasil y japonés. Completamos las traducciones de grandes expediciones y mensajes de grupo.",
+      "[Arreglo] Con mala conexión, el juego ya no confunde el reenvío de tu partida con el progreso de otro dispositivo ni te pide volver al inicio en pleno combate.",
+      "[Nuevo] Al derrotar a un MVP, verás las letras MVP y fuegos artificiales sobre tu personaje y oirás un sonido de victoria.",
+      "[Mejora] En chino tradicional se unificaron las categorías de monstruos normales, élites, minijefes y MVP. En habilidades y cartas, «jefe» incluye a minijefes y MVP."
+    ],
+    "pt-BR": [
+      "[Novo] Fale com o Gerente da Arena PK no Portão Sul de Prontera para lutar a sós ou em grupos de 2 ou 3. As salas públicas abrem todo dia das 20:30 às 23:00 (horário de Taiwan). Com o mesmo código de sala, amigos podem se enfrentar a qualquer hora, sem limite de GS.",
+      "[Novo] Phreeoni chegou ao Deserto de Sograt como chefe de masmorra.",
+      "[Novo] Entre com uma conta cadastrada para perguntar ao bibliotecário com IA da Wiki em chinês tradicional quais itens cada monstro deixa cair. Você pode usar apelidos de monstros e continuar a conversa. Cada conta pode fazer até 15 perguntas por dia.",
+      "[Melhoria] Atualizamos os efeitos de 105 habilidades, como Nevasca, Ira de Thor e Lâminas Destruidoras. O dano, o alcance e o momento do impacto continuam iguais.",
+      "[Melhoria] O jogo faz menos cálculos para definir as rotas dos monstros e desenhar as batalhas. Isso ajuda a manter o combate fluido mesmo com muitos monstros na tela.",
+      "[Melhoria] Todas as notas de atualização estão em chinês tradicional, inglês, espanhol, português do Brasil e japonês. Completamos as traduções de grandes expedições e mensagens de grupo.",
+      "[Correção] Com a conexão instável, o jogo já não confunde o reenvio do save com o progresso de outro dispositivo nem pede para voltar ao início em plena batalha.",
+      "[Novo] Ao derrotar um MVP, você verá as letras MVP e fogos de artifício acima do seu personagem e ouvirá um som de vitória.",
+      "[Melhoria] Padronizamos os termos para monstros comuns, elites, minichefes e MVPs em chinês tradicional. Nas habilidades e cartas, “chefe” inclui minichefes e MVPs."
+    ],
+    "ja": [
+      "[新規] プロンテラ南門の「PKアリーナ管理人」に話しかけると、ソロまたは2～3人のパーティーで参戦できます。公開ルームは毎日20:30～23:00（台湾時間）に開放されます。友達と同じルーム番号を入力すれば、戦力に関係なくいつでも対戦できます。",
+      "[新規] ソグラト砂漠にダンジョンボスのフリオニが登場しました。",
+      "[新規] 登録アカウントでログインすると、繁体字中国語版のWikiでAI司書にモンスターの通称を使ってドロップ品を尋ねたり、続けて質問したりできます。アカウントごとに毎日15問まで質問できます。",
+      "[改善] ストームガスト、ロードオブヴァーミリオン、ソニックブローなど、105種類のスキルのエフェクトを更新しました。ダメージ、範囲、命中のタイミングに変更はありません。",
+      "[改善] モンスターの経路探索と戦闘画面の描画にかかる負荷を軽減しました。モンスターが多い場面でも動きがより滑らかになります。",
+      "[改善] 過去の更新情報をすべて繁体字中国語、英語、スペイン語、ブラジルポルトガル語、日本語で読めるようになりました。大型遠征とパーティーメッセージの未翻訳部分も翻訳しました。",
+      "[修正] 通信が不安定なときに、再送したセーブデータを別の端末の進行状況と誤認し、戦闘中にタイトル画面に戻るよう促すメッセージが表示される問題を修正しました。",
+      "[新規] MVPを倒すとキャラクターの頭上にMVPの文字と花火が現れ、勝利の効果音が鳴ります。",
+      "[改善] 繁体字中国語版のモンスター表記を「通常モンスター」「エリート」「中ボス」「MVP」に統一しました。スキルやカードの説明にある「ボス」には中ボスとMVPの両方が含まれます。"
+    ]
+  },
   "2.10.0": {
     "en": [
       "[New] Turtle Island (T4, Lv. 84–90): defeat the Pharaoh in Sphinx Dungeon B5 and reach GS 690 to face the Turtle General solo or with a party.",
