@@ -5,7 +5,7 @@
 // their position, so skills find and aim at them like at any monster.
 import { uiText } from "../../standalone-ui-text.js";
 import {
-  PK_PROTOCOL, PK_PICKS, PK_SEND_MS, PK_COMBAT_MS, PK_MAX_ACTIONS, PK_CELL, PK_HALL,
+  PK_PROTOCOL, PK_PICKS, PK_SEND_MS, PK_COMBAT_MS, PK_MAX_ACTIONS, PK_CELL, PK_HALL, PK_SPAWNS,
   PK_IN, PK_DOWN, PK_SAFE, PK_HELD, PK_AWAY, PK_HIT, PK_MISS, PK_HEAL, PK_REVIVE, pkNid,
 } from "./protocol.js";
 import { arenaName } from "../../standalone-world-boss-arena.js";
@@ -60,6 +60,9 @@ export function mountArena({ game: g, native, server, code = null, ticket = null
 
   // --- The battle of this one game: no monsters, loot, levels or own HP rules.
   g.bounds = { ...PK_HALL };
+  // The engine starts in the middle of the map, which is the city outside. The service says
+  // where to stand only after the skills are chosen, so wait in the middle of the hall.
+  move(...PK_SPAWNS.at(-1));
   const floor = drawFloor(g.walk);
   g.pvp = {};
   Object.assign(g.script, { bosses: [], rare: undefined });
