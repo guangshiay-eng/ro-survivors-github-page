@@ -1,7 +1,43 @@
 {
   "date": "2026-12-26",
-  "updatedAt": "2026-12-26T04:44:12.660339+08:00",
+  "updatedAt": "2026-12-26T09:05:15.319992+08:00",
   "articles": [
+    {
+      "title": "主管、員工認知兩樣情 研究揭多數Z世代批AI反增工作難度",
+      "category": "財經",
+      "publishedAt": "2026-12-26T08:44:15+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612260010.aspx"
+    },
+    {
+      "title": "18縣市低溫特報 吳德榮：27至28日清晨探6度以下",
+      "category": "生活",
+      "publishedAt": "2026-12-26T08:35:13+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612260009.aspx"
+    },
+    {
+      "title": "寒流來襲 宜蘭太平山飄冰霰成銀白世界[影]",
+      "category": "生活",
+      "publishedAt": "2026-12-26T07:53:10+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612260008.aspx"
+    },
+    {
+      "title": "俄烏48小時耶誕節停火落幕 和平談判仍陷僵局",
+      "category": "國際",
+      "publishedAt": "2026-12-26T06:27:04+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612260007.aspx"
+    },
+    {
+      "title": "溫班亞馬狂轟41分 馬刺耶誕大戰93比91險勝尼克",
+      "category": "運動",
+      "publishedAt": "2026-12-26T05:34:01+08:00",
+      "url": "https://www.cna.com.tw/news/aspt/202612260006.aspx"
+    },
+    {
+      "title": "民主剛果首都金夏沙暴雨成災 至少115人死亡、12人失蹤",
+      "category": "國際",
+      "publishedAt": "2026-12-26T04:46:59+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612260005.aspx"
+    },
     {
       "title": "科威特指控無人機攻擊來自伊拉克境內 警告危險升級",
       "category": "國際",
