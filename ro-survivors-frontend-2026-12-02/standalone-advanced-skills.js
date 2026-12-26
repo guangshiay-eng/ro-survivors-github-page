@@ -110,9 +110,9 @@ const skills = {
     range: 395, radius: 126, damage: 59, cooldown: 7.5, color: 0xcc9cf7, sound: "ef_soulstrike",
     cast({ point, area, random, visualOnly }) {
       const roll = visualOnly ? 0 : random();
-      if (roll < 1 / 3) area(point, () => 1.35);
-      else if (roll < 2 / 3) area(point, () => 0.9, { slow: 2 });
-      else area(point, () => 0.9, { knock: 170 });
+      if (roll < 1 / 3) area(point, () => 1.35, {}, true, roll);
+      else if (roll < 2 / 3) area(point, () => 0.9, { slow: 2 }, true, roll);
+      else area(point, () => 0.9, { knock: 170 }, true, roll);
     },
   },
   high_priest: {
@@ -251,7 +251,7 @@ const additionalSkills = [
   },
   {
     id: "advanced_freezing_trap", source: "HT_FREEZINGTRAP", icon: "ht_freezingtrap", name: "Freezing Trap",
-    description: ["A freezing trap pulses twice. It freezes regular enemies for 1 second and slows enemies for 1.2 seconds.", "冰凍陷阱爆發兩次，凍結一般敵人 1 秒，並使敵人移速降低 50%，持續 1.2 秒。"],
+    description: ["A freezing trap pulses twice. It freezes regular enemies for 1 second and slows enemies by 50% for 1.2 seconds.", "冰凍陷阱爆發兩次，凍結一般敵人 1 秒，並使敵人移速降低 50%，持續 1.2 秒。"],
     type: "zone", tags: ["physical", "ground", "area", "persistent", "water"], ground: true,
     range: 400, radius: 115, damage: 31, cooldown: 10,
     color: 0xb3e0f7, sound: "water_spray",
@@ -675,7 +675,7 @@ const skillsPtBR = {
   SN_FALCONASSAULT: ["Assalto do Falcão", "O falcão atinge o alvo 5 vezes."],
   SN_WINDWALK: ["Caminho do Vento", "Por 8 segundos, ganhe 15% de velocidade de movimento e 10% de chance de esquiva."],
   HT_ANKLESNARE: ["Armadilha Escorregadia", "Coloca uma armadilha sob o alvo. Atordoa inimigos comuns por 1 s e reduz a velocidade deles em 50% por 1,8 s."],
-  HT_FREEZINGTRAP: ["Armadilha Congelante", "Emite 2 pulsos que congelam inimigos comuns por 1 s e reduzem a velocidade dos inimigos por 1,2 s."],
+  HT_FREEZINGTRAP: ["Armadilha Congelante", "Emite 2 pulsos que congelam inimigos comuns por 1 s e reduzem a velocidade dos inimigos em 50% por 1,2 s."],
   SN_SHARPSHOOTING: ["Tiro Preciso", "Dispara uma flecha que perfura todos os inimigos em linha reta, com 15 pontos percentuais extras de chance de crítico."],
   SN_SIGHT: ["Visão Real", "Por 7 segundos, ganhe 10 pontos percentuais de chance de crítico e 15% de dano crítico."],
   CG_MARIONETTE: ["Controle de Marionete", "Atordoa um alvo comum por 1,1 s. Atinge a posição dele 2 vezes com intervalo de 0,65 s, causando dano aos inimigos próximos."],
@@ -803,7 +803,7 @@ export function registerAdvancedTalents(registry, jobs, text) {
               `${ward ? "Duration" : skill.healing ? "Healing power" : "Damage"} +${bonus}% and cooldown haste +${3 * rank} for ${skillName}.`,
               `「${skillName}」${ward ? "持續時間" : skill.healing ? "治療威力" : "傷害"} +${bonus}%，冷卻加速 +${3 * rank}。`,
               `${skillName} · ${ward ? "Duração" : skill.healing ? "Poder de cura" : "Dano"} +${bonus}% e aceleração de recarga +${3 * rank}.`,
-            );
+             `${ward ? "Duración" : skill.healing ? "Curación" : "Daño"} +${bonus}% y celeridad +${3 * rank} para ${skillName}.`, `「${skillName}」の${ward ? "持続時間" : skill.healing ? "回復力" : "ダメージ"}+${bonus}%、クールタイム加速+${3 * rank}。`);
           },
         };
       }
@@ -834,7 +834,7 @@ function nearestVisible(game, range, bossFirst = false) {
   return nearest;
 }
 
-export function registerAdvancedSkills(registry, Weapon, { text, ring, decal, sound, random }) {
+export function registerAdvancedSkills(registry, Weapon, { text, ring, decal, sound, random, animation }) {
   class AdvancedWeapon extends Weapon {
     constructor(skill) {
       super(skill.id);
@@ -911,7 +911,8 @@ export function registerAdvancedSkills(registry, Weapon, { text, ring, decal, so
       game.player.cast();
       sound(skill.sound);
 
-      const show = (at, size) => {
+      const show = (at, size, roll) => {
+        if (animation?.(game, this.id, at, size, undefined, roll)) return;
         if (game.fxRoom()) ring(game, at, size, skill.color, 340);
       };
       const duration = (skill.duration ?? 0) * (1 + mod.duration);
@@ -980,8 +981,8 @@ export function registerAdvancedSkills(registry, Weapon, { text, ring, decal, so
           });
         }
       };
-      const area = (at, ratio, status = {}, flash = true) => {
-        if (flash) show(at, radius);
+      const area = (at, ratio, status = {}, flash = true, roll) => {
+        if (flash) show(at, radius, roll);
         if (visualOnly) return;
         for (const target of game.enemiesInRadius(at.x, at.y, radius)) {
           hit(target, ratio(target), typeof status === "function" ? status(target) : status, at);
@@ -989,7 +990,9 @@ export function registerAdvancedSkills(registry, Weapon, { text, ring, decal, so
       };
       const field = (at, count, spacing, ratio, status = {}, delay = 0) => {
         const duration = (count - 1) * spacing + delay + 0.35;
-        decal(game, { kind: "circle", ...at, r: radius }, skill.color, duration);
+        if (!animation?.(game, this.id, at, radius, duration * 1000)) {
+          decal(game, { kind: "circle", ...at, r: radius }, skill.color, duration);
+        }
         const ratioFor = typeof ratio === "function" ? ratio : () => ratio;
         if (!visualOnly) repeat(count, spacing, () => area(at, ratioFor, status, false), delay);
       };
@@ -1037,11 +1040,11 @@ export function registerAdvancedSkills(registry, Weapon, { text, ring, decal, so
           };
           facts.push(text(...elements[skill.tags.at(-1)]));
           const damage = Math.round(skill.damage * advancedDamageScale(skill.id) * 10) / 10;
-          facts.push(text(`Base hit damage ${damage}`, `單次基礎傷害 ${damage}`, `Dano base por golpe: ${damage}`));
+          facts.push(text(`Base hit damage ${damage}`, `單次基礎傷害 ${damage}`, `Dano base por golpe: ${damage}`, `Daño base por golpe ${damage}`, `1回の基本ダメージ ${damage}`));
         }
-        facts.push(text(`Base cooldown ${skill.cooldown} s`, `基礎冷卻 ${skill.cooldown} 秒`, `Recarga base: ${skill.cooldown} s`));
+        facts.push(text(`Base cooldown ${skill.cooldown} s`, `基礎冷卻 ${skill.cooldown} 秒`, `Recarga base: ${skill.cooldown} s`, `Enfriamiento base ${skill.cooldown} s`, `基本クールタイム ${skill.cooldown}秒`));
         facts.push(skill.castTime
-          ? text(`Base cast time ${skill.castTime} s`, `基礎詠唱 ${skill.castTime} 秒`, `Conjuração base: ${skill.castTime} s`)
+          ? text(`Base cast time ${skill.castTime} s`, `基礎詠唱 ${skill.castTime} 秒`, `Conjuração base: ${skill.castTime} s`, `Conjuro base ${skill.castTime} s`, `基本詠唱時間 ${skill.castTime}秒`)
           : text("Instant cast", "瞬發", "Conjuração instantânea"));
         return facts.join(" · ");
       },
