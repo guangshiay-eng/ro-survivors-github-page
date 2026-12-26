@@ -67,7 +67,7 @@ test("phases, quake board and the walk out of every warning follow the design", 
   const board = quakeBoard(0, 0);
   assert.deepEqual(board.map(wave => wave.length), [5, 4]);
   assert.equal(new Set(board.flat().map(spot => [spot.x ?? spot[0], spot.y ?? spot[1]].join())).size, 9);
-  assert.deepEqual([PHREEONI.stone.warning, PHREEONI.stone.secs, PHREEONI.swallow.damage], [4, 6, 8]);
+  assert.deepEqual([PHREEONI.stone.warning, PHREEONI.stone.secs, PHREEONI.swallow.damage, PHREEONI.tongue.reach], [4, 6, 8, 550]);
   assert.deepEqual([PHREEONI.whirl.warning, PHREEONI.whirl.secs, PHREEONI.whirl.damage, PHREEONI.whirl.dizzy], [1, 6, 1.7, 2]);
   assert.ok(PHREEONI.swallow.pull < 1, "walking away always wins against the draught");
   // The fan holds his whole body, and the bonus follows it.

@@ -190,13 +190,10 @@ try {
       let sum = 0; for (let i = 0; i < 300; i++) { const hp = boss.hp; w.damageEnemy(boss, 100, { src: "test" }); sum += hp - boss.hp; boss.hp = hp; } step(4.5); return sum; };
     const front = mouth(false), back = mouth(true); out.mouth = +(front / back).toFixed(2);
     if (Math.abs(out.mouth - 1.5) > .12) fail("mouth", { front, back });
-    // A tenth of his HP chokes him: no bite, stunned four seconds.
-    ready(120, .6); at = cast("Gran bocado"); step(1); boss.hp -= boss.maxHp * .09; step(.2);
-    if (!boss.swallow) fail("choked too soon", {});
-    boss.hp -= boss.maxHp * .011; step(.1);
-    if (boss.swallow || !(boss.stunUntil - w.time > 3.7)) fail("no choke", { stun: boss.stunUntil - w.time });
-    step(3.5); if (hits.length) fail("bitten after the choke", hits);
-    out.choke = true;
+    // However hard he is hit, he bites as long as his bar holds.
+    ready(120, .6); cast("Gran bocado"); step(1); boss.hp -= boss.maxHp * .5; step(3.4);
+    if (hits.length !== 1 || boss.stunUntil > w.time) fail("damage stopped the bite", { hits, stun: boss.stunUntil - w.time });
+    out.unbroken = true;
     // An empty bar in the middle of it: he goes under and nothing bites.
     ready(120, .6); cast("Gran bocado"); step(1); boss.hiddenUntil = w.time + 2; step(.1);
     if (boss.swallow) fail("swallowing under the sand", {});
