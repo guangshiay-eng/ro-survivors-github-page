@@ -1,150 +1,36 @@
 {
-  "date": "2026-12-26",
-  "updatedAt": "2026-12-26T20:53:36.609738+08:00",
+  "date": "2026-12-27",
+  "updatedAt": "2026-12-27T04:42:32.655162+08:00",
   "articles": [
     {
-      "title": "捷克百年吹製玻璃耶誕飾品 工藝繁複經7雙手才完成",
+      "title": "南蘇丹軍用直升機墜毀 機上15人全數罹難",
       "category": "國際",
-      "publishedAt": "2026-12-26T20:26:41+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612260158.aspx"
+      "publishedAt": "2026-12-27T03:33:51+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612270006.aspx"
     },
     {
-      "title": "印度克什米爾地區雪崩落石釀災 至少7死多人受傷",
+      "title": "真主黨黎巴嫩首都機場外抗議 堆沙堤阻礙旅客進出",
       "category": "國際",
-      "publishedAt": "2026-12-26T20:13:38+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612260157.aspx"
+      "publishedAt": "2026-12-27T02:48:48+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612270005.aspx"
     },
     {
-      "title": "捷克學者：半導體為台捷關係支柱 看好技術人才合作",
+      "title": "基輔數千棟公寓斷暖 澤倫斯基示警俄軍跨年前恐大規模攻擊",
       "category": "國際",
-      "publishedAt": "2026-12-26T20:13:36+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612260156.aspx"
+      "publishedAt": "2026-12-27T02:25:45+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612270004.aspx"
     },
     {
-      "title": "台灣好行遊覽車交通事故 司機送醫不治8乘客輕傷",
-      "category": "社會",
-      "publishedAt": "2026-12-26T19:54:32+08:00",
-      "url": "https://www.cna.com.tw/news/asoc/202612260154.aspx"
-    },
-    {
-      "title": "北海道暴雪交通癱瘓 新千歲機場管制抵達航班數量",
+      "title": "川普考慮對古巴動武 美媒：美軍10多架空中加油機抵佛羅里達州",
       "category": "國際",
-      "publishedAt": "2026-12-26T19:53:30+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612260153.aspx"
+      "publishedAt": "2026-12-27T01:55:43+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612270003.aspx"
     },
     {
-      "title": "馬來西亞移民通關系統一度故障 數萬旅客排長龍",
+      "title": "奈及利亞耶誕節食物發放再傳踩踏 至少20名婦女喪生",
       "category": "國際",
-      "publishedAt": "2026-12-26T19:53:26+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612260151.aspx"
-    },
-    {
-      "title": "賴瑞隆視察捷運黃線Y8站 要求兼顧工安與公共安全",
-      "category": "地方",
-      "publishedAt": "2026-12-26T19:43:23+08:00",
-      "url": "https://www.cna.com.tw/news/aloc/202612260150.aspx"
-    },
-    {
-      "title": "國防部精進中共軍事部署預警 研議AI輔助情資分析",
-      "category": "政治",
-      "publishedAt": "2026-12-26T19:40:21+08:00",
-      "url": "https://www.cna.com.tw/news/aipl/202612260149.aspx"
-    },
-    {
-      "title": "竹縣司馬庫斯道路坍方初步搶通 鄭朝方擬赴部落視察",
-      "category": "地方",
-      "publishedAt": "2026-12-26T19:31:19+08:00",
-      "url": "https://www.cna.com.tw/news/aloc/202612260148.aspx"
-    },
-    {
-      "title": "潘孟安盼全民飛手時代來臨 深化無人機非紅供應鏈",
-      "category": "政治",
-      "publishedAt": "2026-12-26T19:28:17+08:00",
-      "url": "https://www.cna.com.tw/news/aipl/202612260147.aspx"
-    },
-    {
-      "title": "李四川出席慈濟歲末祝福 肯定弱勢關懷與救災",
-      "category": "地方",
-      "publishedAt": "2026-12-26T19:28:15+08:00",
-      "url": "https://www.cna.com.tw/news/aloc/202612260146.aspx"
-    },
-    {
-      "title": "藍委籲回應人民期待 反廢死應列總統參選人首要政見",
-      "category": "政治",
-      "publishedAt": "2026-12-26T19:16:10+08:00",
-      "url": "https://www.cna.com.tw/news/aipl/202612260144.aspx"
-    },
-    {
-      "title": "屏東國際移民節登場 13國35組攤商展異國風情",
-      "category": "地方",
-      "publishedAt": "2026-12-26T19:15:08+08:00",
-      "url": "https://www.cna.com.tw/news/aloc/202612260143.aspx"
-    },
-    {
-      "title": "新加坡醫療機構遭AI網攻 專家籲加快跨體系聯防",
-      "category": "國際",
-      "publishedAt": "2026-12-26T19:14:06+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612260142.aspx"
-    },
-    {
-      "title": "倉頡輸入法發明人朱邦復辭世 享壽89歲",
-      "category": "財經",
-      "publishedAt": "2026-12-26T19:11:02+08:00",
-      "url": "https://www.cna.com.tw/news/ait/202612260140.aspx"
-    },
-    {
-      "title": "紐西蘭南島野火燒毀19棟民宅 耶誕節數百人撤離",
-      "category": "國際",
-      "publishedAt": "2026-12-26T19:08:00+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612260139.aspx"
-    },
-    {
-      "title": "彰化田中某餐廳老闆、員工跌落魚池溺斃",
-      "category": "社會",
-      "publishedAt": "2026-12-26T18:57:58+08:00",
-      "url": "https://www.cna.com.tw/news/asoc/202612260138.aspx"
-    },
-    {
-      "title": "日本市長救援棄貓意外收編 一人一貓甜蜜過耶誕",
-      "category": "國際",
-      "publishedAt": "2026-12-26T18:53:55+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612260137.aspx"
-    },
-    {
-      "title": "民主剛果伊波拉疫情逾7000死 致死率超過50%",
-      "category": "國際",
-      "publishedAt": "2026-12-26T18:50:53+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612260136.aspx"
-    },
-    {
-      "title": "台日高中棒球賽神奈川聯隊有阿部慎之助 脇山魁音阻殺穀保快腿",
-      "category": "運動",
-      "publishedAt": "2026-12-26T18:49:51+08:00",
-      "url": "https://www.cna.com.tw/news/aspt/202612260135.aspx"
-    },
-    {
-      "title": "行憲紀念日連假第2天國道30件事故 收假日估11路段易壅塞",
-      "category": "生活",
-      "publishedAt": "2026-12-26T18:40:49+08:00",
-      "url": "https://www.cna.com.tw/news/ahel/202612260134.aspx"
-    },
-    {
-      "title": "秘魯東南部豪雨釀土石流災情 死亡數增至73人",
-      "category": "國際",
-      "publishedAt": "2026-12-26T18:38:47+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612260133.aspx"
-    },
-    {
-      "title": "中市議員涉賄選 中檢起訴書指拜票塞錢選民褲袋",
-      "category": "地方",
-      "publishedAt": "2026-12-26T18:35:45+08:00",
-      "url": "https://www.cna.com.tw/news/aloc/202612260132.aspx"
-    },
-    {
-      "title": "長榮飛仙台航班台籍旅客疑偷拍空服員 降落後遭航警帶離",
-      "category": "生活",
-      "publishedAt": "2026-12-26T18:33:42+08:00",
-      "url": "https://www.cna.com.tw/news/ahel/202612260131.aspx"
+      "publishedAt": "2026-12-27T00:58:40+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612270002.aspx"
     }
   ]
 }
