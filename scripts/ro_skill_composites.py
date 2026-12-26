@@ -7,6 +7,7 @@ All coordinates below are sprite pixels around the existing STR origin.
 from math import cos, sin, tau
 
 from ro_client_assets import read_actions, read_sprite
+from ro_skill_layers import build_skill_layers
 
 ROOT = "data/texture/effect/"
 WHITE = 0xffffff
@@ -51,6 +52,13 @@ def build_composites(client, cache, texture, store_image, convert):
         if file.startswith("item/"):
             path = "data/texture/유저인터페이스/" + file
             return cache.get(path) or store_image(client.image(path, transparent=True), path, cache)
+        if file.startswith("model/"):
+            return cache[file]
+        # These sprites are also used as additive STR light maps. Keep the
+        # original indexed colours in the existing standalone sprite layers.
+        if file in ("melody_a.bmp", "melody_b.bmp", "cross1.bmp"):
+            key = "indexed/" + file
+            return cache.get(key) or store_image(client.image(ROOT + file, transparent=True), key, cache)
         path = ROOT + file
         if path in cache:
             return cache[path]
@@ -81,7 +89,8 @@ def build_composites(client, cache, texture, store_image, convert):
                 k["xy"] = [round(v*scale, 4) for v in k["xy"]]
             layers.append(item)
 
-    def act(name, scale=1, x=0, y=0, duration=None, delay=0, action=0, add=False):
+    def act(name, scale=1, x=0, y=0, duration=None, delay=0, action=0, add=False,
+            rise=0, opacity=255):
         path = "data/sprite/이팩트/" + name
         if name not in sprites:
             sprites[name] = (read_sprite(client.read(path+".spr"), True),
@@ -106,8 +115,8 @@ def build_composites(client, cache, texture, store_image, convert):
                 r, g, b, alpha = p["color"]
                 w = image.width*scale*p["sx"]*(-1 if p["mirror"] else 1)
                 h = image.height*scale*p["sy"]
-                keys.append(key(f, x+scale*p["x"], y+scale*p["y"], round(w, 3), round(h, 3),
-                                alpha, p["angle"], tint=(r << 16)+(g << 8)+b, add=add, index=tex.index(file)))
+                keys.append(key(f, x+scale*p["x"], y+scale*p["y"]-(rise*i/len(frames) if rise else 0), round(w, 3), round(h, 3),
+                                round(alpha*opacity/255), p["angle"], tint=(r << 16)+(g << 8)+b, add=add, index=tex.index(file)))
             if tex:
                 # Hold each exact ACT pose, including invisible frames.
                 held = []
@@ -161,11 +170,6 @@ def build_composites(client, cache, texture, store_image, convert):
     flash("blast.bmp", 138, 138, life=32)
     finish("magnum")
 
-    wave(54, GOLD, 42)
-    seal("endure.tga", 70)
-    sparks(8, 46, GOLD, rise=True, y=0)
-    finish("endure")
-
     # Ghost / holy magic. Retain the original sprite explosion for Napalm.
     flash("구체14.bmp", 70, tint=SPIRIT)
     flash("pokjuk_a.bmp", 92, tint=ICE)
@@ -178,24 +182,11 @@ def build_composites(client, cache, texture, store_image, convert):
     sparks(14, 48, MINT, y=-8, rise=True, size=26)
     flash("glow04.bmp", 110, 168, y=-53, alpha=135, life=61)
     finish("heal")
-    layer("light.bmp", (0, 0, -292, 20, 280, 0), (6, 0, -135, 55, 390, 252),
-          (29, 0, -90, 22, 330, 0), tint=GOLD)
-    flash("cross_old.bmp", 61, 88, y=-46, start=4, life=38)
-    part("holyhit", .65, delay=6)
-    finish("holy_light")
     for file, size, opacity in [("thunder_center.bmp", 36, 255), ("glow11.bmp", 65, 170)]:
         layer(file, (0, 0, 0, size, size, opacity), (12, 0, 0, size*1.22, size*1.22, opacity*.8),
               (24, 0, 0, size, size, opacity), tint=ICE)
     layer("pika02.bmp", (0, 0, 0, 42, 42), (24, 0, 0, 42, 42, 235, 90))
     finish("ruwach")
-    layer("magic_target.tga", (0, 0, 0, 194, 194, 180), (120, 0, 0, 194, 194, 180, 90), tint=GOLD)
-    for i in range(4):
-        x, y = round(70*cos(i*tau/4)), round(70*sin(i*tau/4))
-        layer("cross1.bmp", (0, x, y, 32, 32, 160), (60, x, y, 38, 38, 245), (120, x, y, 32, 32, 160))
-    wave(100, GOLD, 60, 0, flat=1)
-    wave(100, GOLD, 60, 0, 60, flat=1)
-    finish("signum_crucis")
-
     # Directional skills face right. The renderer applies the actual shot or
     # cone direction, projecting the travelling arrows independently of hits.
     for skill, tint, width in [("double_strafe", GOLD, 68), ("arrow_shower", WHITE, 56),
@@ -231,24 +222,8 @@ def build_composites(client, cache, texture, store_image, convert):
 
     # Shield, cross and wizard effects
     layer("shield_boomerang.bmp", (0, 0, 0, 56, 56), (14, 0, 0, 56, 56), add=False)
-    layer("ring_b.bmp", (0, 0, 0, 48, 48, 160), (14, 0, 0, 68, 68, 0), tint=GOLD)
     finish("shield_flight")
-    flash("spark.bmp", 90)
-    flash("ring_b.bmp", 68, tint=GOLD)
-    finish("shield_boomerang")
-    part("defense", .63)
-    flash("lens_w.bmp", 34, 120, y=-38, tint=GOLD)
-    finish("auto_guard")
-    act("shield", 1.2, y=-21)
-    wave(54, ICE, life=47)
-    finish("reflect_shield")
-    for i in range(4):
-        for step in (1, 2):
-            x, y = round(cos(i*tau/4)*step*53), round(sin(i*tau/4)*step*26)
-            flash("cross1.bmp", 55, 72, x, y-23, GOLD, step*6, 48)
-            bolt(GOLD, 140, step*6, x, y-27)
-    part("cross", .52)
-    finish("grand_cross")
+
     files = [f"thunder_ball_{i:04}.bmp" for i in range(1, 7)]
     layer(files, (0, 0, 0, 66, 66), (12, 0, 0, 66, 66, 255, 60), step=2)
     layer("lightningorb.bmp", (0, 0, 0, 31, 31), (12, 0, 0, 31, 31, 255, -90), add=False)
@@ -257,23 +232,6 @@ def build_composites(client, cache, texture, store_image, convert):
         flash(file, 116, 95, start=i*3, angle=122*i, life=16)
     flash("thunder_center.bmp", 75)
     finish("jupitel_thunder")
-    for skill, count, start in [("earth_spike", 1, 7), ("heavens_drive", 3, 0)]:
-        part("earthhit", .68, delay=start)
-        flash("dust_blast.bmp", 106, 45, y=-6, start=start)
-        layer("crystallization/cry_stone_01.tga", (start, 0, 0, 40, 14, 25),
-              (start+5, 0, -4, 109, 49), (start+27, 0, -4, 115, 49, 0), add=False)
-        for i in range(count):
-            x = 0 if not i else (-29 if i == 1 else 29)
-            t = start+i*2
-            layer(f"acidified_zone_ground/acidified_zone_ground_a_start/aci_stone_0{2+i}.tga",
-                  (t, x, 0, 37, 0), (t+5, x, -40, 89, 135, 255, x*.4),
-                  (t+13, x, -37, 81, 128, 248, x*.4), (t+22, x, 0, 46, 18, 0, x*.4), add=False)
-            layer("new_earthgrave/new_earthgrave/ear_spear_1.bmp", (t, x, 0, 24, 2),
-                  (t+5, x, -59, 54, 125, 255, x*.35), (t+16, x, -51, 48, 106, 244, x*.35),
-                  (t+23, x, 0, 25, 0, 0, x*.35), tint=GOLD)
-        finish(skill)
-    act("어스퀘이크", .72, duration=42)
-    finish("quake_ground")
     wave(120, ICE, 33, file="freezing_circle.bmp")
     for i in range(10):
         x, y = round(cos(i*tau/10)*94), round(sin(i*tau/10)*44)
@@ -344,24 +302,10 @@ def build_composites(client, cache, texture, store_image, convert):
     flash("구체12.bmp", 88)
     sparks(6, 40, ICE)
     finish("finger_offensive")
-    part("연환", .62)
-    part("yunta_4", .7)
-    finish("chain_combo")
     act("침투경_", .82, y=-20)
     part("yunta_5", .95)
     wave(88, GOLD)
     finish("combo_finish")
-    flash("blast.bmp", 193, 160, life=39)
-    wave(141, GOLD, 31, y=-21, flat=.73, file="explosive.tga")
-    part("hit", .9)
-    for i in range(6):
-        x, t = (i-2.5)*34, i*3
-        for offset in (11, 1):
-            layer(f"asura{offset+i}.tga", (t, x, -115, 77, 77, 0),
-                  (t+6, x, -89, 49, 49, 255), (48, x, -89, 49, 49, 255),
-                  (69, x, -100, 43, 43, 0), add=offset == 1)
-    finish("asura_strike")
-
     for i in range(5):
         x, t = 15+i*18, i*2
         layer("e9_dagger.tga", (t, x, 2, 6, 6, 0, -33), (t+5, x, -10, 39, 39, 255, -34),
@@ -373,11 +317,7 @@ def build_composites(client, cache, texture, store_image, convert):
     flash("poison_smoke.bmp", 89, 115, y=-41, life=53, alpha=191)
     finish("enchant_poison")
     layer("item/베넘나이프.bmp", (0, 0, 0, 30, 30, 255, 45), (12, 0, 0, 30, 30, 255, 45), add=False)
-    layer("poison_smoke.bmp", (0, -10, 0, 19, 12, 213), (12, -25, 0, 46, 19, 0))
     finish("knife_flight")
-    part("poison", .65)
-    flash("poison_pupu.bmp", 90)
-    finish("venom_knife")
     act("그림자베기", 1, y=-21)
     flash("slash_b_.bmp", 118, 29, tint=SPIRIT, angle=-30)
     finish("back_stab")
@@ -399,10 +339,7 @@ def build_composites(client, cache, texture, store_image, convert):
     sparks(9, 69, 0xb8ff6d, file="pok3.tga", size=23)
     wave(52, MINT)
     finish("acid_terror")
-    for x, y in ((-46, 9), (43, 7), (0, -14)):
-        act("데몬스트레이션", .62, x=x, y=y)
-    layer("firering.tga", (0, 0, 0, 195, 90, 196), (15, 0, 0, 204, 95, 224),
-          (30, 0, 0, 195, 90, 196))
+    act("데몬스트레이션", 1.2)
     finish("demonstration")
     part("하얀포션", .94)
     sparks(9, 41, MINT, y=0, rise=True)
@@ -460,17 +397,11 @@ def build_composites(client, cache, texture, store_image, convert):
         sparks(8, 39, tint, y=-8, rise=True, size=17)
         finish(name)
 
-    layer("spiderweb.tga", (0, 0, 0, 30, 30, 74), (10, 0, 0, 198, 198, 255),
-          (57, 0, 0, 198, 198, 242), (119, 0, 0, 196, 196, 0), add=False)
-    wave(100, WHITE, 24, 0, flat=1)
-    finish("spider_web")
-    sparks(9, 57, SPIRIT, y=-30, rise=True)
-    flash("glow11.bmp", 103, 143, y=-81, tint=SPIRIT, life=63)
-    # Keep all card faces in a single layer. The renderer picks the frame on
-    # the instance from the existing Tarot roll without touching the timeline.
-    layer("tarot01.tga", (0, 0, -25, 2, 30, 0), (10, 0, -73, 48, 96, 255),
-          (16, 0, -82, 12, 91, 255), (22, 0, -86, 50, 100, 255),
-          (64, 0, -86, 50, 100, 255), (83, 0, -105, 47, 94, 0), add=False)
+    build_skill_layers(layer, finish, act, client, cache, store_image)
+    # One face per existing combat roll. Keep the chosen card above the target.
+    layer("tarot01.tga", *((t, 0, -75, 50*k, 100*k, min(220, t*10, (244-t)*5))
+          for t in (0, 22, 45, 90, 135, 180, 200, 225, 244)
+          for k in (1 + .05*sin(t*tau/180),)), add=False)
     layers[-1]["tex"] = [art(f"tarot{i:02}.tga") for i in range(1, 15)]
     finish("tarot")
     return clips

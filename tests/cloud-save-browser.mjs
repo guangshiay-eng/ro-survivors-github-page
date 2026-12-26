@@ -734,11 +734,11 @@ async function verifyImportantActions(base) {
   const localLoot = () => page.evaluate(async key =>
     JSON.parse((await import("./save-storage.js")).progressStorage.getItem(key))?.runLoot.length ?? 0, accountKey(base, runKey));
 
-  // A drop is on the device at once and joins the next upload within 6 s.
+  // A drop is on the device at once and joins the next upload within 10 s.
   await commit(spend);
   const sentAt = Date.now(), beforeDrop = writes.length;
   const paced = page.waitForResponse(r => r.url().endsWith("/rpc/ro_cloud_commit") &&
-    found(r.request().postDataJSON().p_save.data) === 3, {timeout: 8000});
+    found(r.request().postDataJSON().p_save.data) === 3, {timeout: 12000});
   for (let i = 1; i <= 3; i++) {
     await drop();
     await page.waitForFunction(() => new Promise(done => setTimeout(() => done(true), 700)));
@@ -746,7 +746,7 @@ async function verifyImportantActions(base) {
   }
   assert.equal(writes.length, beforeDrop, "drops wait for the run interval");
   const loot = (await paced).request().postDataJSON().p_save.data;
-  assert.ok(Date.now() - sentAt > 5000 && Date.now() - sentAt < 7500, `paced upload after ${Date.now() - sentAt} ms`);
+  assert.ok(Date.now() - sentAt > 9000 && Date.now() - sentAt < 11500, `paced upload after ${Date.now() - sentAt} ms`);
   assert.equal(writes.length, beforeDrop + 1, "one upload carries every waiting drop");
 
   // Settlement, sales and refinement do not wait, and take the drop along.

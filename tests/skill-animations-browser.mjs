@@ -2,10 +2,13 @@
 // pre-change modules (flat) to compare the combat traces as well as the art.
 import assert from "node:assert/strict";
 import {spawn} from "node:child_process";
-import {readFile} from "node:fs/promises";
+import {cp, mkdir, mkdtemp, readFile, rm} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import {applyCustomAssets} from "../scripts/custom-assets.mjs";
+import {GAME_DIRECTORY} from "../scripts/game-content.mjs";
 import {join} from "node:path";
 import {chromium} from "playwright";
-import {skillAnimations} from "../ro-survivors-frontend-2026-12-02/standalone-skill-animations.js";
+import {skillAnimations, animationFor} from "../ro-survivors-frontend-2026-12-02/standalone-skill-animations.js";
 
 const root = new URL("../", import.meta.url);
 const server = spawn("python3", ["serve_local.py","--no-browser","--port","0"], {cwd:root});
@@ -32,7 +35,12 @@ async function arena() {
   game.bounds = {x0:x-2500,x1:x+2500,y0:y-2500,y1:y+2500};
   const damage = game.damageEnemy;
   const addFx = game.addFx;
-  let mobs, hits, clips, areas, segments, statuses;
+  let mobs, hits, clips, areas, segments, statuses, starts, quakes;
+  const shake = game.shake;
+  game.shake = function(seconds, amplitude) {
+    if (seconds===.65 && amplitude===3) quakes?.push(Math.round((this.time-100)*1000));
+    return shake.call(this,seconds,amplitude);
+  };
   for (const name of ["enemiesInRadius","enemiesOnSegment"]) {
     const query = game[name];
     game[name] = function(...args) {
@@ -57,7 +65,11 @@ async function arena() {
     return result;
   };
   game.addFx = function(fx, ...args) {
-    if (fx.animation) clips.push(fx);
+    if (fx.animation) {
+      clips.push(fx);
+      starts.push([fx.animation, fx.anchor===game.player ? "caster" :
+        fx.anchor && mobs.includes(fx.anchor) ? "target" : "fixed"]);
+    }
     return addFx.call(this, fx, ...args);
   };
   const native = await import("./soul_linker-JI7_ZzFw.js");
@@ -87,7 +99,7 @@ async function arena() {
       mob.hp=mob.maxHp=1e8;mob.hiddenUntil=0;return mob;
     });
     game.rebuildGrid();
-    hits=[];clips=[];areas=[];segments=[];statuses=[];
+    hits=[];clips=[];areas=[];segments=[];statuses=[];starts=[];quakes=[];
     if (native.skillFX && !cold) await native.skillFX.preload(id);
     seed(42891);
     if (id==="auto_counter" || id==="counter_kick") {
@@ -101,6 +113,15 @@ async function arena() {
     } else if (!weapon.fire(game)) throw Error("Cast failed: "+id);
     // Even on a cold load combat must start without awaiting the graphics.
     if (native.skillFX && cold) await native.skillFX.preload(id);
+    let lordMs=0, trailCount=0, spearLead=null;
+    const atCast=clips.map(f=>f.animation);
+    if (id==="advanced_poison_react") weapon.onPlayerHit(game,mobs[0]);
+    if (id==="auto_guard") {
+      // Make one incoming hit a guaranteed block, in both runs.
+      const value=game.buffValue;
+      game.buffValue=function(key) { return key==="autoguard"?1:value.call(this,key); };
+      try { game.hurtPlayer(1,mobs[0]); } finally { game.buffValue=value; }
+    }
     const visible = new Set(), axeFrames = new Set();
     function observe(view, name) {
       if (!name || view.destroyed || visible.has(name)) return;
@@ -109,6 +130,25 @@ async function arena() {
     }
     for(let i=0;i<480;i++){
       game.step(.025);
+      if ((id==="shield_boomerang" || id==="spear_boomerang") && i<12) {
+        game.renderWorld();
+        Es.render();
+        for (const {view} of game.projectiles) {
+          const copies = view.children.slice(1).filter(v=>v.visible && v.texture && v.width>0);
+          trailCount=Math.max(trailCount,copies.length);
+          if (view.animation==="mix_spear_flight") {
+            // The blade is at the bottom of the ACT texture. In the projected
+            // projectile's local space it must point along the positive X axis.
+            const sprite=view.children[0]?.children[0]?.children[0]?.children[0];
+            if (sprite?.visible) {
+              const tail=view.toLocal({x:0,y:-1},sprite);
+              const tip=view.toLocal({x:0,y:1},sprite);
+              const lead=(tip.x-tail.x)/Math.hypot(tip.x-tail.x,tip.y-tail.y);
+              spearLead=Math.min(spearLead ?? 1,lead);
+            }
+          }
+        }
+      }
       for(const orb of weapon.orbs ?? []) observe(orb.children[0],orb.animation);
       for(const {view} of game.projectiles) observe(view.children[0],view.animation);
       if(id==="demonstration") {
@@ -120,6 +160,7 @@ async function arena() {
       }
       for(const fx of clips){
         if(fx.view.destroyed) continue;
+        if(fx.animation==="lord" || fx.animation==="lord_min") lordMs=(i+1)*25;
         observe(fx.view.animation ? fx.view.children[0] : fx.view,fx.animation);
       }
       if (preview && i===preview) {
@@ -127,13 +168,38 @@ async function arena() {
         await window.captureSkill(id);
       }
     }
-    return {visible:[...visible], axeFrames:axeFrames.size, playing:clips.filter(f=>!f.view.destroyed).length,
+    return {atCast, starts, quakes, lordMs, trailCount, spearLead, visible:[...visible], axeFrames:axeFrames.size, playing:clips.filter(f=>!f.view.destroyed).length,
       trace:{hits, areas, segments, statuses, hp:game.hp, buff:[...game.buffs.keys()], rng:native.e9(),
         targets:mobs.map(m=>[m.hp,m.x,m.y,m.stunUntil,m.freezeUntil,m.poisonUntil,m.weakenUntil,m.markUntil])}};
   };
 }
 
-let browser;
+// Stage a mixed fork with only one layer for each multi-part replacement.
+// The same game instance must also run the current art for untouched skills.
+async function stageFork(tmp) {
+  const source=join(tmp,"custom-assets");
+  const folder="str/skills/";
+  const archive=new URL("scripts/legacy-skill-assets/",root);
+  const assets=new URL(GAME_DIRECTORY+"/assets/",root);
+  await mkdir(join(source,folder),{recursive:true});
+  await cp(new URL(folder,assets),join(tmp,"assets",folder),{recursive:true});
+  await cp(new URL("manifest.json",assets),join(tmp,"assets/manifest.json"));
+  for(const name of ["black_hammerfall","new_cartboost_bottom","mix_signum_crucis","mix_holy_light",
+    "mix_chain_combo","mix_shield_boomerang","mix_venom_knife","mix_earth_spike",
+    "mix_auto_guard","mix_tarot","mix_asura_strike","mix_spider_web"])
+    await cp(new URL(name+".json",archive),join(source,folder,name+".json"));
+  for(const name of ["lord","new_axetornado_bottom","spearboomerang","poisonreact","lexaeterna","lexaeterna_min",
+    "holy_cross","magnus","brandish","bowling","pierce","sonicblow","soulburn","strip_armor","strip_weapon",
+    "safetywall","shield_charge","claymore","steal_coin","fullmoon_kick","asum","melt","venomdust","firepillar","sanctuary"])
+    await cp(new URL(folder+name+".json",assets),join(source,folder,name+".json"));
+  const quake=JSON.parse(await readFile(new URL("mix_quake_ground.json",archive)));
+  const png=quake.layers[0].tex[0];
+  await cp(new URL(png,archive),join(source,folder,png));
+  applyCustomAssets(tmp,source);
+  return JSON.parse(await readFile(join(tmp,"assets/manifest.json")));
+}
+
+let browser, tmp;
 try {
   const url = await new Promise((resolve,reject)=>{
     const timeout=setTimeout(()=>reject(Error("Startup timeout")),10000);
@@ -144,7 +210,7 @@ try {
     server.once("error",reject);
   });
   browser=await chromium.launch({args:["--enable-unsafe-swiftshader"]});
-  async function run(baseline) {
+  async function run(baseline, fork) {
     const page=await browser.newPage({viewport:{width:1080,height:720},serviceWorkers:"block",locale:"zh-TW"});
     const errors=[], traces={};
     page.on("pageerror",error=>errors.push(error.message));
@@ -155,6 +221,17 @@ try {
       const body = await readFile(src,"utf8") + (file===files[0] ? "\nwindow.startArena="+arena.toString()+";" : "");
       await page.route("**/"+file,route=>route.fulfill({body,contentType:"text/javascript"}));
     }
+    if (baseline && process.env.RO_SKILL_BASELINE_ASSETS) {
+      await page.route("**/assets/str/skills/*",route=>route.fulfill({
+        path:join(process.env.RO_SKILL_BASELINE_ASSETS,new URL(route.request().url()).pathname.split("/").at(-1))
+      }));
+    }
+    if (fork) {
+      await page.route("**/assets/manifest.json*",route=>route.fulfill({json:fork}));
+      await page.route("**/assets/str/skills/*",route=>route.fulfill({
+        path:join(tmp,"assets/str/skills",new URL(route.request().url()).pathname.split("/").at(-1))
+      }));
+    }
     const shots = !baseline && process.env.RO_SKILL_PREVIEWS;
     const preview = shots ? {storm_gust:33,magnus_exorcismus:36,sonic_blow:8,advanced_gloria:40,advanced_assumptio:26,
       lord_of_vermilion:54,axe_tornado:24,advanced_lex_aeterna:54,sanctuary:33,impositio:31,
@@ -162,22 +239,60 @@ try {
       grand_cross:12,earth_spike:9,heavens_drive:8,frost_nova:10,volcano:14,deluge:16,
       asura_strike:21,advanced_tarot:22,advanced_spider_web:17,advanced_falcon_assault:10,
       chain_combo:10,lullaby:18,call_spirits:12,grimtooth:7,demonstration:24,counter_kick:10,
-      kaizel:15,shield_boomerang:8,signum_crucis:24,advanced_reflect_shield:13,
+      kaizel:15,shield_boomerang:8,spear_boomerang:9,signum_crucis:24,advanced_reflect_shield:13,
       potion_pitcher:6,acid_terror:2,venom_knife:1,jupitel_thunder:2,auto_guard:17,holy_light:8} : {};
-    if(shots) await page.exposeFunction("captureSkill",async id=>{await page.screenshot({path:join(shots,id+".png")});});
+    if(shots) await page.exposeFunction("captureSkill",async id=>{await page.screenshot({path:join(shots,id+(fork?"-legacy":"")+".png")});});
     await page.goto(url,{waitUntil:"domcontentloaded"});
     await page.waitForFunction(()=>window.startArena&&!document.querySelector("#sp-play").disabled,null,{timeout:90000});
     await page.evaluate(()=>window.startArena());
-    const lowQuality = ["storm_gust","arrow_shower","earth_spike","magnum","call_spirits",
-      "potion_pitcher","demonstration","shield_boomerang","advanced_tarot","advanced_spider_web"];
-    for (const boosted of [false,true]) for (const id of [...ids,...lowQuality.map(n=>n+"_low")]) {
+    // Keep the same cast order and arena history in all three runs.
+    for (const boosted of [false,true]) for (const id of [...ids,...ids.map(n=>n+"_low")]) {
       const skill=id.replace(/_low$/,"");
       const quality=id===skill?"high":"low";
       const cold=!boosted && ["axe_boomerang","advanced_assumptio","storm_gust","magnum","advanced_tarot","shield_boomerang","call_spirits"].includes(skill);
       const result=await page.evaluate(args=>window.castSkill(...args),[skill,quality,!boosted&&preview[id],boosted,cold]);
-      const spec=skillAnimations[skill];
-      if (!baseline) {
-        for (const name of [quality==="low" && spec.low || spec.name,spec.bottom,spec.second,spec.hit].filter(Boolean)) {
+      const spec=animationFor(skill,quality,fork);
+      if (fork && (fork.legacySkillAnimations[skill] || skill==="axe_tornado")) {
+        for (const clip of [spec.name,spec.bottom,spec.second,spec.projectile,spec.hit].filter(Boolean))
+          assert.ok(result.visible.includes(clip),id+" missing "+clip+" ("+result.visible+")");
+        if (skill==="lord_of_vermilion") assert.deepEqual(result.atCast,["lord"]);
+        if (skill==="signum_crucis") assert.deepEqual(result.atCast,["mix_signum_crucis"]);
+        if (skill==="advanced_cart_boost") assert.deepEqual(result.atCast,["new_cartboost_bottom","new_cartboost"]);
+        if (skill==="advanced_poison_react") assert.deepEqual(result.atCast,["poisonreact_1st","poisonreact"]);
+        if (skill==="auto_guard") assert.deepEqual(result.atCast,["mix_auto_guard"]);
+        if (skill==="heavens_drive") assert.ok(result.visible.includes("mix_quake_ground"));
+        if (skill==="axe_tornado" && quality==="low")
+          assert.deepEqual(result.atCast,["new_axetornado_bottom","new_axetornado_min"]);
+        if (skill==="advanced_lex_aeterna")
+          assert.ok(result.visible.includes(quality==="low"?"lexaeterna_min":"lexaeterna"));
+        assert.equal(result.playing,0,id+" custom animation cleanup");
+      } else if (!baseline) {
+        const anchored = (name,anchor) => {
+          const layers=result.starts.filter(([clip])=>clip===name);
+          assert.ok(layers.length && layers.every(([,at])=>at===anchor),id+" wrong anchor for "+name);
+        };
+        if (spec.self) anchored(spec.name,"caster");
+        if (spec.caster) anchored(spec.caster,"caster");
+        if (spec.field) anchored(spec.field,"fixed");
+        if (["brandish_spear","shield_charge","holy_cross","chain_combo","divest_weapon",
+          "advanced_lex_aeterna","advanced_strip_armor","advanced_soul_burn","advanced_tarot"].includes(skill))
+          anchored(spec.name,"target");
+        if (skill==="safety_wall" || skill==="lord_of_vermilion") anchored(spec.name,"fixed");
+        if (skill==="lord_of_vermilion") {
+          assert.deepEqual(result.atCast,[quality==="low"?"lord_min":"lord"]);
+          const expected=quality==="low"?[]:[50,100,150,200];
+          assert.equal(result.quakes.length,expected.length);
+          expected.forEach((frame,i)=>assert.ok(Math.abs(result.quakes[i]-frame*1000/60)<=25,
+            "quake timing "+result.quakes));
+          const end=quality==="low"?230:240;
+          assert.ok(Math.abs(result.lordMs-end*1000/60)<=25,"Lord duration "+result.lordMs);
+        }
+        if (skill==="shield_boomerang" || skill==="spear_boomerang")
+          assert.equal(result.trailCount,3,skill+" flight trail");
+        if (skill==="spear_boomerang") assert.ok(result.spearLead>.99,id+" blade should lead");
+        if (skill==="advanced_poison_react") assert.deepEqual(result.atCast,["poisonreact_1st"]);
+        if (skill==="auto_guard") assert.deepEqual(result.atCast,[]);
+        for (const name of [spec.name,spec.bottom,spec.second,spec.hit,spec.caster,spec.field,spec.reaction,spec.waiting].filter(Boolean)) {
           assert.ok(result.visible.includes(name),id+" missing "+name+" ("+result.visible+")");
         }
         assert.equal(result.playing,0,id+" animation cleanup");
@@ -185,7 +300,7 @@ try {
         else if(spec.projectile) assert.ok(result.visible.includes(spec.projectile),id+" missing projectile");
       }
       traces[id+(boosted?"_boosted":"")]=result.trace;
-      console.log(baseline?"baseline":"render",id,result.trace.hits.length,result.visible.join(","));
+      console.log(baseline?"baseline":fork?"custom":"render",id,result.trace.hits.length,result.visible.join(","));
     }
     assert.deepEqual(errors,[]);
     await page.close();
@@ -194,8 +309,15 @@ try {
   const before = process.env.RO_SKILL_BASELINE && await run(process.env.RO_SKILL_BASELINE);
   const current = await run();
   if(before) for(const key of Object.keys(current)) assert.deepEqual(current[key],before[key],key);
-  console.log(ids.length+" skills including low quality cases passed at both levels"+(before?", identical combat traces":""));
+  tmp=await mkdtemp(join(tmpdir(),"ro-skill-"));
+  const fork=await stageFork(tmp);
+  assert.equal(fork.legacySkillAnimations.heavens_drive.bottom,"mix_quake_ground");
+  const custom=await run(null,fork);
+  for(const key of Object.keys(custom)) assert.deepEqual(custom[key],current[key],key+" custom combat");
+  console.log(Object.keys(custom).length+" custom cases, identical combat traces");
+  console.log(ids.length+" skills, "+Object.keys(current).length+" cases passed across both qualities and levels"+(before?", identical combat traces":""));
 } finally {
   await browser?.close();
   server.kill();
+  if(tmp)await rm(tmp,{recursive:true,force:true});
 }

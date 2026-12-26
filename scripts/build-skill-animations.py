@@ -22,8 +22,11 @@ brandish brandish2 pierce spearboomerang autocounter bowling shield_charge holy_
 firepillar firepillarbomb stormgust storm_min lord claymore sandman sanctuary safetywall
 benedictio magnus impositio magnificat sonicblow venomdust strip_weapon steal_coin
 weaponperfection asum melt freezing lexaeterna gloria poisonreact poisonreact_1st
-strip_armor black_hammerfall
+strip_armor crashearth cart gloria_min lexaeterna_min magnificat_min weaponperfection_min
+earthhit holyhit cross mvp
 """.split()}
+SOURCES["chaincombo"] = "연환"
+SOURCES["lord_min"] = "lord_of_vermillion/lord_of_vermillion"
 SOURCES["soulburn"] = "소울번"
 for name in ("solar_burst", "fullmoon_kick", "newmoon_kick", "falling_star"):
     SOURCES[name] = f"{name}/{name}"
@@ -31,20 +34,22 @@ for name, parts in {
     "new_axetornado": ("", "_bottom"),
     "new_axeboomerang": ("", "_cast", "_cast_bottom", "_hit"),
     "new_rush_quake": ("", "_bottom", "_hit"),
-    "new_cartboost": ("", "_bottom"),
 }.items():
     for part in parts:
         key = name + part
         file = name if key == "new_rush_quake_bottom" else key
         SOURCES[key] = f"{name}/{key}/{file}"
+        if name == "new_axetornado" or (name == "new_axeboomerang" and part in ("", "_hit")):
+            SOURCES[key + "_min"] = "mineffect/" + SOURCES[key]
 
 
 def texture(client, source, cache):
     if source in cache:
         return cache[source]
     image = client.image(source, transparent=source.lower().endswith(".bmp"))
-    if source.lower().endswith(".bmp"):
-        # STR bitmaps contain brightness on black. Store the equivalent straight
+    if source.lower().endswith(".bmp") and source.lower() != "data/texture/effect/mvp.bmp":
+        # The MVP lettering uses magenta transparency and normal blending.
+        # Other STR bitmaps contain brightness on black. Store the equivalent straight
         # colour and opacity for the renderer's premultiplied blending.
         rgba = np.array(image)
         rgb = rgba[:, :, :3].astype(np.uint16)
@@ -98,6 +103,7 @@ def main():
     client = Client(args.source.resolve())
     OUTPUT.mkdir(parents=True, exist_ok=True)
     cache = {}
+    (ASSETS / "sounds/st_mvp.wav").write_bytes(client.read("data/wav/effect/st_mvp.wav"))
     for name, source in SOURCES.items():
         data = convert(client, f"data/texture/effect/{source}.str", cache)
         dst = OUTPUT / f"{name}.json"

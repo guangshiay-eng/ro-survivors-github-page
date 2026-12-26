@@ -190,6 +190,13 @@ try {
       let sum = 0; for (let i = 0; i < 300; i++) { const hp = boss.hp; w.damageEnemy(boss, 100, { src: "test" }); sum += hp - boss.hp; boss.hp = hp; } step(4.5); return sum; };
     const front = mouth(false), back = mouth(true); out.mouth = +(front / back).toFixed(2);
     if (Math.abs(out.mouth - 1.5) > .12) fail("mouth", { front, back });
+    // The crowd he draws in does not push him off his fan, and is still eaten.
+    ready(250, .6); for (let i = 0; i < 25; i++) w.spawnEnemy("hode", 1, false, { x: boss.x - 150 + i % 5 * 60, y: boss.y - 120 + Math.floor(i / 5) * 60 });
+    const stood = [boss.x, boss.y]; cast("Gran bocado"); let drift = 0;
+    for (let i = 0; i < 76; i++) { step(.05); drift = Math.max(drift, Math.hypot(boss.x - stood[0], boss.y - stood[1])); }
+    if (!boss.swallow || drift > .01) fail("pushed around while swallowing", { drift });
+    step(.4); if (boss.swallow || boss.eaten !== 3) fail("crowd not eaten", { eaten: boss.eaten });
+    out.drift = drift;
     // However hard he is hit, he bites as long as his bar holds.
     ready(120, .6); cast("Gran bocado"); step(1); boss.hp -= boss.maxHp * .5; step(3.4);
     if (hits.length !== 1 || boss.stunUntil > w.time) fail("damage stopped the bite", { hits, stun: boss.stunUntil - w.time });

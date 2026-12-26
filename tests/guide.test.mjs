@@ -56,7 +56,9 @@ test("the numbers the Wiki does not print come from the game itself", async () =
   }
   assert.ok(checked >= 10, String(checked));
   assert.match(stated, /黑暗之王：骨製頭盔 43\.2%、永恆戒指 42\.2%、巫杖 魂咬 17\.4%、惡魔髮圈 41\.4%/);
-  assert.match(passage("quality:gear-glast"), /簡單模式・一般魔物：稀有 72\.7%、史詩 24\.7%、傳說 2\.6%[^]*正常模式・挑戰 4 項・MVP：史詩 29\.4%、傳說 35\.2%、聖物 35\.3%/);
+  assert.match(passage("cards:effect-對頭目的物理傷害"), /深淵騎士卡片/);
+  assert.match(passage("cards:effect-對菁英怪與頭目傷害"), /海盜之王卡片/);
+  assert.match(passage("quality:gear-glast"), /簡單模式・普怪：稀有 72\.7%、史詩 24\.7%、傳說 2\.6%[^]*正常模式・挑戰 4 項・MVP：史詩 29\.4%、傳說 35\.2%、聖物 35\.3%/);
   assert.match(passage("skills:swordsman-bash"), /基礎冷卻 5 秒/);
   // The item window shows these bonuses. The Wiki calls the item plain.
   assert.match(passage("equip:1262"), /固有加成（每一件都有）：\+15% 傷害、\+6% 爆擊。\n可用職業：刺客/);
@@ -116,7 +118,7 @@ test("personal advice uses the job of the save", () => {
 });
 
 test("rankings and the element table agree with the entries they summarise", () => {
-  const top = passage("monsters:top-exp").split("頭目與 MVP：")[1].trim().split("\n")[0], [, value, name] = /^([\d,]+)：(.+?)（/u.exec(top);
+  const top = passage("monsters:top-exp").split("小頭目與 MVP：")[1].trim().split("\n")[0], [, value, name] = /^([\d,]+)：(.+?)（/u.exec(top);
   assert.ok(corpus.docs.some(doc => doc.section === "monsters" && doc.title === name && doc.text.includes(`基礎經驗 ${value.replaceAll(",", "")}`) || doc.title === name && doc.text.includes(`基礎經驗 ${value}`)), top);
   const [, hp, boss] = /\n([\d,]+)：(.+?)（/u.exec(passage("monsters:top-hp"));
   assert.ok(corpus.docs.some(doc => doc.section === "monsters" && doc.title === boss && doc.text.includes(`正常 ${hp}`)), `${boss} ${hp}`);
@@ -149,9 +151,9 @@ test("a question about a whole kind of thing gets the table for it", () => {
 
 test("drop, party and guild war rules carry the game's own numbers", async () => {
   const game = "../ro-survivors-frontend-2026-12-02/", { ABYSS_LEVELS } = await import(game + "standalone-abyss-lake.js"), { TOWN_PLAZA_LAYOUT, TOWN_ARRIVAL } = await import(game + "standalone-town-services.js");
-  for (const { name, loot, hp, boss } of ABYSS_LEVELS) assert.ok(new RegExp(`^${name}（.+掉落機率 ×${loot}[；，].+小怪 HP ×${hp}、頭目 HP ×${boss}、`, "mu").test(passage("online:raid-levels")), name);
+  for (const { name, loot, hp, boss } of ABYSS_LEVELS) assert.ok(new RegExp(`^${name}（.+掉落機率 ×${loot}[；，].+普怪 HP ×${hp}、頭目 HP ×${boss}、`, "mu").test(passage("online:raid-levels")), name);
   const main = await readFile(new URL(game + "build/main-B5fPZH1M.js", import.meta.url), "utf8");
-  const party = [...passage("online:rules").matchAll(/^(\d) 人：怪物數量 ×([\d.]+)，小怪 HP ×([\d.]+)，頭目 HP ×([\d.]+)/gmu)].map(([, ...values]) => values.map(Number));
+  const party = [...passage("online:rules").matchAll(/^(\d) 人：怪物數量 ×([\d.]+)，普怪 HP ×([\d.]+)，頭目 HP ×([\d.]+)/gmu)].map(([, ...values]) => values.map(Number));
   assert.deepEqual(party.map(([players]) => players), [2, 3]);
   for (const [, count, hp, boss] of party) assert.ok(main.includes(`{count:${count},hp:${hp},boss:${boss}`.replace("0.", ".")), `${count} ${hp} ${boss}`);
   // Where everyone stands, seen from the arrival point.

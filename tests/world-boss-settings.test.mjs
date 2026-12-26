@@ -477,7 +477,7 @@ test("the dashboard replaces the items and chances of a hunt, which keeps those 
   let boss=make();
   const first=read(boss);
   assert.equal(first.rules.loot,null);
-  assert.deepEqual(first.defaultLoot,{card:10,burrow:10,gear:[[2288,4,1],[2248,3,1],[2615,3,1],[2604,3,1]]});
+  assert.deepEqual(first.defaultLoot,{card:10,burrow:10,gear:[[2288,4,1],[2248,3,1],[2615,3,1],[2604,3,1],[1219,2,1]]});
   assert.ok(!("loot" in boss.view())&&!("loot" in boss.view().event)&&!("catalog" in first),"nothing new on the wire by default");
   const {catalog}=boss.manage("operator",{mode:"read",catalog:true});
   assert.deepEqual(catalog.find(([id])=>id===2604),[2604,"防禦手套","acc"]);
@@ -530,7 +530,7 @@ test("the game shows, draws and accepts the hunt's own table, and an older or br
   const zh=(es,en,text)=>text;
   nameBossGear(id=>id===1207?"短劍":"");
   const plain=worldBossPrizesHtml(zh);
-  assert.match(plain,/皮里恩卡片 10%，整人面具、牛仔帽、防禦戒指、防禦手套各 22\.5%/);
+  assert.match(plain,/皮里恩卡片 10%，整人面具、牛仔帽、防禦戒指、防禦手套、長柄短劍各 18%/);
   const html=worldBossPrizesHtml(zh,undefined,"dungeon",table);
   assert.match(html,/25\.5%/);
   assert.match(html,/短劍 75%，防禦手套 25%。/);
