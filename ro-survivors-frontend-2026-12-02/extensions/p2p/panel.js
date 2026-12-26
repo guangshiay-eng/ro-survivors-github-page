@@ -31,7 +31,6 @@ export function createPanel(entry) {
   document.body.append(dialog);
   const get = key => dialog.querySelector("#p2p-" + key);
   let room, client, pending, joining, plazaButton, disposed = false;
-  let activeUsePlaza = null, attachedClient = null;
   const peers = new Set();
   const note = text => { get("note").textContent = text; };
   const notify = text => { note(text); if (!dialog.open) dialog.showModal(); };
@@ -68,16 +67,10 @@ export function createPanel(entry) {
     clear();
     update();
   }
-  function attachClientToTown() {
-    if (!client || !activeUsePlaza || attachedClient === client) return;
-    client.attach(activeUsePlaza);
-    attachedClient = client;
-  }
   function shutdown() {
     cancel();
     const previous = client;
     client = null;
-    attachedClient = null;
     room?.close();
     room = null;
     for (const peer of peers) peer.stop();
@@ -116,7 +109,6 @@ export function createPanel(entry) {
             }
             endpoint = room.add(send);
           }
-          attachClientToTown();
           clear();
           update();
           note(uiText("已連線。可以關閉視窗，連線會保留。"));
@@ -182,34 +174,15 @@ export function createPanel(entry) {
     open,
     translate,
     attach(usePlaza) {
-      activeUsePlaza = typeof usePlaza === "function" ? usePlaza : null;
-      if (!activeUsePlaza) {
-        if (attachedClient === client) client?.detach();
-        attachedClient = null;
-        plazaButton?.remove();
-        plazaButton = null;
-        update();
-        return;
-      }
-      attachClientToTown();
-      if (!plazaButton) {
-        plazaButton = document.createElement("button");
-        plazaButton.className = "ro-btn small";
-        plazaButton.id = "p2p-room";
-        plazaButton.onclick = open;
-        document.getElementById("lobby-place")?.append(plazaButton);
-      }
+      if (!client) return;
+      client.attach(usePlaza);
+      plazaButton = document.createElement("button");
+      plazaButton.className = "ro-btn small";
+      plazaButton.id = "p2p-room";
+      plazaButton.onclick = open;
+      document.getElementById("lobby-place").append(plazaButton);
       update();
-      const current = activeUsePlaza;
-      return () => {
-        if (activeUsePlaza !== current) return;
-        activeUsePlaza = null;
-        if (attachedClient === client) client?.detach();
-        attachedClient = null;
-        plazaButton?.remove();
-        plazaButton = null;
-        update();
-      };
+      return () => { cancel(); dialog.close(); plazaButton.remove(); plazaButton = null; update(); };
     },
     destroy() {
       disposed = true;
