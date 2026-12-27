@@ -1,7 +1,79 @@
 {
   "date": "2026-12-27",
-  "updatedAt": "2026-12-27T04:42:32.655162+08:00",
+  "updatedAt": "2026-12-27T09:05:35.212238+08:00",
   "articles": [
+    {
+      "title": "20縣市防10度低溫 吳德榮：明天白天起回溫",
+      "category": "生活",
+      "publishedAt": "2026-12-27T08:27:23+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612270018.aspx"
+    },
+    {
+      "title": "台灣超越中國成美國第3大進口來源 近一年達9.7兆元",
+      "category": "財經",
+      "publishedAt": "2026-12-27T08:26:21+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612270017.aspx"
+    },
+    {
+      "title": "從廟口、劇院到鍘美藝術節7萬人 孫凱琳：舞台是我的命",
+      "category": "地方",
+      "publishedAt": "2026-12-27T08:22:19+08:00",
+      "url": "https://www.cna.com.tw/news/acul/202612270016.aspx"
+    },
+    {
+      "title": "美大批軍機船艦逼近古巴 外界揣測動武可能性增加",
+      "category": "國際",
+      "publishedAt": "2026-12-27T08:22:16+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612270015.aspx"
+    },
+    {
+      "title": "俄無人機闖波蘭空域 北約東翼遭入侵事件頻傳",
+      "category": "國際",
+      "publishedAt": "2026-12-27T08:02:14+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612270014.aspx"
+    },
+    {
+      "title": "以軍空襲貝魯特鎖定真主黨參謀長 死訊尚待確認",
+      "category": "國際",
+      "publishedAt": "2026-12-27T07:56:12+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612270013.aspx"
+    },
+    {
+      "title": "羅馬抗通膨觀光熱度不減 耶誕跨年預計吸客逾81萬人",
+      "category": "國際",
+      "publishedAt": "2026-12-27T07:43:09+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612270012.aspx"
+    },
+    {
+      "title": "青年運動飛彈殘骸墜落沙烏地首都 釀2死24傷",
+      "category": "國際",
+      "publishedAt": "2026-12-27T06:14:04+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612270011.aspx"
+    },
+    {
+      "title": "美駐聯合國大使稱古巴政權搖搖欲墜 兩黨議員反對軍事干預",
+      "category": "國際",
+      "publishedAt": "2026-12-27T05:44:01+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612270010.aspx"
+    },
+    {
+      "title": "音樂劇「漢密爾頓」搬演美國建國史 紐時：中國巡演未獲准",
+      "category": "國際",
+      "publishedAt": "2026-12-27T05:33:59+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612270009.aspx"
+    },
+    {
+      "title": "加拿大羅傑斯通訊爆資安事件 部分用戶個資恐遭存取",
+      "category": "國際",
+      "publishedAt": "2026-12-27T04:18:56+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612270008.aspx"
+    },
+    {
+      "title": "親伊朗民兵要求美使館周邊居民撤離 伊拉克部隊最高戒備",
+      "category": "國際",
+      "publishedAt": "2026-12-27T04:02:53+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612270007.aspx"
+    },
     {
       "title": "南蘇丹軍用直升機墜毀 機上15人全數罹難",
       "category": "國際",
