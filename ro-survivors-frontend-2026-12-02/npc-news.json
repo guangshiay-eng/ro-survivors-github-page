@@ -1,150 +1,30 @@
 {
-  "date": "2026-12-27",
-  "updatedAt": "2026-12-27T20:55:25.530163+08:00",
+  "date": "2026-12-28",
+  "updatedAt": "2026-12-28T04:42:02.883562+08:00",
   "articles": [
     {
-      "title": "伊萊克斯澳洲網路商城遭網攻 1.8萬筆顧客個資可能外洩",
-      "category": "財經",
-      "publishedAt": "2026-12-27T20:12:38+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612270161.aspx"
-    },
-    {
-      "title": "北美館坂本龍一特展延長展期 實體放映會同步登場",
-      "category": "生活",
-      "publishedAt": "2026-12-27T19:47:29+08:00",
-      "url": "https://www.cna.com.tw/news/acul/202612270157.aspx"
-    },
-    {
-      "title": "韓國中學生加入抗議最高法院院長彈劾案 2000多人走上街頭",
-      "category": "國際",
-      "publishedAt": "2026-12-27T19:18:25+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612270155.aspx"
-    },
-    {
-      "title": "大專棒球聯賽東大、台體獲8強門票 開南搶勝保晉級生機",
-      "category": "運動",
-      "publishedAt": "2026-12-27T19:14:20+08:00",
-      "url": "https://www.cna.com.tw/news/aspt/202612270153.aspx"
-    },
-    {
-      "title": "敘利亞南部抽水站遭以色列砲擊 影響約1.5萬人用水",
-      "category": "國際",
-      "publishedAt": "2026-12-27T18:57:18+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612270152.aspx"
-    },
-    {
-      "title": "中國預告渤海海峽黃海北部 執行軍事任務兩週",
+      "title": "DeepSeek等中國AI加速轉向華為晶片 減輕輝達依賴",
       "category": "兩岸",
-      "publishedAt": "2026-12-27T18:51:16+08:00",
-      "url": "https://www.cna.com.tw/news/acn/202612270151.aspx"
+      "publishedAt": "2026-12-28T03:01:33+08:00",
+      "url": "https://www.cna.com.tw/news/acn/202612280005.aspx"
     },
     {
-      "title": "愛達荷州4大學生住處遇害 FBI靠民間基因資料庫緝凶惹議",
+      "title": "川普宣布將下令 全面禁止美國匯款至索馬利亞",
       "category": "國際",
-      "publishedAt": "2026-12-27T18:48:14+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612270150.aspx"
+      "publishedAt": "2026-12-28T02:26:30+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612280004.aspx"
     },
     {
-      "title": "台日高中棒球賽游擊手川上慧吸睛 可惜無緣再對決劉任右",
-      "category": "運動",
-      "publishedAt": "2026-12-27T18:47:12+08:00",
-      "url": "https://www.cna.com.tw/news/aspt/202612270149.aspx"
-    },
-    {
-      "title": "3大境外金融中心前10月賺近30億美元 OBU成撐場主力",
-      "category": "財經",
-      "publishedAt": "2026-12-27T18:22:09+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612270148.aspx"
-    },
-    {
-      "title": "行憲連假收假日湧北返車潮 國道部分路段壅塞",
-      "category": "生活",
-      "publishedAt": "2026-12-27T18:21:07+08:00",
-      "url": "https://www.cna.com.tw/news/ahel/202612270147.aspx"
-    },
-    {
-      "title": "台日高中棒球賽平鎮捕手鄭育丞抓2盜壘 攻守全面受矚目",
-      "category": "運動",
-      "publishedAt": "2026-12-27T18:20:05+08:00",
-      "url": "https://www.cna.com.tw/news/aspt/202612270146.aspx"
-    },
-    {
-      "title": "德國駐捷克使館曾收留數千名東德難民 打開通往西方之路",
+      "title": "憂美對古巴動武 加勒比海共同體表態願斡旋",
       "category": "國際",
-      "publishedAt": "2026-12-27T18:10:03+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612270145.aspx"
+      "publishedAt": "2026-12-28T01:20:27+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612280003.aspx"
     },
     {
-      "title": "駭客入侵中國50家支付系統 企業被盜轉人民幣數百萬",
-      "category": "兩岸",
-      "publishedAt": "2026-12-27T18:05:00+08:00",
-      "url": "https://www.cna.com.tw/news/acn/202612270144.aspx"
-    },
-    {
-      "title": "台日高中棒球賽劉任右熱身沒上場 平鎮磨練年輕投手搶勝",
-      "category": "運動",
-      "publishedAt": "2026-12-27T17:57:58+08:00",
-      "url": "https://www.cna.com.tw/news/aspt/202612270143.aspx"
-    },
-    {
-      "title": "日本皇宮儀衛隊首見女性 將在賀年活動亮相",
+      "title": "紐時：美軍機密報告揭伊朗戰爭失誤 不改恐難贏中國",
       "category": "國際",
-      "publishedAt": "2026-12-27T17:55:56+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612270142.aspx"
-    },
-    {
-      "title": "華爾街日報：中國艦艇近6年605次穿越第一島鏈 拓展遠洋戰力",
-      "category": "國際",
-      "publishedAt": "2026-12-27T17:53:54+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612270141.aspx"
-    },
-    {
-      "title": "金門衛生局長僅具中國醫師執照 陸委會：學歷不採認",
-      "category": "政治",
-      "publishedAt": "2026-12-27T17:51:52+08:00",
-      "url": "https://www.cna.com.tw/news/acn/202612270140.aspx"
-    },
-    {
-      "title": "金門衛生局長張陽揚僅具中國醫師執照 陸委會：學歷不採認",
-      "category": "兩岸",
-      "publishedAt": "2026-12-27T17:51:52+08:00",
-      "url": "https://www.cna.com.tw/news/acn/202612270140.aspx"
-    },
-    {
-      "title": "巫統主席見過馬來西亞國家元首後 同意續留安華政府",
-      "category": "國際",
-      "publishedAt": "2026-12-27T17:49:50+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612270139.aspx"
-    },
-    {
-      "title": "尼泊爾東部傳出直升機墜毀 警方尋獲4具罹難者遺體",
-      "category": "國際",
-      "publishedAt": "2026-12-27T17:48:47+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612270138.aspx"
-    },
-    {
-      "title": "TPBL林俊吉30分、6助攻 夢想家宰海神本季首度連勝",
-      "category": "運動",
-      "publishedAt": "2026-12-27T17:46:45+08:00",
-      "url": "https://www.cna.com.tw/news/aspt/202612270137.aspx"
-    },
-    {
-      "title": "台南自來水管破裂路面塌 1機車陷入無人傷",
-      "category": "地方",
-      "publishedAt": "2026-12-27T17:44:43+08:00",
-      "url": "https://www.cna.com.tw/news/aloc/202612270136.aspx"
-    },
-    {
-      "title": "澎湖漁民連2天捕獲野生紅蟳 最重逾2斤",
-      "category": "地方",
-      "publishedAt": "2026-12-27T17:41:41+08:00",
-      "url": "https://www.cna.com.tw/news/aloc/202612270135.aspx"
-    },
-    {
-      "title": "跨年夜天氣大致穩定低溫17度 元旦再迎冷氣團",
-      "category": "生活",
-      "publishedAt": "2026-12-27T17:37:14+08:00",
-      "url": "https://www.cna.com.tw/news/ahel/202612270123.aspx"
+      "publishedAt": "2026-12-28T00:53:25+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612280002.aspx"
     }
   ]
 }
