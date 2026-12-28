@@ -1,6 +1,6 @@
 {
-  "version": 4,
-  "updatedAt": "2026-12-28T00:38:00.000Z",
+  "version": 1,
+  "updatedAt": "2026-12-28T11:22:17.827Z",
   "expMultiplier": 10,
   "jobExpMultiplier": 10,
   "dropMultiplier": 1,
@@ -2115,6 +2115,31 @@
           "affixes": [],
           "createdAt": "2026-12-25T07:07:42.245Z",
           "note": "蟻后卡片"
+        }
+      ]
+    },
+    {
+      "id": "m-my76tqhv-3gd4eb",
+      "target": "GM",
+      "subject": "GM 禮物",
+      "body": "",
+      "sentAt": "2026-12-28T11:22:17.827Z",
+      "attachments": [
+        {
+          "id": "g-my76tqhv-o0t9qh",
+          "target": "GM",
+          "type": "card",
+          "itemId": 4419,
+          "qty": 4,
+          "refine": 0,
+          "slots": 0,
+          "cardTier": 5,
+          "gearTier": 1,
+          "quality": 0,
+          "petId": null,
+          "affixes": [],
+          "createdAt": "2026-12-28T11:22:17.827Z",
+          "note": "水晶龍卡片"
         }
       ]
     }
