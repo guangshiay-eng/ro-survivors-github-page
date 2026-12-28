@@ -1,5 +1,9 @@
 name: align-1228
-on: workflow_dispatch
+on:
+  push:
+    branches: [upstream-1228]
+    paths: [".github/workflows/align-1228.yml"]
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
