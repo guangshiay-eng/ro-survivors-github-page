@@ -1,7 +1,49 @@
 {
   "date": "2026-12-29",
-  "updatedAt": "2026-12-29T00:57:28.218609+08:00",
+  "updatedAt": "2026-12-29T04:48:31.269336+08:00",
   "articles": [
+    {
+      "title": "古巴總統首度在空襲後於電視露面 稱無意攻擊美國",
+      "category": "國際",
+      "publishedAt": "2026-12-29T03:57:39+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612290009.aspx"
+    },
+    {
+      "title": "國民黨立委鄭正鈐遭搜索約談 凌晨移送新北檢複訊",
+      "category": "社會",
+      "publishedAt": "2026-12-29T03:37:37+08:00",
+      "url": "https://www.cna.com.tw/news/asoc/202612290008.aspx"
+    },
+    {
+      "title": "川普：攻擊哈瓦那前告知古巴當局 行動無涉地面部隊",
+      "category": "國際",
+      "publishedAt": "2026-12-29T02:16:33+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612290007.aspx"
+    },
+    {
+      "title": "日圓貶至7月以來新低 美襲古巴引發避險潮",
+      "category": "國際",
+      "publishedAt": "2026-12-29T01:44:31+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612290006.aspx"
+    },
+    {
+      "title": "投資人消化美軍打擊古巴行動 歐洲股市多小幅收漲",
+      "category": "財經",
+      "publishedAt": "2026-12-29T01:37:29+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612290005.aspx"
+    },
+    {
+      "title": "川普稱空襲哈瓦那為首階段 未設古巴政權更迭期限",
+      "category": "國際",
+      "publishedAt": "2026-12-29T01:22:26+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612290004.aspx"
+    },
+    {
+      "title": "新竹市里長參加聚會遭毆傷 警方通知涉案人說明",
+      "category": "社會",
+      "publishedAt": "2026-12-29T00:34:23+08:00",
+      "url": "https://www.cna.com.tw/news/asoc/202612290003.aspx"
+    },
     {
       "title": "美軍攻擊古巴 川普：確保美國在西半球不受威脅",
       "category": "國際",
