@@ -42,10 +42,9 @@ try {
     // Use the exact game entry point. Only the seed and observation code
     // are injected in the temporary browser context, never in shipped files.
     // Seed the battle entry without replacing the constructor chosen for this stage.
-    // Older benchmark baselines construct W directly, before skill seals were added.
-    const anchor = /sw\(Gk\(\)\)(?=,W=new |;\s*const pvpMapStart\b)/g;
-    assert.equal(source.match(anchor)?.length, 1);
-    const body = source.replace(anchor, "sw(1234567)") + `
+    const anchor = "sw(Gk()),W=new ";
+    assert.equal(source.split(anchor).length, 2);
+    const body = source.replace(anchor, "sw(1234567),W=new ") + `
     window.collisionTest = {
       ready() {
         Es.ticker.stop();
