@@ -112,25 +112,22 @@ function createUI(lobby, area, onExit, onCharacter, onRetry, chatUI) {
   const $ = selector => root.querySelector(selector);
   $("#town-exit").addEventListener("click", onExit);
   $("#town-character").addEventListener("click", onCharacter);
-  const actions = $(".town-actions"), exit = $("#town-exit");
-  // Keep the plaza's settings handler, translated label and shortcut together.
-  const options = document.getElementById("lobby-options");
-  const plazaActions = options.parentElement;
-  actions.addEventListener("keydown", event => {
+  $("#town-character").addEventListener("keydown", event => {
     if (event.key === "Enter" || event.key === " ") event.stopPropagation();
   });
   $("#town-retry").addEventListener("click", onRetry);
   const unwatchProfile = watchLocalProfile(({signedIn, playerId}) => {
-    $("#town-account").textContent = signedIn ? uiText(" · 已登入") : uiText(" · 訪客");
+    $("#town-account").textContent = signedIn ? uiText(" · 已登入") : "";
     $("#town-player-id").textContent = playerId ? `ID：${playerId}` : "";
     $("#town-player-id").hidden = !playerId;
   });
-  // Phones keep 離開 in the title bar and the other actions in the heading grid.
+  // Phones: 離開 sits in the heading's title bar and 人物/組隊 join the chat
+  // room button in one row inside the heading, instead of a second row below.
   const compact = window.matchMedia("(max-width: 600px)");
+  const actions = $(".town-actions"), exit = $("#town-exit");
   const layout = () => {
     if (compact.matches) { $(".town-heading-tools").append(actions); $(".town-heading > .ro-title").after(exit); }
     else { $(".town-minimap").before(actions); actions.append(exit); }
-    actions.append(options);
   };
   layout(); compact.addEventListener("change", layout);
   const releaseChatLayout = fitMobileChat(root, chatUI.chat.root);
@@ -145,7 +142,7 @@ function createUI(lobby, area, onExit, onCharacter, onRetry, chatUI) {
     width: `${(area.bounds.x1 - area.bounds.x0) / area.w * 100}%`, height: `${(area.bounds.y1 - area.bounds.y0) / area.h * 100}%`,
   });
   return {
-    root, options,
+    root,
     status(value) {
       root.dataset.connection = value;
       renderCounts();
@@ -163,11 +160,7 @@ function createUI(lobby, area, onExit, onCharacter, onRetry, chatUI) {
       $("#town-coordinates").textContent = `${Math.floor(x / area.cellSize)}, ${area.h - 1 - Math.floor(y / area.cellSize)}`;
       root.dataset.x = String(Math.round(x)); root.dataset.y = String(Math.round(y));
     },
-    destroy() {
-      unwatchProfile(); releaseChatLayout(); compact.removeEventListener("change", layout);
-      plazaActions.append(options);
-      root.remove();
-    },
+    destroy() { unwatchProfile(); releaseChatLayout(); compact.removeEventListener("change", layout); root.remove(); },
   };
 }
 
@@ -181,15 +174,7 @@ export async function mountSouthGateTown({ lobby, area, three, camera, tileSize,
   let captainUI = null;
   let servicesUI = null;
   let quickParty = null;
-  const townLook = base => ({ ...base, artifact: guildService?.currentArtifact() });
-  let currentLook = townLook(look), lookSeq = 0;
-  function publishLook(base) {
-    const next = townLook(base);
-    if (disposed || JSON.stringify(next) === JSON.stringify(currentLook)) return;
-    currentLook = next;
-    lookSeq++;
-    void network?.sendLook(currentLook, lookSeq).catch(() => {});
-  }
+  let currentLook = look, lookSeq = 0;
   let seq = 0;
   const motionGate = createMotionGate(area.speed);
   let previous = { x: lobby.player.x, y: lobby.player.y }, velocity = { x: 0, y: 0 };
@@ -218,7 +203,6 @@ export async function mountSouthGateTown({ lobby, area, three, camera, tileSize,
     busy: () => !!(partyUI?.working || quickParty?.seeking || pvpChallenges?.busy),
     warParty: () => partyUI?.room ? partyUI.warParty() : undefined,
     takeWarParty: () => partyUI?.takeWarParty(),
-    refreshArtifact: () => publishLook(currentLook),
     syncGuild: chatUI.syncGuild, readingGuild: () => chatUI.chat.currentChannel === "guild",
     refresh() {
       paintGuildBadge(lobby.nameLabel, guildService.badge());
@@ -256,6 +240,78 @@ export async function mountSouthGateTown({ lobby, area, three, camera, tileSize,
     else if (!disposed && controller?.room && party.resume) chatUI.system(controller.expedition ? uiText("隊伍仍保留。隊員按「準備」後，隊長就能在組隊小視窗按「出發」。") : uiText("戰鬥結束，隊伍仍保留。全員準備後，隊長可以再次出發；不想繼續可在組隊視窗離開隊伍。"));
   }).catch(error => { party.resume?.close(); console.warn("[party] Could not mount", error.name); }) : Promise.resolve();
   chatUI.system(uiText("歡迎來到南門入口廣場。請在小地圖標示的範圍內活動。"));
+  spawnVirtualPlayers();
+  const botRespawn = setInterval(() => { if (disposed) { clearInterval(botRespawn); return; } if (![...lobby.others.keys()].some(id => String(id).startsWith("gm-bot-"))) spawnVirtualPlayers(); }, 5000);
+  // Local virtual players wandering the plaza so the town feels alive.
+  // They exist only on this device; they are not networked or synced.
+  function spawnVirtualPlayers() {
+    const botNames = ["阿哲", "小芬", "夜貓子", "奶茶半糖", "路過的騎士", "補師小安", "獵人阿凱", "法師星塵", "鐵匠大叔", "吟遊詩人", "舞孃小舞", "十字軍小光", "劍心", "影子刺客", "小月", "大熊", "阿亮", "珊珊", "老王", "小玉", "風行者", "火球法師", "冰霜女王", "雷電俠", "阿國", "美美", "小強", "阿花", "戰神呂布", "射手座", "聖光騎士", "暗影行者", "小草", "阿明", "玲玲", "大頭", "小飛", "阿珍", "勇者無懼", "魔法少女", "弓箭手小林", "治療師", "坦克大哥", "輸出機器", "划水王", "歐皇本皇", "非洲酋長", "肝帝", "鹹魚翻身", "路人甲"];
+    const jobCycle = [
+      { job: "swordsman", gender: "m" }, { job: "acolyte", gender: "f" },
+      { job: "thief", gender: "m" }, { job: "mage", gender: "f" },
+      { job: "knight", gender: "m" }, { job: "priest", gender: "f" },
+      { job: "archer", gender: "m" }, { job: "merchant", gender: "m" },
+      { job: "bard", gender: "m" }, { job: "dancer", gender: "f" },
+      { job: "crusader", gender: "f" }, { job: "mage", gender: "m" },
+    ];
+    const bots = botNames.map((name, i) => {
+      const base = jobCycle[i % jobCycle.length];
+      return { name, job: base.job, gender: base.gender, hair: (i * 3 + 1) % 18, hairColor: i % 6, cloth: i % 4 };
+    });
+    const phrases = ["有人要組隊嗎？", "今天南門好熱鬧", "剛打完一場，休息一下", "賣卡片喔～", "這裡風景不錯", "等等去打王", "補師求組", "有人看到我的寵物嗎？", "精練又爆了…", "新來的嗎？歡迎！"];
+    const cell = area.cellSize;
+    const randomPoint = (radiusCells = 22) => {
+      for (let tries = 0; tries < 60; tries++) {
+        const angle = Math.random() * Math.PI * 2;
+        const radius = Math.sqrt(Math.random()) * radiusCells * cell;
+        const x = area.spawn.x + Math.cos(angle) * radius;
+        const y = area.spawn.y + Math.sin(angle) * radius;
+        if (area.contains(x, y)) return { x, y };
+      }
+      return { x: area.spawn.x, y: area.spawn.y };
+    };
+    bots.forEach((bot, index) => {
+      const id = `gm-bot-${index + 1}`;
+      if (lobby.others.has(id)) return;
+      const start = randomPoint(16);
+      lobby.addOther({
+        id, name: bot.name, x: start.x, y: start.y, f: 0,
+        look: { job: jobs?.has(bot.job) ? bot.job : (look?.job ?? "novice"), gender: bot.gender, hair: bot.hair, hairColor: bot.hairColor, cloth: bot.cloth, equip: {} },
+      });
+      const avatar = lobby.others.get(id);
+      if (!avatar) return;
+      avatar.label.classList.add("town-player-name");
+      let target = randomPoint();
+      let pauseUntil = performance.now() + Math.random() * 3000;
+      let nextPhrase = performance.now() + 30000 + Math.random() * 120000;
+      avatar.update = dt => {
+        if (disposed) return;
+        const now = performance.now();
+        let dx = 0, dy = 0;
+        if (now >= pauseUntil) {
+          const vx = target.x - avatar.x, vy = target.y - avatar.y;
+          const dist = Math.hypot(vx, vy);
+          if (dist < cell * 0.6) {
+            target = randomPoint();
+            pauseUntil = now + 1000 + Math.random() * 4000;
+          } else {
+            const step = Math.min(dist, area.speed * 0.42 * dt);
+            const next = area.resolve(avatar.x, avatar.y, avatar.x + vx / dist * step, avatar.y + vy / dist * step);
+            dx = next.x - avatar.x; dy = next.y - avatar.y;
+            if (Math.hypot(dx, dy) < 0.01) { target = randomPoint(); pauseUntil = now + 500; }
+            avatar.x = next.x; avatar.y = next.y;
+          }
+        }
+        const facing = Math.round(Math.atan2(dy, dx) / (Math.PI * 2) * 256) & 255;
+        avatar.pet?.update(dt, avatar.x, avatar.y);
+        if (avatar.player) applyPeerPose(avatar.player, { x: avatar.x, y: avatar.y }, facing, dx, dy, dt);
+        if (now >= nextPhrase) {
+          nextPhrase = now + 90000 + Math.random() * 180000;
+          if (Math.random() < 0.4) lobby.bubble?.(id, phrases[Math.floor(Math.random() * phrases.length)]);
+        }
+      };
+    });
+  }
   const makeMotion = () => {
     const p = lobby.player;
     const base = { x: p.x, y: p.y, at: Date.now(), seq, f: encodeFacing(p) };
@@ -281,7 +337,10 @@ export async function mountSouthGateTown({ lobby, area, three, camera, tileSize,
     nativeSetAvatar.call(lobby, parts, nextLook, profile);
     captainUI?.refresh();
     servicesUI?.refresh();
-    if (nextLook) publishLook(nextLook);
+    if (nextLook && JSON.stringify(nextLook) !== JSON.stringify(currentLook)) {
+      currentLook = nextLook; lookSeq++;
+      void network?.sendLook(currentLook, lookSeq).catch(() => {});
+    }
   };
   function setMotion(peerId, motion) {
     const peer = remote.get(peerId);
@@ -347,14 +406,7 @@ export async function mountSouthGateTown({ lobby, area, three, camera, tileSize,
           paintGuildBadge(lobby.others.get(peerId)?.label, badge);
           if (lobby.menu?.id === peerId) lobby.menu.updateGuild?.();
         },
-        onLook: (peerId, nextLook) => {
-          const peer = lobby.others.get(peerId);
-          if (disposed || !peer) return;
-          // A cosmetic-only change keeps the current sprite, animation and pose.
-          const previous = { ...peer.look, artifact: undefined };
-          if (JSON.stringify(previous) === JSON.stringify({ ...nextLook, artifact: undefined })) peer.look = nextLook;
-          else peer.setLook(nextLook);
-        },
+        onLook: (peerId, nextLook) => { if (!disposed) lobby.others.get(peerId)?.setLook(nextLook); },
         onStatus: value => { if (!disposed && generation === bootGeneration) ui.status(value); },
         onCount: number => { if (!disposed && generation === bootGeneration) ui.count(number); },
         onChat: message => { if (!disposed) { chatUI.message(message); if(message.origin!=="battle"&&remote.has(message.id))lobby.bubble(message.id, message.text); } },
@@ -390,16 +442,11 @@ export async function mountSouthGateTown({ lobby, area, three, camera, tileSize,
   lobby.onlineEl.onclick = null;
   lobby.onlineEl.classList.remove("pick");
   const stop = () => { lobby.keys.clear(); lobby.movePath = null; velocity = { x: 0, y: 0 }; motionGate.reset(); };
-  ui.options.addEventListener("click", stop);
   const visibility = () => { if (document.hidden) { stop(); lobby.sendPosition(0.016); } else network?.resync(); };
   const escape = event => {
-    if (event.key !== "Escape" || event.target?.closest?.("#lobby-chat, #player-menu, #game-friends, #game-guild, #guild-war, #cloud-save") || document.querySelector(".overlay:not(.hidden)")) return;
-    // Let the game's normal Escape shortcut open settings outside chat rooms.
-    if (rooms.current || event.repeat) {
-      event.preventDefault(); event.stopImmediatePropagation();
-      return;
-    }
-    stop();
+    if (event.key !== "Escape" || event.target?.closest?.("#lobby-chat, #game-friends, #game-guild, #guild-war, #cloud-save") || document.querySelector(".overlay:not(.hidden)")) return;
+    event.preventDefault(); event.stopImmediatePropagation();
+    chatUI.input.blur(); stop();
   };
   const pageHide = () => { bootGeneration++; void network?.close(); network = null; };
   const pageShow = event => { if (event.persisted && !disposed) void boot(); };
@@ -433,7 +480,6 @@ export async function mountSouthGateTown({ lobby, area, three, camera, tileSize,
       whisperIdentity.close?.();
       lobby.setAvatar = nativeSetAvatar;
       restoreCamera();
-      ui.options.removeEventListener("click", stop);
       window.removeEventListener("blur", stop); document.removeEventListener("visibilitychange", visibility);
       window.removeEventListener("keydown", escape, true); window.removeEventListener("pagehide", pageHide); window.removeEventListener("pageshow", pageShow);
       window.removeEventListener("offline", offline); window.removeEventListener("online", online);
