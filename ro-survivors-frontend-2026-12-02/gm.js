@@ -90,6 +90,9 @@
         tiers[g.itemId] = Math.max(tiers[g.itemId] || 0, tier);
         localStorage.setItem("ro-survivors.gm-card-tiers.v1", JSON.stringify(tiers));
         window.__GM.cardTiers = tiers;
+        // Mid-session claim: rescale the live registry now (idempotent),
+        // so card face text and applied stats match the 改階 without reload.
+        try { if (window.__GM.applyCardTier) window.__GM.applyCardTier(g.itemId, tiers[g.itemId]); } catch (e) {}
       }
     } else if (g.type === "material" && Number.isSafeInteger(g.itemId)) {
       account.materials[g.itemId] = (account.materials[g.itemId] || 0) + qty;
