@@ -1,72 +1,150 @@
 {
   "date": "2026-12-28",
-  "updatedAt": "2026-12-28T09:14:23.740093+08:00",
+  "updatedAt": "2026-12-28T13:14:34.165910+08:00",
   "articles": [
     {
-      "title": "華邦電資訊系統遭駭 資料是否外洩在調查評估中",
+      "title": "新北跨河煙火移至金色水岸 31日下午淡水老街等路段交管",
+      "category": "地方",
+      "publishedAt": "2026-12-28T12:36:24+08:00",
+      "url": "https://www.cna.com.tw/news/aloc/202612280081.aspx"
+    },
+    {
+      "title": "屏東追星季1/2登場 恆春賞象限儀座流星雨",
+      "category": "地方",
+      "publishedAt": "2026-12-28T12:33:19+08:00",
+      "url": "https://www.cna.com.tw/news/aloc/202612280079.aspx"
+    },
+    {
+      "title": "彰縣有線電視明年費率不變 低收入戶續享半價優惠",
+      "category": "地方",
+      "publishedAt": "2026-12-28T12:31:17+08:00",
+      "url": "https://www.cna.com.tw/news/aloc/202612280078.aspx"
+    },
+    {
+      "title": "台大年輕醫師不幸事件 院方澄清無阻擋離職",
+      "category": "生活",
+      "publishedAt": "2026-12-28T12:25:13+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612280076.aspx"
+    },
+    {
+      "title": "托盟體檢六都托育 籲擴充公托、保母人力",
+      "category": "生活",
+      "publishedAt": "2026-12-28T12:24:11+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612280075.aspx"
+    },
+    {
+      "title": "鄭正鈐新竹服務處及國會辦公室遭搜索 服務處：了解中",
+      "category": "地方",
+      "publishedAt": "2026-12-28T12:06:07+08:00",
+      "url": "https://www.cna.com.tw/news/asoc/202612280073.aspx"
+    },
+    {
+      "title": "新台幣午盤持平 暫收33.043元",
       "category": "財經",
-      "publishedAt": "2026-12-28T08:23:01+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612280015.aspx"
+      "publishedAt": "2026-12-28T12:05:04+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612280072.aspx"
     },
     {
-      "title": "法人：台股2026年封關倒數 年底作帳行情受關注",
+      "title": "南投竹山紫南宮元旦發羊年錢母 吃丁酒恢復現煮",
+      "category": "地方",
+      "publishedAt": "2026-12-28T12:04:02+08:00",
+      "url": "https://www.cna.com.tw/news/aloc/202612280071.aspx"
+    },
+    {
+      "title": "Taiwan PASS銷售超過10萬張 觀光署：年底前需開通",
+      "category": "生活",
+      "publishedAt": "2026-12-28T11:52:58+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612280069.aspx"
+    },
+    {
+      "title": "馬德案引防逃爭議 劍青檢改籲逃亡後羈押期限重新起算",
+      "category": "社會",
+      "publishedAt": "2026-12-28T11:48:54+08:00",
+      "url": "https://www.cna.com.tw/news/asoc/202612280067.aspx"
+    },
+    {
+      "title": "北市跨年晚會估20萬人參加 衛生局設醫護站、救護車待命",
+      "category": "地方",
+      "publishedAt": "2026-12-28T11:47:52+08:00",
+      "url": "https://www.cna.com.tw/news/aloc/202612280066.aspx"
+    },
+    {
+      "title": "川崎重工社長：人形機器人難取代專用設備 量產效益有限",
+      "category": "科技",
+      "publishedAt": "2026-12-28T11:22:49+08:00",
+      "url": "https://www.cna.com.tw/news/ait/202612280065.aspx"
+    },
+    {
+      "title": "鄭正鈐國會辦公室遭搜索 立法院：對案情無所悉",
+      "category": "政治",
+      "publishedAt": "2026-12-28T11:19:37+08:00",
+      "url": "https://www.cna.com.tw/news/aipl/202612280059.aspx"
+    },
+    {
+      "title": "晨暉更名保瑞威德健康 打造跨國消費健康平台",
       "category": "財經",
-      "publishedAt": "2026-12-28T07:44:52+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612280011.aspx"
+      "publishedAt": "2026-12-28T11:17:26+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612280054.aspx"
     },
     {
-      "title": "落日飛車世界巡演10年 登美國獨立音樂重鎮KEXP電台",
-      "category": "娛樂",
-      "publishedAt": "2026-12-28T07:43:50+08:00",
-      "url": "https://www.cna.com.tw/news/amov/202612280010.aspx"
+      "title": "男子朝柯文哲丟雞蛋波及2志工 獲不起訴處分",
+      "category": "社會",
+      "publishedAt": "2026-12-28T11:17:24+08:00",
+      "url": "https://www.cna.com.tw/news/asoc/202612280053.aspx"
     },
     {
-      "title": "川普改口拒簽晶片管制法案 稱傷美中關係與美農民",
-      "category": "國際",
-      "publishedAt": "2026-12-28T06:12:45+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612280009.aspx"
+      "title": "電子股低檔回升 台股震盪逾千點指數一度翻紅",
+      "category": "財經",
+      "publishedAt": "2026-12-28T11:09:22+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612280052.aspx"
     },
     {
-      "title": "川普政府考慮對古巴動武 民主黨議員齊聲反對",
-      "category": "國際",
-      "publishedAt": "2026-12-28T05:17:42+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612280008.aspx"
+      "title": "環境部發布反漂綠指引 籲企業落實永續行動",
+      "category": "生活",
+      "publishedAt": "2026-12-28T11:08:20+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612280051.aspx"
     },
     {
-      "title": "塞爾維亞總統大選 學生運動宣布自家候選人高票當選",
-      "category": "國際",
-      "publishedAt": "2026-12-28T05:02:39+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612280007.aspx"
+      "title": "宜縣議員當選人黃士駿涉買票 檢方起訴將提當選無效",
+      "category": "社會",
+      "publishedAt": "2026-12-28T11:07:17+08:00",
+      "url": "https://www.cna.com.tw/news/asoc/202612280050.aspx"
     },
     {
-      "title": "擔憂政治與AI不確定性 美國民眾增加買槍囤糧",
-      "category": "國際",
-      "publishedAt": "2026-12-28T04:08:36+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612280006.aspx"
+      "title": "麥當勞員工遭顧客潑飲料 公司：嚴厲譴責",
+      "category": "生活",
+      "publishedAt": "2026-12-28T11:06:15+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612280049.aspx"
     },
     {
-      "title": "DeepSeek等中國AI加速轉向華為晶片 減輕輝達依賴",
+      "title": "「雄挺利」青創貸款利息補貼 元旦正式受理申請",
+      "category": "地方",
+      "publishedAt": "2026-12-28T10:57:13+08:00",
+      "url": "https://www.cna.com.tw/news/aloc/202612280048.aspx"
+    },
+    {
+      "title": "桃園機場優先通道增3類別 12/31起試辦每日估服務600人次",
+      "category": "生活",
+      "publishedAt": "2026-12-28T10:49:09+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612280046.aspx"
+    },
+    {
+      "title": "立專法強制轉介高風險學生？鄭英耀：願集思廣益",
+      "category": "政治",
+      "publishedAt": "2026-12-28T10:48:07+08:00",
+      "url": "https://www.cna.com.tw/news/aipl/202612280045.aspx"
+    },
+    {
+      "title": "中企抵制Anthropic 理由是拆書掃描且對中國用戶設限",
       "category": "兩岸",
-      "publishedAt": "2026-12-28T03:01:33+08:00",
-      "url": "https://www.cna.com.tw/news/acn/202612280005.aspx"
+      "publishedAt": "2026-12-28T10:47:04+08:00",
+      "url": "https://www.cna.com.tw/news/acn/202612280044.aspx"
     },
     {
-      "title": "川普宣布將下令 全面禁止美國匯款至索馬利亞",
-      "category": "國際",
-      "publishedAt": "2026-12-28T02:26:30+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612280004.aspx"
-    },
-    {
-      "title": "憂美對古巴動武 加勒比海共同體表態願斡旋",
-      "category": "國際",
-      "publishedAt": "2026-12-28T01:20:27+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612280003.aspx"
-    },
-    {
-      "title": "紐時：美軍機密報告揭伊朗戰爭失誤 不改恐難贏中國",
-      "category": "國際",
-      "publishedAt": "2026-12-28T00:53:25+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612280002.aspx"
+      "title": "中國略下調2025年GDP最終數據 年增率5%不變",
+      "category": "兩岸",
+      "publishedAt": "2026-12-28T10:43:02+08:00",
+      "url": "https://www.cna.com.tw/news/acn/202612280043.aspx"
     }
   ]
 }
