@@ -1,0 +1,26 @@
+name: align-1230
+on:
+  push:
+    branches: [upstream-1230]
+permissions:
+  contents: write
+jobs:
+  align:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: upstream-1230
+          fetch-depth: 0
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git fetch origin main
+          git checkout origin/main -- ro-survivors-frontend-2026-12-02
+          git checkout origin/main -- tests
+          git rm -r --cached --ignore-unmatch ro-survivors-frontend-2026-12-02/assets >/dev/null 2>&1 || true
+          git checkout HEAD -- ro-survivors-frontend-2026-12-02/assets
+          git add -A
+          git diff --cached --quiet || git commit -m "align: sync frontend+build+extensions+tests from main (keep upstream assets)"
+          git push origin upstream-1230
