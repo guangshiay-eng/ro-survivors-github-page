@@ -1,150 +1,60 @@
 {
-  "date": "2026-12-29",
-  "updatedAt": "2026-12-29T21:01:26.441649+08:00",
+  "date": "2026-12-30",
+  "updatedAt": "2026-12-30T04:51:07.247747+08:00",
   "articles": [
     {
-      "title": "美軍空襲古巴哈瓦那 新加坡深表關切籲和平對話",
+      "title": "美軍空襲古巴聯合國召開緊急會議 美大使提解除禁運4要求",
       "category": "國際",
-      "publishedAt": "2026-12-29T20:40:37+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612290310.aspx"
+      "publishedAt": "2026-12-30T04:20:35+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612300010.aspx"
     },
     {
-      "title": "鄭宜農高雄首唱新歌 合體黃浩庭見證10年友誼",
-      "category": "娛樂",
-      "publishedAt": "2026-12-29T20:20:31+08:00",
-      "url": "https://www.cna.com.tw/news/amov/202612290307.aspx"
+      "title": "國際太空站更換冷卻泵 兩太空人成功完成任務",
+      "category": "科技",
+      "publishedAt": "2026-12-30T04:02:32+08:00",
+      "url": "https://www.cna.com.tw/news/ait/202612300009.aspx"
     },
     {
-      "title": "立委關注台糖土地活化 審計長：已要求建立良好管理制度",
-      "category": "政治",
-      "publishedAt": "2026-12-29T20:08:26+08:00",
-      "url": "https://www.cna.com.tw/news/aipl/202612290305.aspx"
+      "title": "SpaceX申請美國核准 部署605枚月球通訊衛星",
+      "category": "科技",
+      "publishedAt": "2026-12-30T03:10:29+08:00",
+      "url": "https://www.cna.com.tw/news/ait/202612300008.aspx"
     },
     {
-      "title": "美國攻擊古巴 能源專家示警：恐危及油氣運輸",
+      "title": "民主黨擬加強AI審查 馬斯克等科技大咖明年2/9赴眾院作證",
       "category": "國際",
-      "publishedAt": "2026-12-29T19:57:24+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612290304.aspx"
+      "publishedAt": "2026-12-30T03:08:27+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612300007.aspx"
     },
     {
-      "title": "黃立成任商業實境秀評審 談投資虧損認不只賠11億",
-      "category": "娛樂",
-      "publishedAt": "2026-12-29T19:55:22+08:00",
-      "url": "https://www.cna.com.tw/news/amov/202612290303.aspx"
+      "title": "Google資料外洩 駭客竊取兩款Gemini模型程式碼",
+      "category": "科技",
+      "publishedAt": "2026-12-30T02:04:24+08:00",
+      "url": "https://www.cna.com.tw/news/ait/202612300006.aspx"
     },
     {
-      "title": "財部公告醫師加班費免稅標準 明年5月報稅適用",
+      "title": "美國空襲古巴 基輔憂轉移注意力、削弱國際援烏力道",
+      "category": "國際",
+      "publishedAt": "2026-12-30T01:36:22+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612300005.aspx"
+    },
+    {
+      "title": "投資人關注古巴局勢發展 歐股收盤走勢不一",
       "category": "財經",
-      "publishedAt": "2026-12-29T19:52:20+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612290302.aspx"
+      "publishedAt": "2026-12-30T01:16:19+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612300004.aspx"
     },
     {
-      "title": "傳藝金曲獎「音樂類」取消最佳影音出版獎 新增評審團獎",
-      "category": "生活",
-      "publishedAt": "2026-12-29T19:49:17+08:00",
-      "url": "https://www.cna.com.tw/news/acul/202612290301.aspx"
-    },
-    {
-      "title": "中國電動車布局匈牙利進軍歐洲 學者：影響力恐減弱",
+      "title": "美國攻擊古巴 聯合國秘書長籲停止軍事行動",
       "category": "國際",
-      "publishedAt": "2026-12-29T19:47:15+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612290300.aspx"
+      "publishedAt": "2026-12-30T00:48:17+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612300003.aspx"
     },
     {
-      "title": "台中公車自撞釀22傷 何欣純赴醫院探視傷者",
-      "category": "地方",
-      "publishedAt": "2026-12-29T19:45:13+08:00",
-      "url": "https://www.cna.com.tw/news/aloc/202612290299.aspx"
-    },
-    {
-      "title": "韓國會通過擴大海外反海盜任務範圍 更靠近荷莫茲海峽",
+      "title": "川普：俄烏再換俘1400人 盼雙方遵守新年假期停火承諾",
       "category": "國際",
-      "publishedAt": "2026-12-29T19:35:11+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612290298.aspx"
-    },
-    {
-      "title": "金管會元旦4新制 機車駕訓投保獎勵200元、保單紓困開辦",
-      "category": "財經",
-      "publishedAt": "2026-12-29T19:31:09+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612290297.aspx"
-    },
-    {
-      "title": "LINE收到不明壓縮檔 資安署示警暗藏惡意程式勿開啟",
-      "category": "財經",
-      "publishedAt": "2026-12-29T19:29:06+08:00",
-      "url": "https://www.cna.com.tw/news/ahel/202612290296.aspx"
-    },
-    {
-      "title": "鴻海子公司加碼122億元 布局越南電動車零件",
-      "category": "財經",
-      "publishedAt": "2026-12-29T19:24:04+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612290295.aspx"
-    },
-    {
-      "title": "醫美診所施打過量牛奶針致死 醫師判刑10月緩刑2年",
-      "category": "社會",
-      "publishedAt": "2026-12-29T19:22:02+08:00",
-      "url": "https://www.cna.com.tw/news/asoc/202612290294.aspx"
-    },
-    {
-      "title": "路透：中國再大量採購美國黃豆 接近完成每年2500公噸目標",
-      "category": "兩岸",
-      "publishedAt": "2026-12-29T19:12:00+08:00",
-      "url": "https://www.cna.com.tw/news/acn/202612290293.aspx"
-    },
-    {
-      "title": "美國攻擊古巴 日本籲局勢降溫未點名批美",
-      "category": "國際",
-      "publishedAt": "2026-12-29T19:07:58+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612290292.aspx"
-    },
-    {
-      "title": "奈及利亞卡車失控翻覆 釀41死71傷",
-      "category": "國際",
-      "publishedAt": "2026-12-29T19:07:56+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612290291.aspx"
-    },
-    {
-      "title": "泰山男疑酒後毆打老父重傷命危 警逮人送辦",
-      "category": "社會",
-      "publishedAt": "2026-12-29T19:04:53+08:00",
-      "url": "https://www.cna.com.tw/news/asoc/202612290290.aspx"
-    },
-    {
-      "title": "國道科技執法未繫安全帶 前11月取締逾1.75萬件",
-      "category": "生活",
-      "publishedAt": "2026-12-29T19:03:51+08:00",
-      "url": "https://www.cna.com.tw/news/ahel/202612290289.aspx"
-    },
-    {
-      "title": "台南歸仁水管破裂路面下陷 3155用水戶受影響",
-      "category": "地方",
-      "publishedAt": "2026-12-29T19:02:49+08:00",
-      "url": "https://www.cna.com.tw/news/aloc/202612290288.aspx"
-    },
-    {
-      "title": "泰國慈善網紅涉詐跌落神壇 評論：媒體造神失控縮影",
-      "category": "國際",
-      "publishedAt": "2026-12-29T18:55:47+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612290287.aspx"
-    },
-    {
-      "title": "從下令到轟炸 美軍空襲古巴關鍵32分鐘",
-      "category": "國際",
-      "publishedAt": "2026-12-29T18:54:45+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612290286.aspx"
-    },
-    {
-      "title": "新北創力坊3年助新創團隊募資4.8億元 奪國家新創獎",
-      "category": "地方",
-      "publishedAt": "2026-12-29T18:50:42+08:00",
-      "url": "https://www.cna.com.tw/news/aloc/202612290285.aspx"
-    },
-    {
-      "title": "英業達增資北美子公司逾19億元 擴大AI伺服器布局",
-      "category": "財經",
-      "publishedAt": "2026-12-29T18:46:40+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612290284.aspx"
+      "publishedAt": "2026-12-30T00:47:14+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612300002.aspx"
     }
   ]
 }
