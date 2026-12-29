@@ -1,0 +1,27 @@
+name: align-1229
+on:
+  push:
+    branches: [upstream-1229]
+permissions:
+  contents: write
+jobs:
+  align:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: align
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          UP=$(git rev-parse HEAD^)
+          git fetch origin main
+          git rm -r -f -q --ignore-unmatch -- ro-survivors-frontend-2026-12-02 tests
+          git checkout origin/main -- ro-survivors-frontend-2026-12-02 tests
+          git rm -r -f -q --ignore-unmatch -- ro-survivors-frontend-2026-12-02/assets
+          git checkout "$UP" -- ro-survivors-frontend-2026-12-02/assets
+          git rm -f -q --ignore-unmatch -- .github/workflows/align-1229.yml
+          git add -A
+          git commit -m "align: sync frontend+build+extensions+tests from main, keep upstream assets"
+          git push origin HEAD:upstream-1229
