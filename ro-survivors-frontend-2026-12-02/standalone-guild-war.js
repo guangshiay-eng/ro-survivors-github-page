@@ -1,4 +1,3 @@
-import { enterBattle, leaveBattle, battleMessage } from "./standalone-battle-entry.js";
 import {uiText} from "./standalone-ui-text.js";
 import { warRanking } from "./standalone-guild-war-ranking.js";
 import { mountWarHistory } from "./standalone-guild-war-history.js";
@@ -98,7 +97,6 @@ export function openGuildWar({profile,guild,member,native,current,emblem,ticket,
   document.body.append(root);
   const memory=warLoadout(member,job,undefined,gender),saved=memory.read();
   const advancedJob=def.advancements?.[gender]===current?.advancedJob?current?.advancedJob:undefined;
-  let admission=null,entryConfig;
   let build=saved?.build??freshBuild(job),page="talents",endpoint,round,arena,socket,renew,retry,timeout,entryEpoch,disposed=false;
   // Keep the last visit's kit editable for the rest of this round. A new
   // round or a change of advancement starts from the character's own tree.
@@ -909,7 +907,6 @@ export function openGuildWar({profile,guild,member,native,current,emblem,ticket,
         serverCards=available;
         refreshCardOptions?.();
       }
-      entryConfig=next.battleEntry;
       setRound(next);
       validUntil=began+Math.min(5000,next.end-next.now-1000);
       if(records||settled)return next;
@@ -930,10 +927,9 @@ export function openGuildWar({profile,guild,member,native,current,emblem,ticket,
       return null;
     }
   }
-  function stop(disconnected=false){
+  function stop(){
     clearTimeout(timeout);clearTimeout(retry);clearTimeout(renew);
-    const old=socket;socket=null;old?.close(1000);
-    if(!disconnected){leaveBattle(endpoint,admission?.entry);admission=null;}
+    const old=socket;socket=null;old?.close();
     connecting=false;tools.inert=nav.inert=content.inert=false;
   }
   function report(message){
@@ -1068,7 +1064,7 @@ export function openGuildWar({profile,guild,member,native,current,emblem,ticket,
     try{
       // A pass is single-use. Only request it on entry, in parallel with
       // status if that lookup is still running or needs refreshing.
-      const state=await loadStatus(rejoin);
+      const [state,pass]=await Promise.all([loadStatus(rejoin),grouped?null:ticket()]);
       if(disposed||returning)return;
       if(!rejoin&&JSON.stringify(party)!==JSON.stringify(getParty()))return fail(labels.party);
       if(rejoin&&state?.cancelledStart===start)return fail(labels.cancelled);
@@ -1083,13 +1079,6 @@ export function openGuildWar({profile,guild,member,native,current,emblem,ticket,
         const missing=warCards(build).filter(id=>!supported(id));
         if(missing.length)return reviewCards(missing);
       }
-      if(!admission){
-        const access=await enterBattle(endpoint,"guild",entryConfig);
-        if(disposed||returning||!connecting){leaveBattle(endpoint,access?.entry);return;}
-        admission=access;
-      }
-      const pass=grouped?null:await ticket();
-      if(disposed||returning||!connecting)return;
       if(!grouped&&!pass)return fail(labels.membership);
       const url=new URL(endpoint);
       url.protocol=url.protocol==="https:"?"wss:":"ws:";
@@ -1098,9 +1087,9 @@ export function openGuildWar({profile,guild,member,native,current,emblem,ticket,
       const guildArt=new Map();
       timeout=setTimeout(()=>{if(ws===socket)ws.close();},9000);
       const display={name:profile.name,look:warAppearance(job,profile.look,build.gear)};
-      const join=token=>ws.send(JSON.stringify({t:"join",v:WAR_PROTOCOL,start:round.start,entry:admission?.entry,token,profile:display,build,
+      const join=token=>ws.send(JSON.stringify({t:"join",v:WAR_PROTOCOL,start:round.start,token,profile:display,build,
         reconnect:rejoin,...rejoin?{epoch:entryEpoch}:{}}));
-      ws.onopen=()=>grouped?ws.send(JSON.stringify({t:"party",v:WAR_PROTOCOL,start:round.start,entry:admission?.entry,party})):join(pass);
+      ws.onopen=()=>grouped?ws.send(JSON.stringify({t:"party",v:WAR_PROTOCOL,start:round.start,party})):join(pass);
       ws.onmessage=async event=>{
         if(disposed||socket!==ws)return;
         const packet=JSON.parse(event.data);
@@ -1136,7 +1125,6 @@ export function openGuildWar({profile,guild,member,native,current,emblem,ticket,
           return;
         }
         if(packet.t==="error"){
-          if(packet.error?.startsWith("battle_"))return fail(battleMessage(packet.error));
           if(packet.error==="respawning"&&packet.retryAfterMs>0){
             rememberWait(packet.retryAfterMs,packet.epoch,grouped);
             if(rejoin&&arena){stop();return resumeAfterDeath();}
@@ -1180,9 +1168,9 @@ export function openGuildWar({profile,guild,member,native,current,emblem,ticket,
           arena?.receive(packet);
         }else if(scene?.buffer)scene.buffer(packet);else arena?.receive(packet);
       };
-      ws.onclose=event=>{
+      ws.onclose=()=>{
         if(disposed||socket!==ws)return;
-        stop(event.code!==1000&&event.code!==1008);
+        stop();
         if(victory){arena?.suspend();return recoverCapture();}
         if(!arena||++retries>3)return fail(uiText("戰場連線中斷，請重新加入。"));
         arena.suspend();
@@ -1190,7 +1178,7 @@ export function openGuildWar({profile,guild,member,native,current,emblem,ticket,
         if(wait)return resumeAfterDeath();
         retry=setTimeout(()=>connect(true),1200*retries);
       };
-    }catch(error){if(!disposed)fail(error.message?.startsWith("battle_")?battleMessage(error.message):uiText("無法驗證會籍，請重新開啟公會戰。"));}
+    }catch{if(!disposed)fail(uiText("無法驗證會籍，請重新開啟公會戰。"));}
   }
   function finish(result){
     settled=true;

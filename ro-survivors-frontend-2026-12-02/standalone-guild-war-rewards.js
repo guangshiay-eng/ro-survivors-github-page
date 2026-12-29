@@ -209,7 +209,7 @@ export const upgrades = {
   "advanced_special_singer": ["cd","duration"],
   "advanced_scream": ["dmg","cd","area"],
   "sanctuary": ["dmg","cd","area","duration"],
-  "safety_wall": ["cd"],
+  "safety_wall": ["cd","duration"],
   "benedictio": ["cd","area","dmg"],
   "magnus_exorcismus": ["dmg","cd","count","area"],
   "impositio": ["cd","duration"],
