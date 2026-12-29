@@ -1,7 +1,79 @@
 {
   "date": "2026-12-29",
-  "updatedAt": "2026-12-29T04:48:31.269336+08:00",
+  "updatedAt": "2026-12-29T09:53:50.702747+08:00",
   "articles": [
+    {
+      "title": "116年育兒新制懶人包 產假14週、育兒假60天",
+      "category": "生活",
+      "publishedAt": "2026-12-29T08:53:16+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612290023.aspx"
+    },
+    {
+      "title": "防堵AI破解加密機制 Google推Gemini防護措施",
+      "category": "科技",
+      "publishedAt": "2026-12-29T08:46:14+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612290022.aspx"
+    },
+    {
+      "title": "吳德榮：跨年夜大台北、東部轉偶雨 元旦起冷空氣漸進式南下",
+      "category": "生活",
+      "publishedAt": "2026-12-29T08:31:07+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612290019.aspx"
+    },
+    {
+      "title": "俄羅斯飛彈闖芬蘭領空遭擊落 普丁認責致歉稱故障",
+      "category": "國際",
+      "publishedAt": "2026-12-29T08:16:05+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612290018.aspx"
+    },
+    {
+      "title": "安理會29日將開會討論美國攻擊古巴 歐盟籲局勢降溫尊重國際法",
+      "category": "國際",
+      "publishedAt": "2026-12-29T08:07:02+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612290017.aspx"
+    },
+    {
+      "title": "費半漲0.84%台指期夜盤揚 投顧：台股觀察反彈力道",
+      "category": "財經",
+      "publishedAt": "2026-12-29T07:55:00+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612290016.aspx"
+    },
+    {
+      "title": "美民主黨將主導國會 引用戰爭權力法限制古巴與中東戰事",
+      "category": "國際",
+      "publishedAt": "2026-12-29T07:48:58+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612290015.aspx"
+    },
+    {
+      "title": "美軍攻擊古巴 巴西總統憂衝突波及拉美擬致函聯合國",
+      "category": "國際",
+      "publishedAt": "2026-12-29T07:42:56+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612290014.aspx"
+    },
+    {
+      "title": "古巴遭空襲加劇地緣政治不確定性 美股多小幅收低",
+      "category": "財經",
+      "publishedAt": "2026-12-29T06:14:50+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612290013.aspx"
+    },
+    {
+      "title": "美元走強壓過地緣政治風險 國際油價下滑",
+      "category": "財經",
+      "publishedAt": "2026-12-29T05:40:47+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612290012.aspx"
+    },
+    {
+      "title": "中國DRAM大廠長鑫存儲 被美國防部移出黑名單",
+      "category": "國際",
+      "publishedAt": "2026-12-29T05:19:45+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612290011.aspx"
+    },
+    {
+      "title": "美軍空襲哈瓦那 古巴要求聯合國安理會開緊急會議",
+      "category": "國際",
+      "publishedAt": "2026-12-29T04:47:42+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612290010.aspx"
+    },
     {
       "title": "古巴總統首度在空襲後於電視露面 稱無意攻擊美國",
       "category": "國際",
