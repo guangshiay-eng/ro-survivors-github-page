@@ -1,3 +1,4 @@
+const __sp=(id,key,def)=>{const v=globalThis.__GM?.specialOverrides?.[id]?.[key];return typeof v==="number"&&Number.isFinite(v)?v:def};
 // Abyss Lake Underground Cave, a large expedition one step above the Glast Heim
 // Underprison. Its three native floors (abyss_01 to abyss_03) share one map file
 // and every resident is a dragon. The run itself is in standalone-abyss-raid.js.
@@ -63,7 +64,7 @@ export const ABYSS_STAGE = {
   map: "abyss_lake", bgm: "geffen_dungeon", runLength: 720, mvpTime: 300, jobCap: 100, jobExp: 4, mobExp: 3.65,
   syncWaveStats: true,
   start: ABYSS_FLOORS[0].start,
-  raidLevels: ABYSS_LEVELS, raidFloors: ABYSS_FLOORS, raidBurst: "破盾失敗・深淵爆發",
+  raidLevels: ABYSS_LEVELS,
   areas: ABYSS_FLOORS.map(({ name, x0, y0, x1, y1 }) => ({ name, x0, y0, x1, y1 })),
   // Three minutes of monsters per floor, then its boss.
   waves: [
@@ -111,8 +112,8 @@ export function pushProgress(ms) {
 }
 
 // Cards. Fire Pillar and Meteor Storm are the two fire spells of the RO card.
-export const NOVUS_BLIND = Object.freeze({ chance: .05, seconds: 3 });
-export const DETALE_WARD = Object.freeze({ chance: .05, seconds: 2 });
+export const NOVUS_BLIND = Object.freeze({ chance: .05, seconds: __sp(4383,"seconds",3) });
+export const DETALE_WARD = Object.freeze({ chance: .05, seconds: __sp(4386,"seconds",2) });
 const wizardFire = new Set(["fire_pillar", "meteor_storm"]);
 
 export function registerAbyssCards(define, { hp, hpPct, regen, vit, haste, extra, text }) {

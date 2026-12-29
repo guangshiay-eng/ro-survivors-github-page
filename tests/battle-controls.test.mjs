@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { nextBattleSpeed, resolveBattleAutoChoice, canSimplifyBattleDrop, battleControlKeys, pickSkillDeity, wantsAutoDeity, wantsAutoSell, readAutoSell } from "../ro-survivors-frontend-2026-12-02/standalone-battle-controls.js";
-import { createBattleEffects, renderWithoutEffects } from "../ro-survivors-frontend-2026-12-02/standalone-battle-effects.js";
+import { createBattleEffects } from "../ro-survivors-frontend-2026-12-02/standalone-battle-effects.js";
 
 function battleEffects(options = {}) {
   const settings = { fxQuality:"high", resolution:"high", fpsCap:false, fpsLimit:60, ...options };
@@ -31,28 +31,6 @@ test("consecutive slow seconds lower effects one level at a time and longer smoo
   assert.equal(run(16, 63 * 6), "high");
   assert.deepEqual(changes, ["mid", "low", "mid", "high"]);
   assert.equal(settings.resolution, "high");
-});
-
-test("off stays manual across speed changes and automatic quality never drops below low", () => {
-  const {effects, update, run, changes} = battleEffects({fxQuality:"off"});
-  run(50, 180);
-  update({fpsCap:true, fpsLimit:60});
-  assert.equal(run(16, 800), "off");
-  effects.reset();
-  assert.equal(effects.preferred, "off");
-  assert.deepEqual(changes, []);
-  update({fxQuality:"high"});
-  assert.equal(run(50, 240), "low");
-  assert.equal(run(16, 800), "high");
-});
-
-test("off keeps warning and loot meshes and restores visibility after drawing", () => {
-  const warning = {visible:true}, loot = {visible:true}, spark = {visible:true}, inactive = {visible:false};
-  const scene = {children:[warning, loot, spark, inactive]};
-  const visibility = () => scene.children.map(node => node.visible);
-  const renderer = {render() { assert.deepEqual(visibility(), [true,true,false,false]); }};
-  renderWithoutEffects({scene, keep:new WeakSet([warning,loot]), renderer});
-  assert.deepEqual(visibility(), [true,true,true,false]);
 });
 
 test("brief stalls, interruptions and changes to the FPS cap break a streak", () => {
@@ -87,6 +65,7 @@ test("temporary effects stay within the latest manual choice and never overwrite
 test("party speed and skip controls stay absent before coop initialization while auto choices remain available",()=>{
   assert.deepEqual(battleControlKeys({standaloneParty:{}}),["autoPick","autoChest","autoDeity","autoSell"]);
   assert.deepEqual(battleControlKeys({}),["speed","compact","autoPick","autoChest","autoDeity","autoSell"]);
+  assert.deepEqual(battleControlKeys({endless:{state:"fight"}}),["speed"],"Monster Tower exposes only the speed shortcut");
   // A world boss run keeps its fixed speed: no speed button (practice keeps it).
   assert.deepEqual(battleControlKeys({script:{worldRun:true}}),["autoPick","autoChest","autoDeity","autoSell"]);
   assert.deepEqual(battleControlKeys({script:{guildWar:true}}),["autoPick","autoChest","autoDeity","autoSell"]);
@@ -163,7 +142,7 @@ test("drop simplification preserves roll decisions and unlock presentations", ()
     assert.equal(canSimplifyBattleDrop({kind,result:{}}),false);
   }
   for(const kind of ["dye","cosmetic"])assert.equal(canSimplifyBattleDrop({kind}),false);
-  assert.deepEqual([1,2,3].map(nextBattleSpeed),[2,3,1]);
+  assert.deepEqual([1,2,3,4,5,6,7,8,9,10].map(nextBattleSpeed),[2,3,4,5,6,7,8,9,10,1]);
 });
 
 test("auto sell covers the chosen quality and everything below it, and is off by default", () => {

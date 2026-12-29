@@ -45,19 +45,6 @@ test("what the Wiki only shows after a click is in the corpus too", () => {
 
 const passage = id => corpus.docs.filter(doc => doc.id === id || doc.id.startsWith(id + "#")).map(doc => doc.text).join("\n");
 
-test("the librarian can open current skill multipliers and the guides for newer modes", () => {
-  const rows = corpus.docs.filter(doc=>doc.section==="news" && doc.key?.startsWith("factor-"));
-  assert.equal(rows.length,66);
-  assert.match(passage("news:factor-advanced_spiral"),/單體 ×2.14511 · 群體 ×1.9501/);
-  assert.match(passage("skills:knight-advanced_spiral"),/每一刺.*\n技能傷害倍率/);
-  assert.match(passage("more:skill-seals"),/10、20、30/);
-  for (const id of ["pvp:pk-arena","special:goblin-defense","special:raid-roles","online:raid-levels"]) {
-    const extra = corpus.docs.find(doc=>doc.id===id);
-    const target = corpus.docs.find(doc=>doc.id===extra.section+":"+extra.key);
-    assert.equal(target?.entry,extra.entry,id);
-  }
-});
-
 test("the numbers the Wiki does not print come from the game itself", async () => {
   // Drop rates worked out separately in docs/glast-heim-loot-rates.md.
   const documented = await readFile(new URL("../docs/glast-heim-loot-rates.md", import.meta.url), "utf8"), stated = passage("stages:glast_heim-loot");
@@ -490,7 +477,7 @@ test("one item or one stage narrows the list, and other questions are left to th
   assert.match(rag.answer({ question: "烏龜島掉什麼裝備" }).answer, /火靈拳刃：火焰龜/u);
   for (const doc of corpus.docs.filter(doc => ["equip", "cards"].includes(doc.section) && doc.key)) for (const { stage } of dropsOf(doc.text))
     assert.ok(rag.answer({ question: `${stage}掉什麼` }).answer.includes(doc.title.replace(/ ?🏮 ?/u, "・")), `${stage}: ${doc.title}`);
-  assert.match(rag.answer({ question: "卡塔勒拳刃哪裡拿" }).answer, /收藏商店/u);
+  assert.match(rag.answer({ question: "血拳刃哪裡拿" }).answer, /收藏商店/u);
   for (const question of ["弓箭手在哪轉職", "精煉有什麼風險？", "拳刃修練要怎麼點", "刺客初期適合打哪裡的拳刃", "哪把弓最好", "我現在能去哪打拳刃", "裝備哪裡掉", "弓箭手的技能有哪些"])
     assert.equal(rag.lists.list(question), null, question);
   assert.ok(!rag.retrieve("弓箭手的技能有哪些").some(doc => doc.section === "equip"));

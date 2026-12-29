@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-30",
+  "updatedAt": "2026-12-30T04:51:07.247747+08:00",
+  "articles": [
+    {
+      "title": "美軍空襲古巴聯合國召開緊急會議 美大使提解除禁運4要求",
+      "category": "國際",
+      "publishedAt": "2026-12-30T04:20:35+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612300010.aspx"
+    },
+    {
+      "title": "國際太空站更換冷卻泵 兩太空人成功完成任務",
+      "category": "科技",
+      "publishedAt": "2026-12-30T04:02:32+08:00",
+      "url": "https://www.cna.com.tw/news/ait/202612300009.aspx"
+    },
+    {
+      "title": "SpaceX申請美國核准 部署605枚月球通訊衛星",
+      "category": "科技",
+      "publishedAt": "2026-12-30T03:10:29+08:00",
+      "url": "https://www.cna.com.tw/news/ait/202612300008.aspx"
+    },
+    {
+      "title": "民主黨擬加強AI審查 馬斯克等科技大咖明年2/9赴眾院作證",
+      "category": "國際",
+      "publishedAt": "2026-12-30T03:08:27+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612300007.aspx"
+    },
+    {
+      "title": "Google資料外洩 駭客竊取兩款Gemini模型程式碼",
+      "category": "科技",
+      "publishedAt": "2026-12-30T02:04:24+08:00",
+      "url": "https://www.cna.com.tw/news/ait/202612300006.aspx"
+    },
+    {
+      "title": "美國空襲古巴 基輔憂轉移注意力、削弱國際援烏力道",
+      "category": "國際",
+      "publishedAt": "2026-12-30T01:36:22+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612300005.aspx"
+    },
+    {
+      "title": "投資人關注古巴局勢發展 歐股收盤走勢不一",
+      "category": "財經",
+      "publishedAt": "2026-12-30T01:16:19+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612300004.aspx"
+    },
+    {
+      "title": "美國攻擊古巴 聯合國秘書長籲停止軍事行動",
+      "category": "國際",
+      "publishedAt": "2026-12-30T00:48:17+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612300003.aspx"
+    },
+    {
+      "title": "川普：俄烏再換俘1400人 盼雙方遵守新年假期停火承諾",
+      "category": "國際",
+      "publishedAt": "2026-12-30T00:47:14+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612300002.aspx"
+    }
+  ]
+}

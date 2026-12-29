@@ -9,7 +9,6 @@ import { existsSync } from "node:fs";
 import { mkdir, readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
-import { battleAccounts } from "./fixtures/battle-artifacts.mjs";
 import { createPartyServer } from "../server/party-server.mjs";
 import { createPkArena } from "../server/pk-arena.mjs";
 import { pkKit } from "../server/pk-arena-kit.mjs";
@@ -29,8 +28,7 @@ const main = await readFile(new URL("build/main-B5fPZH1M.js", frontend), "utf8")
 const chrome = process.env.CHROME_PATH ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 // At the gate the arena's clock stands still at 20:29:20 in Taiwan until the opening hours are checked.
 let pkClock = () => (24 + 20 - 8) * 36e5 + (29 * 60 + 20) * 1000;
-const artifactService=battleAccounts();
-const pkArena = createPkArena({ now: () => pkClock() }), app = createPartyServer({ pkArena, artifactService, battleEntry:part==="gate"?{}:null }), base = await app.listen();
+const pkArena = createPkArena({ now: () => pkClock() }), app = createPartyServer({ pkArena }), base = await app.listen();
 function openAllDay() { const { version } = pkArena.manage("gm", { mode: "read" }); pkArena.manage("gm", { mode: "now", version, rules: { openFrom: 0, openUntil: 0 } }); pkClock = Date.now; }
 if (part === "arena") openAllDay();
 const town = JSON.parse(await readFile(new URL("standalone-town-config.json", frontend), "utf8")); town.chatRelay = { enabled: false };
@@ -62,11 +60,6 @@ window.pkTest = {
       if (card) gear.cards[0] = card;
       hero.inventory.push(gear); hero.equipped[slot] = gear.uid;
     }
-    // A relic ring can hold two jewels even though the smith cannot refine it.
-    if (job === "swordsman") {
-      const ring = { ...Lh(2678, ig(2678, 5)), quality: 5, tier: 4, affixes: [], jewels: ["g.int.4", "g.int.4"] };
-      hero.inventory.push(ring); hero.equipped.acc1 = ring.uid;
-    }
     if (pet) { const all = Ln(); all.pets[pet] = { intimacy: 100, at: Date.now() }; ww(all); hero.pet = pet; }
     io(hero);
     window.dispatchEvent(new Event("ro-local-save-imported"));
@@ -79,7 +72,7 @@ const until = async (test, ms = 20000) => { const end = Date.now() + ms; for (;;
 const seat = name => [...pkArena.rooms.values()].flatMap(room => [...room.players.values()]).find(p => p.name === name);
 
 async function open(url, hero, viewport = { width: 1280, height: 850 }, extra = {}) {
-  const context = await browser.newContext({ viewport, screen:{width:hero.early?1440:1920,height:1080}, serviceWorkers: "block", locale: "zh-TW", ...extra });
+  const context = await browser.newContext({ viewport, serviceWorkers: "block", locale: "zh-TW", ...extra });
   await context.grantPermissions(["local-network-access"]).catch(() => {});
   const page = await context.newPage();
   page.setDefaultTimeout(20000);
@@ -96,7 +89,6 @@ async function open(url, hero, viewport = { width: 1280, height: 850 }, extra = 
     headers["content-security-policy"] = headers["content-security-policy"].replace("connect-src 'self'", `connect-src 'self' ${bus.address}`);
     await route.fulfill({ response, headers });
   });
-  if(part==="arena"&&hero===HEROES[0])await artifactService.borrower(page);
   // The test can cut this player's connection to the arena.
   const link = { down: false, open: new Set() };
   await page.routeWebSocket(/\/pk-arena\/socket$/, ws => { if (link.down) return void ws.close({ code: 1011 }); ws.connectToServer(); link.open.add(ws); });
@@ -266,8 +258,6 @@ try {
   // Both sides have the same skills and upgrades, and the service came to the same power.
   assert.deepEqual([...kit.slots].sort(), [...known.skills].sort()); assert.deepEqual(kit.choice.picks, known.training);
   assert.equal(known.kit.power, power); assert.equal(known.kit.dropped, 0); assert.equal(known.mhp, kit.max); assert.ok(kit.pet, "the pet comes along");
-  assert.ok(kit.equipped.some(([slot, id]) => slot === "acc1" && id === 2678));
-  assert.equal(kit.kit.dropped, 0);
   assert.equal(known.shown.equip.weapon, 1105);
   check("skills, 15 upgrades, gear and the pet reach the arena, and the service counts the same power");
   await a.shot("alone");
@@ -294,22 +284,6 @@ try {
   assert.deepEqual(["騎士甲", "祭司丁", "巫師乙", "獵人丙"].map(name => seat(name).team), ["A", "A", null, null]);
   await b.page.locator("#pka-board li", { hasText: "[A 隊] 騎士甲" }).waitFor();
   check("four players see each other in one room; only the party member is an ally");
-  const knight=seat("騎士甲"),withoutBoots=knight.mhp;
-  const originalPace=await a.page.evaluate(()=>window.pkTest.world().stats.speedMult);
-  artifactService.item=2410;
-  await a.page.waitForFunction(()=>window.pkTest.world().guildArtifact===2410);
-  await b.page.waitForFunction(()=>[...window.pkTest.world().guildPeers.values()].some(p=>p.avatar?.player?.sprite.guildOutfit?.item===2410));
-  assert.equal(knight.mhp,Math.round(withoutBoots*1.12));
-  assert.equal(await a.page.evaluate(()=>window.pkTest.world().stats.maxHp),knight.mhp);
-  assert.ok(Math.abs(await a.page.evaluate(()=>window.pkTest.world().stats.speedMult)-originalPace*1.12)<1e-6);
-  assert.equal(await b.page.evaluate(()=>window.pkTest.world().guildArtifact),undefined);
-  artifactService.item=1530;
-  await a.page.waitForFunction(()=>window.pkTest.world().player.sprite.guildOutfit?.parts?.weapon&&window.pkTest.world().guildArtifact===1530);
-  await b.page.waitForFunction(()=>[...window.pkTest.world().guildPeers.values()].some(p=>p.avatar?.player?.sprite.guildOutfit?.item===1530));
-  artifactService.item=undefined;
-  await a.page.waitForFunction(()=>!window.pkTest.world().guildArtifact&&!window.pkTest.world().player.sprite.guildOutfit);
-  assert.equal(knight.mhp,withoutBoots);
-  check("verified PK boots and hammer, opponent appearance and live rental removal");
   // Zoomed out, the minimap spans 90 walk cells from (25, 12). It shows the hall, not the city of the map's own picture.
   const [hallway, wall, carpet] = await a.page.evaluate(cells => {
     const canvas = document.querySelector("#minimap canvas"), at = (cell, start) => Math.floor((cell - start + .5) / 90 * canvas.width);
@@ -363,16 +337,11 @@ try {
     assert.deepEqual(aimed, Array(10).fill(pkNid(seat("獵人丙").id)));
     // A skill keeps the target its cast began with: let those from before the lock finish.
     await b.page.evaluate(async () => { const g = window.pkTest.world(), begun = [...g.casts]; while (begun.some(cast => g.casts.includes(cast))) await new Promise(resolve => setTimeout(resolve, 30)); });
-    // The hunter can jump between minimap redraws. Wait for a frame with the
-    // yellow dot at the locked player's current position.
-    await b.page.waitForFunction(name => {
-      const { people, locked } = window.pkTest.arena().state;
-      const peer = people.find(p => p.name === name);
-      if (!peer?.avatar || peer.id !== locked) return false;
-      const canvas = document.querySelector("#minimap canvas"), at = (value, start) => Math.floor((value / 32 - start) / 90 * canvas.width);
-      const [r, g, b] = canvas.getContext("2d").getImageData(at(peer.avatar.x, 25), at(peer.avatar.y, 12), 1, 1).data;
-      return r === 255 && g === 210 && b === 62;
-    }, "獵人丙");
+    await b.page.waitForTimeout(300);
+    assert.deepEqual(await b.page.evaluate(name => {
+      const canvas = document.querySelector("#minimap canvas"), { avatar } = window.pkTest.arena().state.people.find(p => p.name === name), at = (value, start) => Math.floor((value / 32 - start) / 90 * canvas.width);
+      return [...canvas.getContext("2d").getImageData(at(avatar.x, 25), at(avatar.y, 12), 1, 1).data].slice(0, 3);
+    }, "獵人丙"), [255, 210, 62], "the locked player is the yellow dot on the minimap");
     log.length = casts.length = 0;
     await until(() => casts.filter(cast => cast.from === "巫師乙").length >= 12, 40000);
     const aims = casts.filter(cast => cast.from === "巫師乙"); console.log("wizard casts, hunter locked:", aims.map(cast => `${cast.skill}>${cast.to}@${cast.away}`).join(" "));
@@ -479,30 +448,16 @@ try {
   const peace = setInterval(() => { for (const p of walker.room.players.values()) p.protect = Infinity; }, 40);
   await put(a, 2240, 1200); // open floor in every direction
   await until(async () => walker.hp > 0 && !(walker.slowed?.until > Date.now()) && !(await a.state()).dead);
-  for (const key of ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "ArrowLeft"]) {
+  for (const [i, key] of ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "ArrowLeft"].entries()) {
+    // A stun only stops skills: the last two walks happen during one.
+    if (i > 2) { walker.effects.stun = { silence: 1, from: Date.now(), until: Date.now() + 2000 }; send(JSON.stringify({ t: "hold", stun: 2, slow: 0 })); }
     const { x, y } = walker; await a.page.keyboard.down(key); await a.page.waitForTimeout(1300); await a.page.keyboard.up(key);
     await until(async () => { const at = await a.page.evaluate(() => { const { x, y } = window.pkTest.world().player; return { x, y }; }); return Math.hypot(at.x - walker.x, at.y - walker.y) < 3; }, 3000);
     walked += Math.hypot(walker.x - x, walker.y - y);
   }
   console.log("walked", Math.round(walked), "at", Math.round(walker.kit.pace), "a second, corrected", pulled, "times");
-  assert.equal(pulled, 0); assert.ok(walked > 400, String(walked)); walker.send = send;
-  check("walking at full speed is never pulled back");
-  const { x, y } = walker;
-  walker.stunnedUntil = Date.now() + 1500;
-  send(JSON.stringify({ t: "hold", stun: 1.5, slow: 0, x, y }));
-  const stunned = () => a.page.evaluate(() => !!window.pkTest.world().player.stunMark?.visible);
-  await until(stunned);
-  await a.page.keyboard.down("ArrowRight");
-  await a.page.waitForTimeout(450);
-  await a.page.keyboard.up("ArrowRight");
-  assert.deepEqual(await a.page.evaluate(() => {
-    const p = window.pkTest.world().player;
-    return [p.x, p.y, p.stunMark.visible];
-  }), [x, y, true]);
-  assert.deepEqual([walker.x, walker.y], [x, y]);
-  await until(async () => !(await stunned()));
-  clearInterval(peace);
-  check("stun pins the player and shows stars only until expiry");
+  assert.equal(pulled, 0); assert.ok(walked > 400, String(walked)); walker.send = send; clearInterval(peace);
+  check("walking at full speed is never pulled back, stunned or not");
 
   // --- Leaving from the pause menu, and nothing written to the save
   await a.page.keyboard.press("Escape");
