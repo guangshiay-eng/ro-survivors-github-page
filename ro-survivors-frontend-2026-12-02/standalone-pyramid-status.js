@@ -7,7 +7,6 @@ const remaining = (until, now) => positive(until - now);
 const tick = value => Math.min(.5, positive(value));
 const source = value => typeof value === "string" ? value : undefined;
 const count = value => Number.isSafeInteger(value) && value >= 0 ? value : 0;
-const copyCredit = effect => effect?.preserved === true ? { preserved: true } : {};
 
 export function capturePyramidEffects(game, enemy) {
   if (game.stageId !== "pyramid") return;
@@ -28,7 +27,7 @@ export function capturePyramidEffects(game, enemy) {
     const charges = (poison.charges ?? []).flatMap(charge => {
       const left = remaining(charge.until, game.time);
       return left > 0 && Number.isFinite(charge.dps) && charge.dps >= 0
-        ? [{ dps: charge.dps, remaining: left, secs: positive(charge.secs) || left, ...copyCredit(charge) }] : [];
+        ? [{ dps: charge.dps, remaining: left, secs: positive(charge.secs) || left }] : [];
     });
     if (charges.length) poisons.push({ key, src: source(poison.src), part: source(poison.part),
       stacks: count(poison.stacks), secs: positive(poison.secs), charges });
@@ -37,7 +36,7 @@ export function capturePyramidEffects(game, enemy) {
   const bleedLeft = remaining(enemy.bleedUntil, game.time), wound = positive(enemy.wound);
   if (bleedLeft || wound || tick(enemy.bleedTick)) saved.bleed = { remaining: bleedLeft, dps: bleedLeft ? positive(enemy.bleedDps) : 0,
     tick: tick(enemy.bleedTick), src: source(enemy.bleedSrc?.src), part: source(enemy.bleedSrc?.part),
-    ...copyCredit(enemy.bleedSrc), wound, woundN: count(enemy.woundN) };
+    wound, woundN: count(enemy.woundN) };
   const burnLeft = remaining(enemy.burnUntil, game.time);
   if (burnLeft || tick(enemy.burnTick) || positive(enemy.burnAcc)) saved.burn = { remaining: burnLeft, dps: burnLeft ? positive(enemy.burnDps) : 0, tick: tick(enemy.burnTick),
     acc: Math.min(1, positive(enemy.burnAcc)), src: source(enemy.burnSrc), noChain: enemy.burnNoChain === true };
@@ -70,7 +69,7 @@ export function restorePyramidEffects(game, enemy, saved) {
       const charges = poison.charges.flatMap(charge => {
         const left = positive(charge?.remaining);
         if (!left || !Number.isFinite(charge.dps) || charge.dps < 0) return [];
-        return [{ dps: charge.dps, until: game.time + left, secs: positive(charge.secs) || left, ...copyCredit(charge) }];
+        return [{ dps: charge.dps, until: game.time + left, secs: positive(charge.secs) || left }];
       });
       if (!charges.length) continue;
       const end = Math.max(...charges.map(charge => charge.until));
@@ -91,7 +90,7 @@ export function restorePyramidEffects(game, enemy, saved) {
     enemy.bleedUntil = left ? game.time + left : 0;
     enemy.bleedDps = left ? positive(saved.bleed.dps) : 0;
     enemy.bleedTick = tick(saved.bleed.tick);
-    enemy.bleedSrc = { src: source(saved.bleed.src), part: source(saved.bleed.part) ?? "Sangrado", ...copyCredit(saved.bleed) };
+    enemy.bleedSrc = { src: source(saved.bleed.src), part: source(saved.bleed.part) ?? "Sangrado" };
     enemy.wound = positive(saved.bleed.wound);
     enemy.woundN = count(saved.bleed.woundN);
     if (left || enemy.wound || enemy.bleedTick) game.dotSeen = true;

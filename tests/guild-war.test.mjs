@@ -49,12 +49,11 @@ test("each corner is walkable, connected to the metal and drawn only once per pa
   const first=one();
   arena.control(first.id,{t:"native",life:1,seq:1,x:first.spawn[1]+10,y:first.spawn[2]});
   arena.leave(first.id);
-  const resumed=arena.join(user("solo"),hero,build(),0,true);
-  assert.ok(resumed.spawn[1]>84*CELL&&resumed.spawn[2]<21*CELL);
-  assert.equal(draws,6);
+  assert.equal(arena.join(user("solo"),hero,build(),0,true).spawn[1],first.spawn[1]+10);
+  assert.equal(draws,5);
   const second=one();
-  assert.equal(draws,7);
-  assert.ok(first.spawn[1]<56*CELL&&second.spawn[1]<56*CELL&&second.spawn[2]>75*CELL);
+  assert.equal(draws,6);
+  assert.ok(first.spawn[1]<56*CELL&&second.spawn[1]>84*CELL);
   assert.equal(second.id,first.id);
 });
 
@@ -239,12 +238,9 @@ test("guild war uses the current Tower pools and all distinct monster cards, inc
   assert.deepEqual([4220,4246,4305,4311,4315,4319,4331].map(id=>WAR_CARDS[id].slot),
     ["armor","weapon","weapon","headgear","armor","shoes","accessory"]);
   assert.deepEqual(WAR_CARDS[4305], {slot:"weapon",mvp:true,stats:{physicalDamage:.12}});
-  // Four Ice Dungeon cards.
-  assert.deepEqual([4216,4416,4418,4419].map(id=>WAR_CARDS[id].slot),["armor","accessory","accessory","armor"]);
-  assert.deepEqual(WAR_CARDS[4419], {slot:"armor",mvp:true,stats:{int:4,haste:.06}});
   // Phreeoni, the dungeon boss.
   assert.deepEqual(WAR_CARDS[4121], {slot:"weapon",mvp:true,stats:{damageMult:.1,dex:5}});
-  assert.equal(Object.keys(WAR_CARDS).length,200);
+  assert.equal(Object.keys(WAR_CARDS).length,196);
 });
 
 test("Tower starts empty and each class can choose its innate skill in any slot",()=>{
@@ -1272,7 +1268,7 @@ test("the PvP ratio applies before a player cap that is separate from the metal'
 });
 
 for(const mode of ["online","rejoin during countdown","rejoin after countdown","leave just before revival","Osiris card"]){
-  test("revive in place if online, at a corner on re-entry: "+mode,()=>{
+  test("revive at the exact death position: "+mode,()=>{
     let at=0;
     const arena=createLedger({now:()=>at,random:()=>0});
     const kit=build(),instant=mode==="Osiris card";
@@ -1293,8 +1289,7 @@ for(const mode of ["online","rejoin during countdown","rejoin after countdown","
       at+=2000;
     }
     const checkAlive=target=>{
-      const expected=instant||mode==="online"?position:spawn.slice(1,3);
-      assert.deepEqual(target.slice(1,4),[...expected,spawn[3]]);
+      assert.deepEqual(target.slice(1,4),[...position,spawn[3]]);
       assert.equal(target[5],0);
       assert.equal(target[6],2);
     };
@@ -1304,15 +1299,6 @@ for(const mode of ["online","rejoin during countdown","rejoin after countdown","
       const revived=arena.join(user("b"),hero,kit,0,true);
       lethalHits(arena,arena.join(user("a"),hero,build(),0),revived,ms=>at+=ms);
       assert.equal(row()[5],at+7000,"an instant card revive did not add a death");
-      arena.leave(id);
-      at+=3000;
-      assert.deepEqual(join(),{error:"respawning",retryAfterMs:4000});
-      at+=4000;
-      const returned=join();
-      assert.deepEqual(returned.spawn.slice(1,3),spawn.slice(1,3));
-      assert.equal(arena.player(id).revive,0);
-      lethalHits(arena,arena.join(user("a"),hero,build(),0),returned,ms=>at+=ms);
-      assert.equal(row()[5],at+10000,"leaving does not restore the card or reset the next death");
       return;
     }
     const due=at+7000;
@@ -1509,30 +1495,14 @@ test("the sender reports actual captures for live XP and final merit via separat
   const {arena}=guildWarFromEnv(env);
   const {id,spawn}=arena.join(user("a"),hero,build(),HOUR);
   const journal=JSON.parse(readFileSync(env.GUILD_WAR_FILE));
-  // The player must walk back from the newly assigned corner before the last hit.
+  // Restore a player standing at the crystal for a real server-computed bash.
+  journal.seats[0][1].x=CENTER.x;journal.seats[0][1].y=CENTER.y;
   journal.round.hp=1;arena.close();
   writeFileSync(env.GUILD_WAR_FILE,JSON.stringify(journal));
   const live=guildWarFromEnv(env).arena;
   t.after(()=>{live.close();rmSync(dir,{recursive:true,force:true});});
-  const {spawn:[,x,y]}=live.join(user("a"),hero,build(),HOUR,true);
-  const queue=[{x,y,path:[]}],seen=new Set();
-  let seq=0;
-  for(const step of queue){
-    const {x,y,path}=step,key=x+","+y;
-    if(seen.has(key)||!allowedPoint(x,y))continue;
-    seen.add(key);
-    if(Math.hypot(x-CENTER.x,y-CENTER.y)<CELL){
-      for(const point of path){
-        at+=250;
-        live.control(id,{t:"native",life:spawn[6],seq:++seq,...point});
-      }
-      break;
-    }
-    for(const point of [{x:x+CELL,y},{x:x-CELL,y},{x,y:y+CELL},{x,y:y-CELL}])
-      queue.push({...point,path:[...path,point]});
-  }
-  assert.ok(seq>0);
-  live.control(id,{t:"native",life:spawn[6],seq:++seq,actions:[{skill:"bash",target:0,life:0}]});
+  live.join(user("a"),hero,build(),HOUR,true);
+  live.control(id,{t:"native",life:spawn[6],seq:1,actions:[{skill:"bash",target:0,life:0}]});
   assert.ok(!JSON.stringify([live.tick(),live.status(),live.roster()]).includes(secret));
   assert.ok(!readFileSync(env.GUILD_WAR_FILE,"utf8").includes(secret));
   await live.flushProgress();
@@ -1546,7 +1516,7 @@ test("the sender reports actual captures for live XP and final merit via separat
     url:"https://accounts.example/rest/v1/rpc/ro_guild_war_settle"});
 });
 
-test("deaths in the same defense increase the wait up to 30s and do not reset on exit or server restart",t=>{
+test("hourly deaths increase the wait up to 30s and do not reset on exit or server restart",t=>{
   const dir=mkdtempSync(join(tmpdir(),"war-deaths-"));
   let at=0;
   const options={now:()=>at,random:()=>0,file:join(dir,"war.json")};
@@ -1593,7 +1563,7 @@ test("deaths in the same defense increase the wait up to 30s and do not reset on
   assert.equal(first[5],at+7000);
 });
 
-test("a capture immediately releases downed accounts and resets their next respawn even after leaving",()=>{
+test("a capture releases downed accounts immediately but keeps their hourly death count",()=>{
   let at=0;
   const arena=createLedger({now:()=>at,random:()=>0});
   const enter=id=>arena.join(user(id),hero,build(),0);
@@ -1623,36 +1593,7 @@ test("a capture immediately releases downed accounts and resets their next respa
   assert.equal(returned.spawn[5],0);
   assert.equal(returned.spawn[3],b.spawn[3]);
   defeat(enter("a"),returned);
-  assert.deepEqual(enter("b"),{error:"respawning",retryAfterMs:7000});
-  at+=7000;
-  defeat(enter("a"),enter("b"));
   assert.deepEqual(enter("b"),{error:"respawning",retryAfterMs:10000});
-});
-
-test("capture clears prior deaths for living and departed players in the saved battle without touching kills",t=>{
-  const dir=mkdtempSync(join(tmpdir(),"war-capture-")),file=join(dir,"war.json");
-  let at=0,seq=0;
-  const arena=createLedger({now:()=>at,random:()=>0,file});
-  t.after(()=>{arena.close();rmSync(dir,{recursive:true,force:true});});
-  const enter=id=>arena.join(user(id),hero,build(),0);
-  const a=enter("a"),b=enter("b"),c=enter("c");
-  for(const victim of [b,c]){
-    seq=lethalHits(arena,a,victim,ms=>at+=ms,seq);
-    at+=7000;
-    arena.tick();
-  }
-  arena.leave(c.id);
-  const saved=()=>new Map(JSON.parse(readFileSync(file,"utf8")).seats);
-  const hit=()=>arena.resolve(a.id,{t:"native",life:a.spawn[6],seq:++seq,hits:[[0,3000,0]]});
-  for(let i=1;i<hitsToBreak;i++){at+=2000;hit();}
-  arena.save();
-  const before=saved();
-  for(const id of ["b","c"])assert.equal(before.get(id).deaths,1);
-  at+=2000;hit();
-  assert.equal(arena.epoch,1);
-  const after=saved();
-  for(const id of ["b","c"])assert.equal(after.get(id).deaths,0);
-  assert.equal(arena.rank().find(row=>row.id==="a").kills,2);
 });
 
 for(const deathDelay of [1000,4000])test(`combat after a capture preserves kills and overlaps a death at +${deathDelay}ms with defender priority`,()=>{
@@ -2158,10 +2099,11 @@ test("a server-controlled MVP guards only the holder, with no friendly hits, con
   assert.equal(guardian.kind,"osiris");
   arena.close();
   const journal=JSON.parse(readFileSync(file));
+  // Put both reconnecting players in melee range, on the same tile.
+  for(const [,seat] of journal.seats){seat.x=CENTER.x;seat.y=CENTER.y+64;}
   writeFileSync(file,JSON.stringify(journal));
   arena=createLedger(options);
   const ally=ready(home),foe=ready(away);
-  for(const id of [ally,foe])Object.assign(arena.player(id),{x:CENTER.x,y:CENTER.y+64});
   assert.equal(arena.castSkill(home,"guardian"),"used");
   const mob=state=>state.entities.find(row=>row[0]===guardian.id);
   at+=2500;

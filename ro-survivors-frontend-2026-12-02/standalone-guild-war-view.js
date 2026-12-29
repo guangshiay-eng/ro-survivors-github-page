@@ -36,26 +36,24 @@ function makeHud(game,session,emblem,quit,cast){
   const list=group.querySelector(".war-list"),button=group.querySelector(".war-ranks");
   const skills=document.createElement("div"),guardian=document.createElement("div");
   skills.className="war-skills";guardian.className="war-guardian";
-  let skillState,pendingSkill,defending=false,blocked=true;
-  function showSkills(){
-    const state=session.skills;
-    const key=JSON.stringify([state,defending,blocked,pendingSkill]);
+  let skillState;
+  function showSkills(state,defense,blocked){
+    const key=JSON.stringify([state,defense,blocked]);
     if(key===skillState)return;
     skillState=key;
     skills.replaceChildren();
     for(const [id,title,icon] of [["recall",uiText("緊急呼叫"),"emergencycall"],["guardian",uiText("召喚 MVP"),"guardresearch"]]){
       if(state?.[id]===undefined)continue;
-      const reason=!state[id]?uiText("已用"):id==="guardian"&&!defending?uiText("限守方"):"";
+      const reason=!state[id]?uiText("已用"):id==="guardian"&&!defense?uiText("限守方"):"";
       const action=document.createElement("button"),img=document.createElement("img");
       action.type="button";
       action.className="ro-btn small";
       action.dataset.skill=id;
-      action.disabled=blocked||!!reason||!!pendingSkill;
-      if(id===pendingSkill)action.setAttribute("aria-busy","true");
+      action.disabled=blocked||!!reason;
       action.title=uiText("全公會每場共用 1 次");
       img.src="./assets/icons/gd_"+icon+".png";
       img.alt="";
-      action.append(img,title+(id===pendingSkill?"…":reason?" · "+reason:""));
+      action.append(img,title+(reason?" · "+reason:""));
       action.onclick=()=>cast(id);
       skills.append(action);
     }
@@ -111,7 +109,6 @@ function makeHud(game,session,emblem,quit,cast){
   }
   rank(session.rows);
   return {focus,rank,name,respawn,
-    pendingSkill(id){pendingSkill=id;showSkills();},
     guardian(row){
       const text=row?uiText("守城 · {0}　{1}/{2}",uiText(WAR_GUARDIANS[row.kind].name),row.hp,row.mhp):"";
       if(guardian.textContent!==text)guardian.textContent=text;
@@ -137,9 +134,7 @@ function makeHud(game,session,emblem,quit,cast){
       if(cost.textContent!==price)cost.textContent=price;
     },
     status(packet,defense,locked,respawnMs,metalWait,controlled){
-      defending=defense;
-      blocked=!!(packet.restartAt||packet.paused||controlled);
-      showSkills();
+      showSkills(session.skills,defense,!!(packet.restartAt||packet.paused||controlled));
       group.dataset.hp=Math.ceil(packet.hp);
       if(packet.restartAt){
         button.textContent=uiText("戰況 · {0}",name(packet.holder));
@@ -613,7 +608,7 @@ export function mountNativeWar({game:g,session,build,native,emblem,send,cast,qui
     },
     melee(){},
   };
-  return {receive,notify,destroy,respawn:hud.respawn,pendingSkill:hud.pendingSkill,
+  return {receive,notify,destroy,respawn:hud.respawn,
     start(){loaded=true;update(0);},
     reconnect(next){
       session.skills=next.skills;

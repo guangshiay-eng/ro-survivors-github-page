@@ -1,71 +1,72 @@
+const __sp=(id,key,def)=>{const v=globalThis.__GM?.specialOverrides?.[id]?.[key];return typeof v==="number"&&Number.isFinite(v)?v:def};
 // Clock Tower cards are independent. The Big Ben artwork (4626) is used
 // for Angry Clock so normal Clock and its miniboss have separate albums.
-export const PUNK = Object.freeze({ speed: .20, duration: 2, cooldown: 6 });
-export const CLOCK = Object.freeze({ threshold: .20, reduction: .40, cooldown: 8 });
-export const TIMEHOLDER = Object.freeze({ radius: 160, duration: 1.5, cooldown: 10 });
+export const PUNK = Object.freeze({ speed: .20, duration: __sp(4313,"duration",2), cooldown: __sp(4313,"cooldown",6) });
+export const CLOCK = Object.freeze({ threshold: __sp(4299,"thresholdPercent",20)/100, reduction: .40, cooldown: __sp(4299,"cooldown",8) });
+export const TIMEHOLDER = Object.freeze({ radius: __sp(4625,"radius",160), duration: __sp(4625,"duration",1.5), cooldown: __sp(4625,"cooldown",10) });
 
 // Both the equipment preview and the combat loadout use the full job line.
 export function applyRidewordBonus(stats, jobs) {
   const copies = stats.ext.rideword;
   if (copies && jobs.includes("acolyte")) {
-    stats.int += copies;
-    stats.armor += copies;
+    stats.int += copies * __sp(4185,"intBonus",1);
+    stats.armor += copies * __sp(4185,"armorBonus",1);
   }
 }
 
 export function registerClockTowerCards(define, { int, vit, flee, cast, extra, text }) {
   define(4313, "punk", "garment", [
-    flee(.03), extra("punkSpeed", () => text(
-      "Al esquivar, velocidad de movimiento +20% durante 2 s. Recarga de 6 s.",
-      "Dodging grants 20% movement speed for 2s. 6s cooldown.",
-      "成功迴避時，移動速度 +20%，持續 2 秒。冷卻 6 秒。",
-      "Ao esquivar, velocidade de movimento +20% por 2 s. Recarga de 6 s.",
-      "回避時、2秒間移動速度+20%。再使用まで6秒。"
-    ))(PUNK.speed),
+    flee(.03), extra("punkSpeed", amount => { const p = Math.round(amount * 100) + "%"; return text(
+      `Al esquivar, velocidad de movimiento +${p} durante ${PUNK.duration} s. Recarga de ${PUNK.cooldown} s.`,
+      `Dodging grants ${p} movement speed for ${PUNK.duration}s. ${PUNK.cooldown}s cooldown.`,
+      `成功迴避時，移動速度 +${p}，持續 ${PUNK.duration} 秒。冷卻 ${PUNK.cooldown} 秒。`,
+      `Ao esquivar, velocidade de movimento +${p} por ${PUNK.duration} s. Recarga de ${PUNK.cooldown} s.`,
+      `回避時、${PUNK.duration}秒間移動速度+${p}。再使用まで${PUNK.cooldown}秒。`
+    ); })(PUNK.speed),
   ]);
   define(4185, "rideword", "headgear", [
     int(1), extra("rideword", () => text(
-      "Clases de Acólito: INT +1 y armadura +1 adicionales.",
-      "Acolyte classes gain an extra 1 INT and 1 Armor.",
-      "服事系額外獲得 INT +1、護甲 +1。",
-      "Classes de Noviço recebem mais 1 INT e 1 de armadura.",
-      "アコライト系はさらにINT+1、装甲+1。"
+      `Clases de Acólito: INT +${__sp(4185,"intBonus",1)} y armadura +${__sp(4185,"armorBonus",1)} adicionales.`,
+      `Acolyte classes gain an extra ${__sp(4185,"intBonus",1)} INT and ${__sp(4185,"armorBonus",1)} Armor.`,
+      `服事系額外獲得 INT +${__sp(4185,"intBonus",1)}、護甲 +${__sp(4185,"armorBonus",1)}。`,
+      `Classes de Noviço recebem mais ${__sp(4185,"intBonus",1)} INT e ${__sp(4185,"armorBonus",1)} de armadura.`,
+      `アコライト系はさらにINT+${__sp(4185,"intBonus",1)}、装甲+${__sp(4185,"armorBonus",1)}。`
     ))(1),
   ]);
   define(4299, "clock", "armor", [
-    extra("clockGuard", () => text(
-      "Si un golpe costaría al menos el 20% de tus PS máximos, reduce su daño un 40%. No afecta al daño puro. Recarga de 8 s.",
-      "Reduces hits worth at least 20% of max HP by 40% after shields. Excludes pure damage. 8s cooldown.",
-      "防禦與護盾結算後，單次傷害達最大 HP 的 20% 時，該次減傷 40%。受減傷上限限制，無視防禦的傷害除外。冷卻 8 秒。",
-      "Reduz em 40% golpes de pelo menos 20% do HP máximo após escudos. Não afeta dano puro. Recarga de 8 s.",
-      "防御とシールドの適用後、最大HPの20%以上を失う攻撃のダメージを40%軽減。防御無視攻撃を除く。再使用まで8秒。"
-    ))(CLOCK.reduction),
+    extra("clockGuard", amount => { const p = Math.round(amount * 100) + "%", th = Math.round(CLOCK.threshold * 100) + "%"; return text(
+      `Si un golpe costaría al menos el ${th} de tus PS máximos, reduce su daño un ${p}. No afecta al daño puro. Recarga de ${CLOCK.cooldown} s.`,
+      `Reduces hits worth at least ${th} of max HP by ${p} after shields. Excludes pure damage. ${CLOCK.cooldown}s cooldown.`,
+      `防禦與護盾結算後，單次傷害達最大 HP 的 ${th} 時，該次減傷 ${p}。受減傷上限限制，無視防禦的傷害除外。冷卻 ${CLOCK.cooldown} 秒。`,
+      `Reduz em ${p} golpes de pelo menos ${th} do HP máximo após escudos. Não afeta dano puro. Recarga de ${CLOCK.cooldown} s.`,
+      `防御とシールドの適用後、最大HPの${th}以上を失う攻撃のダメージを${p}軽減。防御無視攻撃を除く。再使用まで${CLOCK.cooldown}秒。`
+    ); })(CLOCK.reduction),
   ]);
   define(4244, "alarm", "shoes", [
-    vit(1), extra("alarmHp", () => text("+5% de PS máximos", "Max HP +5%", "最大 HP +5%", "HP máximo +5%", "最大HP+5%"))(.05),
+    vit(1), extra("alarmHp", amount => { const p = Math.round(amount * 100) + "%"; return text(`+${p} de PS máximos`, `Max HP +${p}`, `最大 HP +${p}`, `HP máximo +${p}`, `最大HP+${p}`); })(.05),
   ]);
   define(4251, "elder", "weapon", [
-    extra("magicBossDamage", () => text(
-      "Daño mágico a minijefes y MVP +15%.", "Magic damage to minibosses and MVPs +15%.",
-      "對小頭目與 MVP 的魔法傷害 +15%。", "Dano mágico contra minichefes e MVPs +15%.", "中ボスとMVPへの魔法ダメージ+15%。"
-    ))(.15),
+    extra("magicBossDamage", amount => { const p = Math.round(amount * 100) + "%"; return text(
+      `Daño mágico a minijefes y MVP +${p}.`, `Magic damage to minibosses and MVPs +${p}.`,
+      `對小頭目與 MVP 的魔法傷害 +${p}。`, `Dano mágico contra minichefes e MVPs +${p}.`, `中ボスとMVPへの魔法ダメージ+${p}。`
+    ); })(.15),
   ]);
   define(4626, "angry_clock", "weapon", [
-    extra("physicalMobDamage", () => text(
-      "Daño físico a enemigos normales y de élite +15%.", "Physical damage to normal and elite monsters +15%.",
-      "對普怪與菁英怪的物理傷害 +15%。小頭目與 MVP 除外。", "Dano físico contra monstros normais e de elite +15%.",
-      "一般・エリートモンスターへの物理ダメージ+15%。ボスを除く。"
-    ))(.15),
+    extra("physicalMobDamage", amount => { const p = Math.round(amount * 100) + "%"; return text(
+      `Daño físico a enemigos normales y de élite +${p}.`, `Physical damage to normal and elite monsters +${p}.`,
+      `對普怪與菁英怪的物理傷害 +${p}。小頭目與 MVP 除外。`, `Dano físico contra monstros normais e de elite +${p}.`,
+      `一般・エリートモンスターへの物理ダメージ+${p}。ボスを除く。`
+    ); })(.15),
   ]);
   define(4229, "c_tower_manager", "headgear", [int(3), cast(.05)]);
   define(4625, "timeholder", "weapon", [
-    extra("timeholderMatk", () => text(
-      "MATK +15%.\n<strong>Al atacar a un enemigo con magia</strong>, detienes a los monstruos normales y de élite cercanos durante 1,5 s.\nRecarga de 10 s.",
-      "MATK +15%.\n<strong>When you attack an enemy with magic</strong>, nearby normal and elite monsters stop for 1.5 seconds.\n10-second cooldown.",
-      "MATK +15%。\n<strong>當你使用魔法攻擊敵人時</strong>，使附近的普怪與菁英怪暫停 1.5 秒。\n冷卻時間 10 秒。",
-      "MATK +15%.\n<strong>Ao atacar um inimigo com magia</strong>, você paralisa os monstros normais e de elite próximos por 1,5 s.\nRecarga de 10 s.",
-      "MATK +15%。\n<strong>魔法で敵を攻撃した時</strong>、付近の一般・エリートモンスターを1.5秒間停止させる。\n再使用まで10秒。"
-    ))(.15),
+    extra("timeholderMatk", amount => { const p = Math.round(amount * 100) + "%"; return text(
+      `MATK +${p}.\n<strong>Al atacar a un enemigo con magia</strong>, detienes a los monstruos normales y de élite cercanos durante ${String(TIMEHOLDER.duration).replace(".", ",")} s.\nRecarga de ${TIMEHOLDER.cooldown} s.`,
+      `MATK +${p}.\n<strong>When you attack an enemy with magic</strong>, nearby normal and elite monsters stop for ${TIMEHOLDER.duration} seconds.\n${TIMEHOLDER.cooldown}-second cooldown.`,
+      `MATK +${p}。\n<strong>當你使用魔法攻擊敵人時</strong>，使附近的普怪與菁英怪暫停 ${TIMEHOLDER.duration} 秒。\n冷卻時間 ${TIMEHOLDER.cooldown} 秒。`,
+      `MATK +${p}.\n<strong>Ao atacar um inimigo com magia</strong>, você paralisa os monstros normais e de elite próximos por ${String(TIMEHOLDER.duration).replace(".", ",")} s.\nRecarga de ${TIMEHOLDER.cooldown} s.`,
+      `MATK +${p}。\n<strong>魔法で敵を攻撃した時</strong>、付近の一般・エリートモンスターを${TIMEHOLDER.duration}秒間停止させる。\n再使用まで${TIMEHOLDER.cooldown}秒。`
+    ); })(.15),
   ]);
 }
 
