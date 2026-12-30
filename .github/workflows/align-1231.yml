@@ -30,3 +30,4 @@ jobs:
           git add -A
           git diff --cached --quiet || git commit -m "align frontend/build/extensions/tests to main GM"
           git push origin upstream-1231
+# trigger
