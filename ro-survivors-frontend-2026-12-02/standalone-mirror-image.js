@@ -1,3 +1,4 @@
+const __sp=(id,key,def)=>{const v=globalThis.__GM?.specialOverrides?.[id]?.[key];return typeof v==="number"&&Number.isFinite(v)?v:def};
 // Ninja's Mirror Image (分身術): a clone takes the Ninja's place. Every monster that
 // would go for the Ninja goes for the clone instead, and its hits land on the clone,
 // until the clone's time is up or it runs out of life. Bosses are not fooled.
@@ -29,7 +30,7 @@ export const MIRROR_IMAGE = Object.freeze({
 });
 
 // The card uses the Ninja's clone, but has fixed stats and its own cooldown.
-export const MARIONETTE_MIRROR = Object.freeze({ secs: 2, cooldown: 8 });
+export const MARIONETTE_MIRROR = Object.freeze({ secs: __sp(4113,"seconds",2), cooldown: __sp(4113,"cooldown",8), hpPercent: __sp(4113,"cloneHpPercent",100) });
 
 // Effect rows for the skill's level-up cards: a tougher clone.
 export const MIRROR_IMAGE_EFFECTS = Object.freeze([
@@ -87,7 +88,7 @@ export function castMirrorImage(world, level, skill, deps = builders) {
 // skill's search range. A blocked attempt never spends or extends the cooldown.
 export function castMarionetteOnDodge(world, deps = builders) {
   if (!world.stats.ext.marionette || world.marionetteReadyAt > world.time || !canSummon(world.player)) return false;
-  summonMirrorImage(world, { hp: world.stats.maxHp, secs: MARIONETTE_MIRROR.secs }, deps);
+  summonMirrorImage(world, { hp: world.stats.maxHp * MARIONETTE_MIRROR.hpPercent / 100, secs: MARIONETTE_MIRROR.secs }, deps);
   world.marionetteReadyAt = world.time + MARIONETTE_MIRROR.cooldown;
   return true;
 }

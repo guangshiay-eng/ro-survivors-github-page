@@ -277,7 +277,6 @@ export function abyssBattle(Game, effects) {
       super.setDifficulty(diff);
       if (!this.raid) return;
       this.raid.scale = abyssLevel(this.difficulty);
-      this.charExp.raidBaseMult = this.raid.scale.baseExp;
       this.mobDmg *= this.raid.scale.damage;
     }
     // Monsters stay at the strength of the floor however long its boss lasts.

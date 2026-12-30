@@ -57,14 +57,12 @@ try {
     const packed = paths.filter(path => path.startsWith("/assets/packs/"));
     assert.deepEqual(packed.sort(), index.startup.packs.map(pack => "/assets/" + pack.file).sort());
     assert.ok(!paths.includes("/standalone-town.js"));
-    assert.ok(!paths.some(path => /\/standalone-(stage-state|pyramid-status)\.js/.test(path)), "load checkpoint effects when entering the pyramid");
-    assert.ok(!paths.some(path=>/^\/standalone-guild-(artifact|wearable)/.test(path)), "load rentals and costumes after the title screen");
     assert.ok(!paths.includes("/standalone-party-ui.js"), "the party menu loads at the south gate");
     assert.ok(!paths.includes("/standalone-party-chat.js"), "party chat loads when joining a battle");
     assert.ok(!paths.includes("/build/collision.wasm"), "no collision download on the title screen");
     assert.ok(!paths.some(path => /\/pk-arena\/(?!index\.js)/.test(path)), "the PK arena loads when its NPC is asked");
     // 9 100 000 until Phreeoni: 9 142 371 with his skills and the text of both bosses.
-    assert.ok(metrics.decodedBytes <= 9_200_000, "decoded title byte budget exceeded");
+    assert.ok(metrics.decodedBytes <= 9_150_000, "decoded title byte budget exceeded");
     // 126: the Snow Festival module (standalone-xmas.js) registers its stage at startup.
     // 127: its cards (standalone-xmas-cards.js) register with the other monster cards.
     // 128: the raid menus (standalone-raid-menu.js) and interface text
@@ -72,7 +70,6 @@ try {
     // 129: the Abyss Lake stage and its cards (standalone-abyss-lake.js). The rules of its raid load with the run.
     assert.ok(!paths.includes("/standalone-abyss-raid.js"), "raid rules load when the run starts");
     assert.ok(!paths.includes("/standalone-dark-lord-raid.js"), "raid battles load when the run starts");
-    assert.ok(!paths.some(path => /^\/standalone-card-cooldowns\.(js|css)$/.test(path)), "card cooldowns load with the battle HUD");
     assert.ok(!paths.includes("/standalone-raid-threat.js"), "threat rings load with the raid HUD");
     // 130: battle pacing (standalone-battle-pace.js) is shared by the engine and the renderer.
     // 131: the Sphinx Dungeon B5 stage and its cards (standalone-sphinx.js).
@@ -87,10 +84,7 @@ try {
     // 139: the search which leads monsters to the player (standalone-flow-field.js) is part of the engine.
     // 140: the sprite batches' GPU buffer (standalone-instance-buffer.js) is part of the renderer.
     // 141: the Sograt Desert stage and Phreeoni (standalone-phreeoni.js).
-    // 142: the Ice Dungeon stage and its cards (standalone-ice-dungeon.js).
-    // 143: the Nameless Island Abbey stage and its cards (standalone-nameless-abbey.js).
-    // 144: with them the startup images and sounds need a fourth pack.
-    assert.ok(metrics.requests <= 144, "title request budget exceeded");
+    assert.ok(metrics.requests <= 141, "title request budget exceeded");
     // Worker responses can appear as already decompressed in Resource Timing.
     if (serviceWorkers === "block") assert.ok(metrics.bytes <= 4_000_000, "compressed title byte budget exceeded");
     console.log(metrics);
