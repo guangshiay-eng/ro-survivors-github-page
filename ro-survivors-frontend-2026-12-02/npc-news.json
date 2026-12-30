@@ -1,15 +1,87 @@
 {
   "date": "2026-12-30",
-  "updatedAt": "2026-12-30T04:51:07.247747+08:00",
+  "updatedAt": "2026-12-30T09:05:14.527978+08:00",
   "articles": [
     {
-      "title": "美軍空襲古巴聯合國召開緊急會議 美大使提解除禁運4要求",
+      "title": "吳德榮：水氣東移各地轉晴 跨年夜起東北風增強轉冷",
+      "category": "生活",
+      "publishedAt": "2026-12-30T08:46:11+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612300024.aspx"
+    },
+    {
+      "title": "2架駐美F-16戰機地面滑行碰撞 空軍：人員均安",
+      "category": "政治",
+      "publishedAt": "2026-12-30T08:36:09+08:00",
+      "url": "https://www.cna.com.tw/news/aipl/202612300023.aspx"
+    },
+    {
+      "title": "美亞利桑那2架F-16停機坪相撞起火 飛行員隸屬單位待查",
+      "category": "國際",
+      "publishedAt": "2026-12-30T08:11:02+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612300020.aspx"
+    },
+    {
+      "title": "美11月商品貿易逆差擴大至1627億美元 年增將近1倍",
+      "category": "國際",
+      "publishedAt": "2026-12-30T08:08:00+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612300019.aspx"
+    },
+    {
+      "title": "美媒回顧2026憤怒經濟 網友越罵貼文者越賺[影]",
+      "category": "科技",
+      "publishedAt": "2026-12-30T07:55:57+08:00",
+      "url": "https://www.cna.com.tw/news/ait/202612300018.aspx"
+    },
+    {
+      "title": "美股收黑台指期夜盤挫370點 法人：台股留意年線反壓",
+      "category": "財經",
+      "publishedAt": "2026-12-30T07:54:55+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612300017.aspx"
+    },
+    {
+      "title": "金正恩譴責美國攻擊古巴 但表示與川普私交仍佳",
+      "category": "國際",
+      "publishedAt": "2026-12-30T07:48:53+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612300016.aspx"
+    },
+    {
+      "title": "德國多家金融機構耶誕遭駭 歐洲央行年度資安通報翻倍",
+      "category": "國際",
+      "publishedAt": "2026-12-30T07:33:51+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612300015.aspx"
+    },
+    {
+      "title": "烏克蘭與多國達協議 將取得新型防空攔截飛彈",
+      "category": "國際",
+      "publishedAt": "2026-12-30T06:17:45+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612300014.aspx"
+    },
+    {
+      "title": "聯準會公布會議紀要前夕 美債殖利率攀升美股收低",
+      "category": "財經",
+      "publishedAt": "2026-12-30T06:09:43+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612300013.aspx"
+    },
+    {
+      "title": "ESPN：NBA勇士交易取得戴維斯 葛林轉戰巫師",
+      "category": "運動",
+      "publishedAt": "2026-12-30T05:34:40+08:00",
+      "url": "https://www.cna.com.tw/news/aspt/202612300012.aspx"
+    },
+    {
+      "title": "荷莫茲海峽能源運輸仍強勁 國際油價收低",
+      "category": "財經",
+      "publishedAt": "2026-12-30T05:03:37+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612300011.aspx"
+    },
+    {
+      "title": "美軍空襲古巴 聯合國召開緊急會議、美大使提解除禁運4要求",
       "category": "國際",
       "publishedAt": "2026-12-30T04:20:35+08:00",
       "url": "https://www.cna.com.tw/news/aopl/202612300010.aspx"
     },
     {
-      "title": "國際太空站更換冷卻泵 兩太空人成功完成任務",
+      "title": "國際太空站更換冷卻泵 2太空人成功完成任務[影]",
       "category": "科技",
       "publishedAt": "2026-12-30T04:02:32+08:00",
       "url": "https://www.cna.com.tw/news/ait/202612300009.aspx"
