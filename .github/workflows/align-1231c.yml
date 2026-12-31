@@ -1,0 +1,22 @@
+name: align-1231c
+on:
+  push:
+    branches: [upstream-1231c]
+permissions:
+  contents: write
+jobs:
+  align:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: upstream-1231c
+          fetch-depth: 0
+      - run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git checkout 729db9909d3fcb77dd2cbacbb7cabed6fa70a07b -- ro-survivors-frontend-2026-12-02/kafra-warehouse.js ro-survivors-frontend-2026-12-02/authorize.html ro-survivors-frontend-2026-12-02/official-auth.css ro-survivors-frontend-2026-12-02/official-auth.js ro-survivors-frontend-2026-12-02/official-session.js ro-survivors-frontend-2026-12-02/official-text.js
+          rm -f .github/workflows/align-1231c.yml
+          git add -A
+          git commit -m "GM: upstream 2.17.0 merge"
+          git push origin upstream-1231c
