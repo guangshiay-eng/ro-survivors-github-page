@@ -1,7 +1,85 @@
 {
   "date": "2026-12-31",
-  "updatedAt": "2026-12-31T04:50:47.212262+08:00",
+  "updatedAt": "2026-12-31T09:01:58.140529+08:00",
   "articles": [
+    {
+      "title": "聯準會官員憂通膨壓力持續 2027年可能再升息兩次",
+      "category": "國際",
+      "publishedAt": "2026-12-31T08:13:13+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612310022.aspx"
+    },
+    {
+      "title": "加州將遇強烈風暴 CNN：玫瑰花車遊行史上首度延期",
+      "category": "國際",
+      "publishedAt": "2026-12-31T08:06:11+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612310021.aspx"
+    },
+    {
+      "title": "美股收黑台指期夜盤挫720點 法人：台股震盪築底",
+      "category": "財經",
+      "publishedAt": "2026-12-31T08:03:09+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612310020.aspx"
+    },
+    {
+      "title": "美國西岸豪雨大雪打亂新年假期 洛杉磯取消跨年晚會",
+      "category": "國際",
+      "publishedAt": "2026-12-31T07:57:07+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612310019.aspx"
+    },
+    {
+      "title": "法國蟬聯全球最悲觀國家 95%民眾嘆今年不好過",
+      "category": "國際",
+      "publishedAt": "2026-12-31T06:17:01+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612310018.aspx"
+    },
+    {
+      "title": "AI疑慮升溫 美股收黑",
+      "category": "財經",
+      "publishedAt": "2026-12-31T05:53:58+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612310017.aspx"
+    },
+    {
+      "title": "川普簽署豪豬法案 加速對台軍售流程",
+      "category": "政治",
+      "publishedAt": "2026-12-31T05:52:56+08:00",
+      "url": "https://www.cna.com.tw/news/aipl/202612310016.aspx"
+    },
+    {
+      "title": "宜蘭規模4.2地震 最大震度4級",
+      "category": "生活",
+      "publishedAt": "2026-12-31T05:49:54+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612310015.aspx"
+    },
+    {
+      "title": "紐時：美人計疑雲 北京利用律師接近美外交官",
+      "category": "國際",
+      "publishedAt": "2026-12-31T05:36:52+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612310014.aspx"
+    },
+    {
+      "title": "微軟人工智慧主管預測：2027年恐發生嚴重AI失控事件",
+      "category": "科技",
+      "publishedAt": "2026-12-31T05:32:49+08:00",
+      "url": "https://www.cna.com.tw/news/ait/202612310013.aspx"
+    },
+    {
+      "title": "美原油庫存大增 國際油價續跌",
+      "category": "財經",
+      "publishedAt": "2026-12-31T05:05:47+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612310012.aspx"
+    },
+    {
+      "title": "烏克蘭戰俘遭囚逾2年獲釋 鏡頭前向家鄉女友求婚",
+      "category": "國際",
+      "publishedAt": "2026-12-31T04:43:44+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612310011.aspx"
+    },
+    {
+      "title": "美空襲古巴前獲無人機情資 傳為政權內部異議者提供",
+      "category": "國際",
+      "publishedAt": "2026-12-31T04:42:42+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612310010.aspx"
+    },
     {
       "title": "尼坦雅胡拒搬出總理官邸 以色列新總理艾森科特被迫住飯店",
       "category": "國際",
