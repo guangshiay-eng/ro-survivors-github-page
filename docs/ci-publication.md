@@ -23,11 +23,11 @@
 
 ### 發布前更新帳號資料庫
 
-GitHub Actions 不會執行 `server/*.sql`，須由管理者手動套用。[game-security.sql](../server/game-security.sql) 和 [save-rejections.sql](../server/save-rejections.sql) 會在資料庫記下自己的版本。發布流程以網站的公開金鑰呼叫 `ro_schema_versions` 讀取，這個函式只回傳檔名和版本號。其他 SQL 檔不在檢查範圍，仍須自行確認。
+GitHub Actions 不會執行 `server/*.sql`，須由管理者手動套用。[game-security.sql](../server/game-security.sql)、[save-rejections.sql](../server/save-rejections.sql) 和 [account-deletion.sql](../server/account-deletion.sql) 會在資料庫記下自己的版本。發布流程以網站的公開金鑰呼叫 `ro_schema_versions` 讀取，這個函式只回傳檔名和版本號。其他 SQL 檔不在檢查範圍，仍須自行確認。
 
 發布順序：
 
-1. 在帳號資料庫依序套用 `server/game-security.sql`、`server/save-rejections.sql`。重新套用第一個檔案會清除第二個檔案的版本，因此兩個都要執行。
+1. 在帳號資料庫依序套用 `server/game-security.sql`、`server/save-rejections.sql`、`server/account-deletion.sql`。重新套用第一個檔案會清除其他檔案的版本，因此三個都要執行。只有 `account-deletion.sql` 未套用時，單獨執行它即可，第一次套用前須先[建立索引](cloud-save.md#啟用)。
 2. 在準備發布的版本執行 `node scripts/database-schema.mjs check`，確認顯示「已套用需要的 SQL」。
 3. 從 `dev` 執行發布。
 
@@ -39,7 +39,7 @@ GitHub Actions 不會執行 `server/*.sql`，須由管理者手動套用。[game
 
 推送到 `dev` 時也會檢查，但只在 Validate 顯示警告。fork 不做這項檢查。
 
-修改這兩個檔案後，執行 `node scripts/database-schema.mjs update` 更新檔案內的版本，否則完整測試會失敗。合併時若版本行衝突，保留較大的版本號，再執行一次同樣的指令。只改註解不需要新版本。
+修改這三個檔案後，執行 `node scripts/database-schema.mjs update` 更新檔案內的版本，否則完整測試會失敗。合併時若版本行衝突，保留較大的版本號，再執行一次同樣的指令。只改註解不需要新版本。
 
 ### 一次性設定
 

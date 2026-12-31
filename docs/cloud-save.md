@@ -64,6 +64,8 @@
 
 忘記密碼或過去只用驗證碼登入的玩家可選「忘記密碼」，驗證信箱後設定新密碼，再回到登入畫面使用新密碼登入。重設期間的驗證只保存在記憶體中，遊戲會等玩家登入後再同步進度。
 
+登入玩家可在「雲端存檔」選「刪除帳號」，以寄到信箱的驗證碼確認後永久刪除帳號，無法復原。雲端存檔與歷史備份、玩家 ID、好友、密語、信件及公會會籍會一併刪除，目前裝置上的本機存檔與「存檔紀錄」也會清除。會長會交給職位最高的成員，沒有其他成員的公會會解散。正式站的帳號與 xAI Dating 共用，因此 xAI Dating 的帳號與資料也會刪除。其他裝置的本機存檔、公會頻道最近的訊息，以及戰鬥主機上世界王與公會戰的歷史戰績不受影響。分站授權登入時不提供這項功能，請到主站操作。
+
 南門左上角會分別顯示連線狀態和「訪客」或「已登入」。有玩家 ID 時會一併顯示 ID，不會顯示 Email。在「好友」或「雲端存檔」可以設定唯一的玩家 ID。好友邀請與名單用 Supabase 帳號 UUID 對應玩家。登入後可搜尋完整的玩家 ID、送出邀請、接受或拒絕邀請，以及移除好友。
 
 設定 ID 後，可在「好友」設定或更改玩家名稱。名稱可以重複，會顯示在選角畫面、好友邀請、好友名單和好友密語中。知道完整 ID 的玩家也能在搜尋結果看到名稱。玩家只能直接讀取自己的帳號資料、修改自己的名稱，無法變更已設定的 ID。
@@ -109,11 +111,22 @@
 
 存檔檢查及警告紀錄須依序套用新版 [game-security.sql](../server/game-security.sql) 和 [save-rejections.sql](../server/save-rejections.sql)，再更新前端。`game-security.sql` 也會在寫入時把超過 Lv 99 的角色改存為 Lv 99，並扣除多出的素質點；原本送來的等級仍留在警告紀錄。規則須與前端 `trimStats` 一致。每個帳號最多 20 個角色，前端與 `game-security.sql` 的上限必須一致。若先更新前端，擁有第 16 個以上角色的存檔會被伺服器拒絕。主專案的發布流程會確認這兩個檔案已套用，未套用時停止發布，步驟見[發布前更新帳號資料庫](ci-publication.md#發布前更新帳號資料庫)。自架站請自行確認順序。舊的拒絕紀錄仍會保留。管理員可按[後台操作說明](../server/game-guard/README.md)查詢。
 
+接著套用 [account-deletion.sql](../server/account-deletion.sql)，並在雲端設定開啟 `accountDeletion`，玩家才能自行刪除帳號。這會刪除 Supabase Auth 的登入帳號，再由外鍵連帶刪除資料。同一個資料庫若還有其他服務，請先確認它們的資料表可以接受，並在 `sharedAccountService` 填入服務名稱，刪除前會提醒玩家。資料庫會自行核對登入工作階段在 15 分鐘內通過信箱驗證碼，只有密碼無法刪除。
+
+超過 20 萬列的資料表若引用帳號卻沒有索引，每次刪除都會掃描整張表而逾時，因此 SQL 會停止安裝並列出需要索引的欄位。正式站需先為 xAI Dating 的 `analytics_events` 建立兩個索引。建立期間不會阻擋讀寫，請逐行執行，不要放進交易：
+
+```sql
+create index concurrently if not exists analytics_events_user_id on public.analytics_events(user_id) where user_id is not null;
+create index concurrently if not exists analytics_events_session_id on public.analytics_events(session_id) where session_id is not null;
+```
+
 如需降低關卡自動存檔的流量及資料庫記憶體用量，完成其他存檔與公會遷移後，可選用[關卡進度同步](cloud-run-sync.md)。預設關閉。安裝會變更實體表位置，請先確認備份涵蓋 `ro_guard`。
 
 完成關卡進度同步的遷移後，可另外安裝[大型完整存檔雙軌傳輸](cloud-full-transport.md)，降低大型完整自動上傳時解析請求的記憶體需求。舊版、匯入和還原沿用原流程。
 
 南門好友邀請還需要 [遊戲防護](../server/game-guard/README.md)。套用 [town-friends.sql](../server/town-friends.sql) 後，啟用 `townFriendsEnabled`、`friendsEnabled` 與 `saveProtection`。南門只公開本次造訪的隨機代碼。開啟選單和送出邀請時，伺服器會核對裝置、玩家與好友狀態。通知沿用帳號的私人連線，漏接時仍可在好友清單回覆。
+
+套用 [online-count.sql](../server/online-count.sql) 後，南門的「在線」會顯示所有登入中的帳號數。查詢只回傳總數，不需登入，也不影響存檔。未套用時顯示「—」。
 
 接著套用 [friend-presence.sql](../server/friend-presence.sql)，更新遊戲防護服務與前端。只在角色或場景改變、重新取得遊玩權限時回報狀態，沿用 60 秒的遊玩權限判斷是否在線。開啟名單期間每 6 秒更新一次。只有已互相接受的好友能讀到角色與所在位置，邀請中的玩家看不到。若伺服器還沒更新，名單顯示「狀態未知」。
 
