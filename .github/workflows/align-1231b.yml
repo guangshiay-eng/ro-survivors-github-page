@@ -1,0 +1,23 @@
+name: align-1231b
+on:
+  push:
+    branches: [upstream-1231b]
+permissions:
+  contents: write
+jobs:
+  align:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: upstream-1231b
+          fetch-depth: 0
+      - run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git fetch origin main
+          for p in ro-survivors-frontend-2026-12-02 ro-survivors-frontend-2026-12-02/build extensions tests; do git rm -r --cached --ignore-unmatch $p >/dev/null 2>&1 || true; rm -rf $p; git checkout origin/main -- $p 2>/dev/null || true; done
+          rm -f .github/workflows/align-1231b.yml
+          git add -A
+          git commit -m "align frontend/build/extensions/tests to main GM"
+          git push origin upstream-1231b
