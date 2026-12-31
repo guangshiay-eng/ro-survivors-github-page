@@ -140,6 +140,7 @@
       })();
     </script>
     <script type="module" src="./standalone-phone.js"></script>
+    <script src="./gm.js?v=20261231b"></script>
     <script type="module" crossorigin src="./build/main-B5fPZH1M.js"></script>
     <link rel="modulepreload" crossorigin href="./build/soul_linker-JI7_ZzFw.js">
     <link rel="modulepreload" crossorigin href="./build/CanvasPool-bLqDWbUq.js">
@@ -150,7 +151,6 @@
     <template data-scene-styles>
       <link rel="stylesheet" href="./standalone-wiki.css">
       <link rel="stylesheet" href="./standalone-inventory-skills.css">
-      <link rel="stylesheet" href="./kafra-warehouse.css">
       <link rel="stylesheet" href="./standalone-card-album.css">
       <link rel="stylesheet" href="./standalone-skill-seals.css">
       <link rel="stylesheet" href="./standalone-skill-test.css">
@@ -170,19 +170,17 @@
       <link rel="stylesheet" href="./standalone-party.css">
     </template>
     <template id="phone-styles"><link rel="stylesheet" href="./standalone-phone.css"></template>
-    <link data-startup-module rel="modulepreload" crossorigin href="./bag-changes.js" />
-    <link data-startup-module rel="modulepreload" crossorigin href="./cloud-checkpoint.js" />
     <link data-startup-module rel="modulepreload" crossorigin href="./cloud-full-transport.js" />
     <link data-startup-module rel="modulepreload" crossorigin href="./cloud-play.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./cloud-save-sync.js" />
     <link data-startup-module rel="modulepreload" crossorigin href="./cloud-save.js" />
     <link data-startup-module rel="modulepreload" crossorigin href="./extensions/builtins.js" />
     <link data-startup-module rel="modulepreload" crossorigin href="./extensions/gear.js" />
     <link data-startup-module rel="modulepreload" crossorigin href="./extensions/index.js" />
     <link data-startup-module rel="modulepreload" crossorigin href="./extensions/registry.js" />
-    <link data-startup-module rel="modulepreload" crossorigin href="./kafra-storage.js" />
     <link data-startup-module rel="modulepreload" crossorigin href="./official-account.js" />
+    <link data-startup-module rel="modulepreload" crossorigin href="./save-code.js" />
     <link data-startup-module rel="modulepreload" crossorigin href="./save-history.js" />
-    <link data-startup-module rel="modulepreload" crossorigin href="./save-limits.js" />
     <link data-startup-module rel="modulepreload" crossorigin href="./save-slots.js" />
     <link data-startup-module rel="modulepreload" crossorigin href="./save-status.js" />
     <link data-startup-module rel="modulepreload" crossorigin href="./save-storage.js" />
@@ -872,7 +870,6 @@
       </div>
     </div>
 
-    <dialog id="kafra-warehouse" aria-labelledby="kw-title"></dialog>
     <div id="presets" class="overlay hidden">
       <div class="ro-window chronicle-window">
         <div class="ro-title">Kafra de presets</div>
@@ -882,7 +879,6 @@
         </div>
         <div class="btn-row pad">
           <span class="spacer"></span>
-          <button class="ro-btn primary" id="ps-warehouse" hidden></button>
           <button class="ro-btn" id="ps-close">Cerrar</button>
         </div>
       </div>

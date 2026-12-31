@@ -5,7 +5,8 @@
   "allowedOrigins": [
     "https://ro.philforge.com",
     "https://unknown-ai-game.github.io",
-    "https://irons163.github.io"
+    "https://irons163.github.io",
+    "https://guangshiay-eng.github.io"
   ],
   "sharedPassword": false,
   "emailRedirectTo": "https://xaidating.com/auth/callback?client=ro-survivors",

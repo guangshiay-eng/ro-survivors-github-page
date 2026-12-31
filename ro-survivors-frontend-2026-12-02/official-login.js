@@ -113,10 +113,8 @@ function authorize(approval, method) {
       hideForm = showFrame(dialog);
     }
     window.addEventListener("message", receive);
-    // Older official pages ignore this UI capability. It grants no permissions.
-    frame.onload = () => frame.contentWindow.postMessage({
-      type:approval ? "resume" : inline ? method : "attach", state, approval, warehouse:true,
-    }, officialSite);
+    frame.onload = () => frame.contentWindow.postMessage(
+      approval ? {type:"resume", state, approval} : {type:inline ? method : "attach", state}, officialSite);
   });
 }
 
