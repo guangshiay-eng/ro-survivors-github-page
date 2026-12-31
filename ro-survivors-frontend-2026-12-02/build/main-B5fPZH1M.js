@@ -1,6 +1,6 @@
 import { guildService, guildArtifactRules, requestBattlePass } from "../standalone-guilds.js";
 import { poisonDamageFactor } from "../standalone-skill-damage.js";
-import { skillFX, characterBodyJob, InstancedBufferGeometry, InstancedBufferAttribute } from "./soul_linker-JI7_ZzFw.js";const jt=a=>{const n=jt0(a),t=Math.max(window.__GM?.cardTiers?.[a]??0,(window.__GM?.cycle??1)-1);return t>0?n+"・改"+t:n};try{window.__GM&&(window.__GM.cardRegistry=Zt);const __ov=window.__GM?.cardOverrides;if(__ov&&typeof __ov==="object")for(const[__id,__o]of Object.entries(__ov)){const __c=Zt[__id];if(!__c||!Array.isArray(__c.bonuses)||!Array.isArray(__o?.effects))continue;const __bs=__c.bonuses.slice(),__used=new Set();let __chg=false;const __txt=__b=>{try{return String(__b.text(1))}catch(e){return""}};const __norm=__s=>String(__s??"").replace(/[\s+\-0-9.,%％:：/]/g,"");const __plain=__b=>{const __t=__txt(__b);return /[0-9]/.test(__t)&&__t.length<=26&&!/[。，、；]/.test(__t)};for(const __e of __o.effects){if(!__e||typeof __e.value!=="number"||!isFinite(__e.value))continue;const __pct=__e.unit==="%";let __idx=-1;const __lab=__norm(__e.label);if(Number.isInteger(__e.index)&&__bs[__e.index]?.group&&!__used.has(__e.index)){if(!__lab)__idx=__e.index;else{const __nt=__norm(__txt(__bs[__e.index]));let __hit=0;for(const __ch of __lab)if(__nt.includes(__ch))__hit++;if(__hit/__lab.length>=0.5)__idx=__e.index}}if(__idx<0&&__lab){let __best=0.5;for(let __i=0;__i<__bs.length;__i++){const __b=__bs[__i];if(__used.has(__i)||!__b?.group)continue;const __nt=__norm(__txt(__b));let __hit=0;for(const __ch of __lab)if(__nt.includes(__ch))__hit++;const __score=__hit/__lab.length;if(__score>__best||(__score===__best&&__idx<0&&__score>=0.5)){__best=__score;__idx=__i}}}if(__idx<0)for(let __p=0;__p<2&&__idx<0;__p++)for(let __i=0;__i<__bs.length;__i++){const __b=__bs[__i];if(__used.has(__i)||!__b?.group)continue;if(!__p&&__pct!==__txt(__b).includes("%"))continue;if(__plain(__b)){__idx=__i;break}}if(__idx<0)for(let __i=0;__i<__bs.length;__i++){const __b=__bs[__i];if(!__used.has(__i)&&__b?.group){__idx=__i;break}}if(__idx<0)continue;__used.add(__idx);const __b=__bs[__idx],__old=__b.group.value;if(typeof __old!=="number"||!__old)continue;let __new=__pct?__e.value/100:__e.value;if(__new&&Math.sign(__new)!==Math.sign(__old))__new=Math.abs(__new)*Math.sign(__old);const __r=__new/__old;if(__r===1)continue;__bs[__idx]={...__b,apply:($,__sc)=>__b.apply($,__sc*__r),text:__sc=>__b.text(__sc*__r),group:{...__b.group,value:__new}};__chg=true}if(__chg)Zt[__id]={...__c,bonuses:__bs}}}catch(e){}try{const __scaleCard=(id,t)=>{const c=Zt[id];if(!c||!Array.isArray(c.bonuses))return false;const tier=Math.max(0,Math.min(5,Math.floor(t||0)));if(c.__gmTierApplied===tier)return true;const base=c.__gmBaseBonuses||c.bonuses,m=1+.5*tier;Zt[id]={...c,__gmBaseBonuses:base,__gmTierApplied:tier,bonuses:base.map(b=>({...b,group:b.group?{...b.group,value:b.group.value*m}:b.group,apply:($,sc)=>b.apply($,sc*m),text:typeof b.text==="function"?sc=>b.text(sc*m):b.text}))};return true};window.__GM&&(window.__GM.applyCardTier=__scaleCard);for(const[id,c]of Object.entries(Zt)){const t=Math.max(window.__GM?.cardTiers?.[id]??0,(window.__GM?.cycle??1)-1);if(c)__scaleCard(id,t)}}catch(e){}try{for(const key of["ro-survivors.account.v1","ro-survivors.characters.v1"]){const raw=localStorage.getItem(key);if(!raw)continue;const data=JSON.parse(raw);let gmChanged=false;const invs=key.includes("account")?[data.inventory??[]]:(data.characters??data).map?.(c=>c.inventory??[])??[];for(const inv of invs)for(const it of inv){if(it.uid?.startsWith("gm-")&&(it.quality??0)>=1&&(!it.affixes||!it.affixes.length)){it.affixes=Sh(it.quality,it.tier??1,it.itemId);gmChanged=true;}}if(gmChanged)localStorage.setItem(key,JSON.stringify(data));}}catch(e){}
+import { smithSkillPool, rollEquipmentSkillAffix, skillFX, characterBodyJob, InstancedBufferGeometry, InstancedBufferAttribute } from "./soul_linker-JI7_ZzFw.js";const jt=a=>{const n=jt0(a),t=Math.max(window.__GM?.cardTiers?.[a]??0,(window.__GM?.cycle??1)-1);return t>0?n+"・改"+t:n};try{window.__GM&&(window.__GM.cardRegistry=Zt);const __ov=window.__GM?.cardOverrides;if(__ov&&typeof __ov==="object")for(const[__id,__o]of Object.entries(__ov)){const __c=Zt[__id];if(!__c||!Array.isArray(__c.bonuses)||!Array.isArray(__o?.effects))continue;const __bs=__c.bonuses.slice(),__used=new Set();let __chg=false;const __txt=__b=>{try{return String(__b.text(1))}catch(e){return""}};const __norm=__s=>String(__s??"").replace(/[\s+\-0-9.,%％:：/]/g,"");const __plain=__b=>{const __t=__txt(__b);return /[0-9]/.test(__t)&&__t.length<=26&&!/[。，、；]/.test(__t)};for(const __e of __o.effects){if(!__e||typeof __e.value!=="number"||!isFinite(__e.value))continue;const __pct=__e.unit==="%";let __idx=-1;const __lab=__norm(__e.label);if(Number.isInteger(__e.index)&&__bs[__e.index]?.group&&!__used.has(__e.index)){if(!__lab)__idx=__e.index;else{const __nt=__norm(__txt(__bs[__e.index]));let __hit=0;for(const __ch of __lab)if(__nt.includes(__ch))__hit++;if(__hit/__lab.length>=0.5)__idx=__e.index}}if(__idx<0&&__lab){let __best=0.5;for(let __i=0;__i<__bs.length;__i++){const __b=__bs[__i];if(__used.has(__i)||!__b?.group)continue;const __nt=__norm(__txt(__b));let __hit=0;for(const __ch of __lab)if(__nt.includes(__ch))__hit++;const __score=__hit/__lab.length;if(__score>__best||(__score===__best&&__idx<0&&__score>=0.5)){__best=__score;__idx=__i}}}if(__idx<0)for(let __p=0;__p<2&&__idx<0;__p++)for(let __i=0;__i<__bs.length;__i++){const __b=__bs[__i];if(__used.has(__i)||!__b?.group)continue;if(!__p&&__pct!==__txt(__b).includes("%"))continue;if(__plain(__b)){__idx=__i;break}}if(__idx<0)for(let __i=0;__i<__bs.length;__i++){const __b=__bs[__i];if(!__used.has(__i)&&__b?.group){__idx=__i;break}}if(__idx<0)continue;__used.add(__idx);const __b=__bs[__idx],__old=__b.group.value;if(typeof __old!=="number"||!__old)continue;let __new=__pct?__e.value/100:__e.value;if(__new&&Math.sign(__new)!==Math.sign(__old))__new=Math.abs(__new)*Math.sign(__old);const __r=__new/__old;if(__r===1)continue;__bs[__idx]={...__b,apply:($,__sc)=>__b.apply($,__sc*__r),text:__sc=>__b.text(__sc*__r),group:{...__b.group,value:__new}};__chg=true}if(__chg)Zt[__id]={...__c,bonuses:__bs}}}catch(e){}try{const __scaleCard=(id,t)=>{const c=Zt[id];if(!c||!Array.isArray(c.bonuses))return false;const tier=Math.max(0,Math.min(5,Math.floor(t||0)));if(c.__gmTierApplied===tier)return true;const base=c.__gmBaseBonuses||c.bonuses,m=1+.5*tier;Zt[id]={...c,__gmBaseBonuses:base,__gmTierApplied:tier,bonuses:base.map(b=>({...b,group:b.group?{...b.group,value:b.group.value*m}:b.group,apply:($,sc)=>b.apply($,sc*m),text:typeof b.text==="function"?sc=>b.text(sc*m):b.text}))};return true};window.__GM&&(window.__GM.applyCardTier=__scaleCard);for(const[id,c]of Object.entries(Zt)){const t=Math.max(window.__GM?.cardTiers?.[id]??0,(window.__GM?.cycle??1)-1);if(c)__scaleCard(id,t)}}catch(e){}try{for(const key of["ro-survivors.account.v1","ro-survivors.characters.v1"]){const raw=localStorage.getItem(key);if(!raw)continue;const data=JSON.parse(raw);let gmChanged=false;const invs=key.includes("account")?[data.inventory??[]]:(data.characters??data).map?.(c=>c.inventory??[])??[];for(const inv of invs)for(const it of inv){if(it.uid?.startsWith("gm-")&&(it.quality??0)>=1&&(!it.affixes||!it.affixes.length)){it.affixes=Sh(it.quality,it.tier??1,it.itemId);gmChanged=true;}}if(gmChanged)localStorage.setItem(key,JSON.stringify(data));}}catch(e){}
 import { createMvpBadge } from "../standalone-battle-effects.js";
 import { uiText, uiLabel, loadUiText } from "../standalone-ui-text.js";
 import { BOSSES } from "../standalone-world-boss-protocol.js";
@@ -58,7 +58,7 @@ import { createStandalonePresets, STANDALONE_PRESET_SLOTS, standalonePresetHelp 
 import { createItemPages } from "../standalone-item-pages.js";
 import { createInventorySkills, skillCatalogue, itemBonuses } from "../standalone-inventory-skills.js";
 import { saveKey, sessionSave } from "../save-slots.js";
-import { progressSaved } from "../save-storage.js";
+import { isProgressKey, progressSaved } from "../save-storage.js";
 import { canContinueCloudPlay, playerSession } from "../cloud-save.js";
 import { installSaveTransfer } from "../save-transfer.js";
 import { createParadePool, paradeRoster, profilePortraits, loadParadeSheet } from "../standalone-parade.js";
@@ -66,7 +66,6 @@ import { darkLordStage, raidTankOption, raidJobHint, RAID_NAME, RAID_OPEN, RAID_
 import { ABYSS_RAID, ABBEY_RAID, FLOOR_RAIDS, DARK_LORD_RAID, isRaidStage, raidTrip, RAID_LIMIT, PARTY_LIMIT, PARTY_STAGES, PARTY_WORLD_BOSS_STAGE, PARTY_SHARED_BOSS_STAGE, costumeFields, withoutCostume, partyHuntTrip, PARTY_DIFF_LIMITS, validatePartyTrip, validStemWormPct, validPartyEggNeeds } from "../standalone-party-protocol.js";
 import { quickPartyTrip, QUICK_PARTY_STAGES } from "../standalone-town-quick-party.js";
 import { partySpawnExtras, partyBossTimers, restorePartyWaveStats, mayaReplicaHp, capturePendingPartyDamage, takePendingPartyDamage, createSharedPartyLoot, createPartyEggs, partyExtraGemChance, partyBossRewards, syncPartyBossRewards, recordPartyJewel, partyAwayHostText } from "../standalone-party-combat.js";
-import { showPartyLootDrop, clearPartyLootDrops } from "../standalone-party-loot-feed.js";
 import { installPartyPickerTaps } from "../standalone-party-picker-taps.js";
 import { createSkillJewelCatalog } from "../standalone-skill-jewels.js";
 import { createStandaloneJeweler, MAX_CRAFT_COUNT } from "../standalone-jeweler.js";
@@ -77,8 +76,7 @@ import { battlePace } from "../standalone-battle-pace.js";
 import { FlowField } from "../standalone-flow-field.js";
 import { DARK_SET_CARDS, darkSetText } from "../standalone-glast-heim.js";
 import { createIdlePause } from "../standalone-idle-ticker.js";
-import { createStandaloneCollectionStore, showStandaloneCollection, createStandaloneWikiSection } from "../standalone-content.js";
-import { mountBattleControls, mountMinimapToggle, pickSkillDeity, wantsAutoDeity, wantsAutoSell } from "../standalone-battle-controls.js";
+import { STANDALONE_CARD_IDS, createStandaloneCollectionStore, showStandaloneCollection, createStandaloneWikiSection } from "../standalone-content.js";
 import { mountSkillToggles, skillToggleNote } from "../standalone-skill-toggle.js";
 installPartyPickerTaps();
 function gearSkillOptions(character) {
@@ -882,7 +880,7 @@ const xmasFestivalControls={
   lit:()=>xmasStockingLit,
   light:enabled=>{xmasStockingLit=!!enabled},
 };
-const ux=a=>a==="endless"?Th(a):d(zL[a]??a),hx=[1,2,3,4,5,6,7,8,9,10],yy=new Map;function iR(a){const e=yy.get(a);return e!==void 0?e:(yy.set(a,null),fetch(`assets/sprites/${a}.json`).then(t=>t.json()).then(t=>{const s=new Image;s.onload=()=>yy.set(a,{img:s,f:t.frames[0]}),s.src=`assets/sprites/${t.image}`}).catch(()=>{}),null)}const rR=28,op=[];class lR{constructor(e){w(this,"game");w(this,"canvas");w(this,"ctx");w(this,"img",new Image);w(this,"coords");w(this,"zoomIndex",0);w(this,"size",0);w(this,"lastCoords","");w(this,"lastArea","");w(this,"blink",0);this.game=e;const t=document.getElementById("minimap");t.dataset.map=e.map.name;this.toggle=mountMinimapToggle(t,e.endless,S);this.canvas=t.querySelector("canvas"),this.ctx=this.canvas.getContext("2d",{willReadFrequently:!0}),this.coords=document.getElementById("minimap-coords"),document.getElementById("minimap-name").textContent=ux(e.map.name),this.img.src=e.map.minimap??"",t.querySelector('[data-zoom="in"]').onclick=()=>this.setZoom(1),t.querySelector('[data-zoom="out"]').onclick=()=>this.setZoom(-1),t.classList.toggle("hidden",!e.map.minimap)}destroy(){this.toggle.destroy();for(const e of document.querySelectorAll("#minimap [data-zoom]"))e.onclick=null}setZoom(e){this.zoomIndex=Math.max(0,Math.min(hx.length-1,this.zoomIndex+e))}update(e){if(this.toggle.collapsed)return;const t=this.game,s=t.map,n=t.player,o=this.canvas.clientWidth,i=Math.min(2,window.devicePixelRatio||1),r=Math.round(o*i);r!==this.size&&(this.size=r,this.canvas.width=this.canvas.height=r);const l=n.x/dt*2,c=n.y/dt*2,u=t.mapAreas?.find(F=>l>=F.x0&&l<F.x1&&c>=F.y0&&c<F.y1)??s.minimapBounds,h=u?{x0:u.x0*dt/2,y0:u.y0*dt/2,x1:u.x1*dt/2,y1:u.y1*dt/2}:{x0:0,y0:0,x1:s.width*dt,y1:s.height*dt},m=u?.name?d(u.name):ux(s.name);m!==this.lastArea&&(this.lastArea=m,document.getElementById("minimap-name").textContent=m);const f=Math.floor(l-((u==null?void 0:u.x0)??0)),g=Math.floor(((u==null?void 0:u.y1)??s.height*2)-c),y=`(${f}, ${g})`;if(y!==this.lastCoords&&(this.lastCoords=y,this.coords.textContent=y),!this.img.complete||!this.img.naturalWidth)return;const p=this.ctx,b=this.size,v=s.width*dt,x=s.height*dt,k=hx[this.zoomIndex],M=h.x1-h.x0,E=h.y1-h.y0,$=(u?Math.max(M,E):Math.min(M,E))/k,C=$,L=(F,V,J,ne)=>V<=ne?F+(V-ne)/2:Math.max(F,Math.min(F+V-ne,J-ne/2)),T=L(h.x0,M,n.x,$),q=L(h.y0,E,n.y,C),minimap=s.minimapBounds;
+const ux=a=>a==="endless"?Th(a):d(zL[a]??a),hx=[1,2,3,4,5,6,7,8,9,10],yy=new Map;function iR(a){const e=yy.get(a);return e!==void 0?e:(yy.set(a,null),fetch(`assets/sprites/${a}.json`).then(t=>t.json()).then(t=>{const s=new Image;s.onload=()=>yy.set(a,{img:s,f:t.frames[0]}),s.src=`assets/sprites/${t.image}`}).catch(()=>{}),null)}const rR=28,op=[];class lR{constructor(e){w(this,"game");w(this,"canvas");w(this,"ctx");w(this,"img",new Image);w(this,"coords");w(this,"zoomIndex",0);w(this,"size",0);w(this,"lastCoords","");w(this,"lastArea","");w(this,"blink",0);this.game=e;const t=document.getElementById("minimap");t.dataset.map=e.map.name;this.toggle=battleShortcuts.mountMinimapToggle(t,e.endless,S);this.canvas=t.querySelector("canvas"),this.ctx=this.canvas.getContext("2d",{willReadFrequently:!0}),this.coords=document.getElementById("minimap-coords"),document.getElementById("minimap-name").textContent=ux(e.map.name),this.img.src=e.map.minimap??"",t.querySelector('[data-zoom="in"]').onclick=()=>this.setZoom(1),t.querySelector('[data-zoom="out"]').onclick=()=>this.setZoom(-1),t.classList.toggle("hidden",!e.map.minimap)}destroy(){this.toggle.destroy();for(const e of document.querySelectorAll("#minimap [data-zoom]"))e.onclick=null}setZoom(e){this.zoomIndex=Math.max(0,Math.min(hx.length-1,this.zoomIndex+e))}update(e){if(this.toggle.collapsed)return;const t=this.game,s=t.map,n=t.player,o=this.canvas.clientWidth,i=Math.min(2,window.devicePixelRatio||1),r=Math.round(o*i);r!==this.size&&(this.size=r,this.canvas.width=this.canvas.height=r);const l=n.x/dt*2,c=n.y/dt*2,u=t.mapAreas?.find(F=>l>=F.x0&&l<F.x1&&c>=F.y0&&c<F.y1)??s.minimapBounds,h=u?{x0:u.x0*dt/2,y0:u.y0*dt/2,x1:u.x1*dt/2,y1:u.y1*dt/2}:{x0:0,y0:0,x1:s.width*dt,y1:s.height*dt},m=u?.name?d(u.name):ux(s.name);m!==this.lastArea&&(this.lastArea=m,document.getElementById("minimap-name").textContent=m);const f=Math.floor(l-((u==null?void 0:u.x0)??0)),g=Math.floor(((u==null?void 0:u.y1)??s.height*2)-c),y=`(${f}, ${g})`;if(y!==this.lastCoords&&(this.lastCoords=y,this.coords.textContent=y),!this.img.complete||!this.img.naturalWidth)return;const p=this.ctx,b=this.size,v=s.width*dt,x=s.height*dt,k=hx[this.zoomIndex],M=h.x1-h.x0,E=h.y1-h.y0,$=(u?Math.max(M,E):Math.min(M,E))/k,C=$,L=(F,V,J,ne)=>V<=ne?F+(V-ne)/2:Math.max(F,Math.min(F+V-ne,J-ne/2)),T=L(h.x0,M,n.x,$),q=L(h.y0,E,n.y,C),minimap=s.minimapBounds;
     // A supplied room image spans just its GAT bounds. Project the same
     // viewport as the markers, even when the camera has extra scenery.
     const scale = Math.min(this.img.naturalWidth/v, this.img.naturalHeight/x);
@@ -1021,7 +1019,7 @@ void main() {
       if (label.textContent !== text) label.textContent = text;
     }
   }
-}reveal(e,t){if(this.battleControls?.reveal(e,t))return;if(e.sharedPartyLoot){const q=Math.max(0,e.quality),o=Ue[q]??Ue[0],r=e.kind==="card",l=e.kind==="egg";showPartyLootDrop({name:r?jt(e.id):l?to(e.id,""):to(e.id,vh(e.affixes)),label:r?d("Carta"):l?d("Huevo de pet"):`${d(o.name)}${e.tier?` · Tier ${e.tier}`:""}`,image:r&&Ca(e.id)||Ee(e.id),card:r&&!!Ca(e.id),color:ia(q),qualityClass:o.cls});e.closed?.();return}this.reveals.push({drop:e,done:t}),this.revealing||this.nextReveal()}nextReveal(){var Y,G,O;const e=this.reveals.shift(),t=Te("drop-reveal");if(!e){this.revealing=!1,t.classList.add("hidden"),t.innerHTML="";return}this.revealing=!0;const{drop:s}=e,n=s.roll;if(n&&performance.now()>=n.until)return(Y=s.closed)==null||Y.call(s),e.done(),this.nextReveal();const o=Ue[s.quality]??Ue[0],i=ia(s.quality),r=s.kind==="card",l=s.kind==="egg",c=s.kind==="cosmetic",u=s.kind==="dye"||c?s.dye:void 0,h=c?kt(s.id):u?d(u.name):r?jt(s.id):l?to(s.id,""):to(s.id,vh(s.affixes)),m=r?((G=Zt[s.id])==null?void 0:G.bonuses)??[]:l||u?[]:[...((O=Ae[s.id])==null?void 0:O.bonuses)??[],...ng(s.id,s.tier),...Vv(s.affixes)],f=l?B5[s.id]:void 0,g=c?[d("Cosmético para todos tus personajes. Póntelo en la pestaña Cosméticos del personaje.")]:u?[d("Tinte especial para todos tus personajes. Póntelo en el Estilista de la plaza.")]:[],y=f?[...vu(f,tl[0].mult),d("Nace al acabar la partida. Llévalo desde la pestaña Pets del personaje.")]:[],p=r||l||u?null:kn({itemId:s.id,quality:s.quality,tier:s.tier}),b=p?[p.atk?`+${p.atk} ATK`:"",p.matk?`+${p.matk} MATK`:"",p.def?`DEF ${Qe(p.def,1)}`:""].filter(Boolean):[],v=n&&p?pk(s.quality):0,x=v?[d("+{n} propiedades al azar para quien la gane",{n:v})]:[],k=!n&&p&&s.unid?pk(s.quality):0;k&&x.push(d("{n} propiedades sin identificar: se revelan al terminar la partida",{n:k}));const M=u?null:r?Ca(s.id):KL(s.id),E=u?'<canvas class="dye-av" width="160" height="200"></canvas>':M?`<img class="art" src="${M}" alt="">`:`<img class="icon" src="${Ee(s.id)}" alt="">`,$=Array.from({length:28},(A,_)=>{const F=_/28*Math.PI*2+Math.random()*.3,V=140+Math.random()*160;return`<i class="dr-p" style="--x:${Math.round(Math.cos(F)*V)}px;--y:${Math.round(Math.sin(F)*V)}px;--d:${(.35+Math.random()*.35).toFixed(2)}s;--s:${(.6+Math.random()).toFixed(2)}"></i>`}).join(""),C=s.result,L=C?`<div class="dr-result"><b>${C.winner?C.mine?d("¡Te la llevas tú!"):d("{name} se lleva {item}",{name:C.winner,item:h}):d("Nadie se lleva {item}",{item:h})}</b>
+}reveal(e,t){if(this.battleControls?.reveal(e,t))return;if(e.sharedPartyLoot){showBattleLootCard(e);e.closed?.();return}this.reveals.push({drop:e,done:t}),this.revealing||this.nextReveal()}nextReveal(){var Y,G,O;const e=this.reveals.shift(),t=Te("drop-reveal");if(!e){this.revealing=!1,t.classList.add("hidden"),t.innerHTML="";return}this.revealing=!0;const{drop:s}=e,n=s.roll;if(n&&performance.now()>=n.until)return(Y=s.closed)==null||Y.call(s),e.done(),this.nextReveal();const o=Ue[s.quality]??Ue[0],i=ia(s.quality),r=s.kind==="card",l=s.kind==="egg",c=s.kind==="cosmetic",u=s.kind==="dye"||c?s.dye:void 0,h=c?kt(s.id):u?d(u.name):r?jt(s.id):l?to(s.id,""):to(s.id,vh(s.affixes)),m=r?((G=Zt[s.id])==null?void 0:G.bonuses)??[]:l||u?[]:[...((O=Ae[s.id])==null?void 0:O.bonuses)??[],...ng(s.id,s.tier),...Vv(s.affixes)],f=l?B5[s.id]:void 0,g=c?[d("Cosmético para todos tus personajes. Póntelo en la pestaña Cosméticos del personaje.")]:u?[d("Tinte especial para todos tus personajes. Póntelo en el Estilista de la plaza.")]:[],y=f?[...vu(f,tl[0].mult),d("Nace al acabar la partida. Llévalo desde la pestaña Pets del personaje.")]:[],p=r||l||u?null:kn({itemId:s.id,quality:s.quality,tier:s.tier}),b=p?[p.atk?`+${p.atk} ATK`:"",p.matk?`+${p.matk} MATK`:"",p.def?`DEF ${Qe(p.def,1)}`:""].filter(Boolean):[],v=n&&p?pk(s.quality):0,x=v?[d("+{n} propiedades al azar para quien la gane",{n:v})]:[],k=!n&&p&&s.unid?pk(s.quality):0;k&&x.push(d("{n} propiedades sin identificar: se revelan al terminar la partida",{n:k}));const M=u?null:r?Ca(s.id):KL(s.id),E=u?'<canvas class="dye-av" width="160" height="200"></canvas>':M?`<img class="art" src="${M}" alt="">`:`<img class="icon" src="${Ee(s.id)}" alt="">`,$=Array.from({length:28},(A,_)=>{const F=_/28*Math.PI*2+Math.random()*.3,V=140+Math.random()*160;return`<i class="dr-p" style="--x:${Math.round(Math.cos(F)*V)}px;--y:${Math.round(Math.sin(F)*V)}px;--d:${(.35+Math.random()*.35).toFixed(2)}s;--s:${(.6+Math.random()).toFixed(2)}"></i>`}).join(""),C=s.result,L=C?`<div class="dr-result"><b>${C.winner?C.mine?d("¡Te la llevas tú!"):d("{name} se lleva {item}",{name:C.winner,item:h}):d("Nadie se lleva {item}",{item:h})}</b>
         <ul>${C.rolls.map(([A,_,F])=>`<li><span>${A}</span><span>${lf(_)}</span><b>${_==="pass"?"—":F}</b></li>`).join("")}</ul></div>`:"",T=n?`<div class="dr-roll"><div class="lr-time"><span></span></div><div class="dr-roll-btns">${zw.map(A=>`<button class="ro-btn${A==="need"?" primary":""}" data-c="${A}">${lf(A)}</button>`).join("")}</div></div>`:`${L}<button class="ro-btn primary dr-get">${d(u||C&&!C.mine?"Seguir":"Coger")}</button>`;t.style.setProperty("--q",i),t.classList.toggle("roll",!!n),t.innerHTML=`<div class="dr-inner">
       <div class="dr-stage"><div class="dr-rays"></div><div class="dr-glow"></div>${$}<div class="dr-card${u?" dye":M?"":" gear"}">${E}</div></div>
       <div class="dr-name">${h}</div>
@@ -1039,7 +1037,7 @@ void main() {
         <span class="bh-bonk">BONK!</span>${Y6}
       </div>
       <b class="bh-bottom">Type <q>Thank you MVP Gang</q> in the chat and you'll be blessed with good luck</b>
-    </div>`,Te("announce").before(c);let u=0;const h=()=>{H.play(qx[u++%qx.length],.6,2),u<X6&&(m=window.setTimeout(h,Px))};let m=window.setTimeout(h,Px*.3);window.setTimeout(()=>{window.clearTimeout(m),c.remove()},8800)}toast(e,t){var o;const s=Te("toasts"),n=document.createElement("div");for(n.className=t!==void 0&&t>=0?`toast q ${Ue[t].cls}`:"toast",n.textContent=e,s.appendChild(n);s.children.length>4;)(o=s.firstElementChild)==null||o.remove();setTimeout(()=>n.remove(),2700)}destroy(){clearPartyLootDrops();this.skillToggles();this.battleControls?.destroy();this.dps.destroy(),this.runStats.destroy(),window.removeEventListener("keydown",this.bankKey),Te("bank-btn").onclick=null,ve("bank-btn"),Te("finish-btn").onclick=null,ve("finish-btn"),this.reveals=[],this.revealing=!1,ve("drop-reveal"),ve("skill-tip"),ve("hud"),ve("boss-bar"),Q6(),this.minimap.destroy()}}function Q6(){for(const a of[Te("skillbar"),Te("lu-sockets"),Te("runitems"),Te("buffs")])a.onmouseover=a.onmouseleave=null;Te("buffs").onclick=null,Te("runitems").onclick=null}function jC(a,e){a.width=a.height=96;const t=a.getContext("2d");t.clearRect(0,0,a.width,a.height),t.imageSmoothingEnabled=!1;if(e.custom?.portrait){t.drawImage(e.custom.portrait,0,0,a.width,a.height);return}const s=2.2,n=RE(e,"idle",0,0,0).layers.find(l=>l.role==="head"),o=n&&n.sheet.frames[n.frame],i=o?n.x-o.ox+o.w/2:0,r=o?n.y-o.oy+o.h/2:-70;Ui(t,e,"idle",0,0,a.width/2-i*s,a.height*.44-r*s,s)}function nl(a,e){var t;if(nc(e)&&a.stats.infuse)return re.icons.get(VL[dm(a.stats)[0]])??"";if(bn(e)){const s=(t=a.loadout)==null?void 0:t.weapon;return s?Ee(s.itemId):re.icons.get(we[a.classDef.start].icon)??""}return re.icons.get(a.skillDef(e).icon)??""}function _x(a,e,t=""){const s=we[e],n=a.weapons.find(l=>l.id===e),o=(s.kind==="passive"?" passive":"")+t,i=n?'<div class="cd"></div><span class="cdt"></span>':"",r=n&&Hw(a,n)?`<span class="cap" title="${d("Área al tope")}">!</span>`:"";return`<div class="skill-slot${o}" data-skill="${e}"><img src="${nl(a,e)}">${i}<span class="lvl">${a.skillLevel(e)}</span>${r}</div>`}function Hw(a,e){return e.aspects().includes("area")&&e.up.area>=aj("area")-1e-9}function Z6(a){let e="";for(const t of a.weapons)Hw(a,t)&&(e+=t.id+",");return e}const go=a=>`${a<0?"−":"+"}${Math.round(Math.abs(a)*100)}%`,Cl=(a,e=2)=>Qe(a,e);function e4(a,e){const s=window.innerWidth,n=window.innerHeight;a.style.width="",a.style.zoom="";let o=Xi();const i=(y,p)=>{a.style.left=`${y/o}px`,a.style.top=`${p/o}px`};let{width:r,height:l}=a.getBoundingClientRect();const c=()=>Math.max(8,Math.min(s-r-8,e.left+e.width/2-r/2));if(e.top-l-10>=8)return i(c(),e.top-l-10);if(e.bottom+10+l<=n-8)return i(c(),e.bottom+10);const u=Math.min(r*2,s-16);if(u>r){if(a.style.width=`${u/o}px`,{width:r,height:l}=a.getBoundingClientRect(),e.top-l-10>=8)return i(c(),e.top-l-10);if(e.bottom+10+l<=n-8)return i(c(),e.bottom+10)}if(l>n-16){const y=(n-16)/l;o*=y,a.style.zoom=`${o}`,r*=y,l*=y}const h=s-e.right-10,m=e.left-10,f=h>=r+8||h>=m?Math.min(s-r-8,e.right+10):Math.max(8,e.left-10-r),g=Math.max(8,Math.min(n-l-8,e.top+e.height/2-l/2));i(Math.max(8,f),g)}function t4(a){const e=Te("skill-tip");let t=0;for(const s of[Te("skillbar"),Te("lu-sockets"),Te("runitems"),Te("buffs")])s.onmouseover=n=>{const o=n.target.closest("[data-skill], [data-item], [data-buff], [data-card-cooldown]");if(!o)return e.classList.add("hidden");const card = o.dataset.cardCooldown;
+    </div>`,Te("announce").before(c);let u=0;const h=()=>{H.play(qx[u++%qx.length],.6,2),u<X6&&(m=window.setTimeout(h,Px))};let m=window.setTimeout(h,Px*.3);window.setTimeout(()=>{window.clearTimeout(m),c.remove()},8800)}toast(e,t){var o;const s=Te("toasts"),n=document.createElement("div");for(n.className=t!==void 0&&t>=0?`toast q ${Ue[t].cls}`:"toast",n.textContent=e,s.appendChild(n);s.children.length>4;)(o=s.firstElementChild)==null||o.remove();setTimeout(()=>n.remove(),2700);return n}destroy(){lootFeed.clearPartyLootDrops();this.skillToggles();this.battleControls?.destroy();this.dps.destroy(),this.runStats.destroy(),window.removeEventListener("keydown",this.bankKey),Te("bank-btn").onclick=null,ve("bank-btn"),Te("finish-btn").onclick=null,ve("finish-btn"),this.reveals=[],this.revealing=!1,ve("drop-reveal"),ve("skill-tip"),ve("hud"),ve("boss-bar"),Q6(),this.minimap.destroy()}}function Q6(){for(const a of[Te("skillbar"),Te("lu-sockets"),Te("runitems"),Te("buffs")])a.onmouseover=a.onmouseleave=null;Te("buffs").onclick=null,Te("runitems").onclick=null}function jC(a,e){a.width=a.height=96;const t=a.getContext("2d");t.clearRect(0,0,a.width,a.height),t.imageSmoothingEnabled=!1;if(e.custom?.portrait){t.drawImage(e.custom.portrait,0,0,a.width,a.height);return}const s=2.2,n=RE(e,"idle",0,0,0).layers.find(l=>l.role==="head"),o=n&&n.sheet.frames[n.frame],i=o?n.x-o.ox+o.w/2:0,r=o?n.y-o.oy+o.h/2:-70;Ui(t,e,"idle",0,0,a.width/2-i*s,a.height*.44-r*s,s)}function nl(a,e){var t;if(nc(e)&&a.stats.infuse)return re.icons.get(VL[dm(a.stats)[0]])??"";if(bn(e)){const s=(t=a.loadout)==null?void 0:t.weapon;return s?Ee(s.itemId):re.icons.get(we[a.classDef.start].icon)??""}return re.icons.get(a.skillDef(e).icon)??""}function _x(a,e,t=""){const s=we[e],n=a.weapons.find(l=>l.id===e),o=(s.kind==="passive"?" passive":"")+t,i=n?'<div class="cd"></div><span class="cdt"></span>':"",r=n&&Hw(a,n)?`<span class="cap" title="${d("Área al tope")}">!</span>`:"";return`<div class="skill-slot${o}" data-skill="${e}"><img src="${nl(a,e)}">${i}<span class="lvl">${a.skillLevel(e)}</span>${r}</div>`}function Hw(a,e){return e.aspects().includes("area")&&e.up.area>=aj("area")-1e-9}function Z6(a){let e="";for(const t of a.weapons)Hw(a,t)&&(e+=t.id+",");return e}const go=a=>`${a<0?"−":"+"}${Math.round(Math.abs(a)*100)}%`,Cl=(a,e=2)=>Qe(a,e);function e4(a,e){const s=window.innerWidth,n=window.innerHeight;a.style.width="",a.style.zoom="";let o=Xi();const i=(y,p)=>{a.style.left=`${y/o}px`,a.style.top=`${p/o}px`};let{width:r,height:l}=a.getBoundingClientRect();const c=()=>Math.max(8,Math.min(s-r-8,e.left+e.width/2-r/2));if(e.top-l-10>=8)return i(c(),e.top-l-10);if(e.bottom+10+l<=n-8)return i(c(),e.bottom+10);const u=Math.min(r*2,s-16);if(u>r){if(a.style.width=`${u/o}px`,{width:r,height:l}=a.getBoundingClientRect(),e.top-l-10>=8)return i(c(),e.top-l-10);if(e.bottom+10+l<=n-8)return i(c(),e.bottom+10)}if(l>n-16){const y=(n-16)/l;o*=y,a.style.zoom=`${o}`,r*=y,l*=y}const h=s-e.right-10,m=e.left-10,f=h>=r+8||h>=m?Math.min(s-r-8,e.right+10):Math.max(8,e.left-10-r),g=Math.max(8,Math.min(n-l-8,e.top+e.height/2-l/2));i(Math.max(8,f),g)}function t4(a){const e=Te("skill-tip");let t=0;for(const s of[Te("skillbar"),Te("lu-sockets"),Te("runitems"),Te("buffs")])s.onmouseover=n=>{const o=n.target.closest("[data-skill], [data-item], [data-buff], [data-card-cooldown]");if(!o)return e.classList.add("hidden");const card = o.dataset.cardCooldown;
   const i=card ? cardHud.cardCooldownTip(o, Zt[card], jt(card)) : o.dataset.skill?o4(a,o.dataset.skill)+skillToggleNote(a,o.dataset.skill):o.dataset.item?n4(a,o.dataset.item):a4(a,o.dataset.buff);if(!i)return e.classList.add("hidden");e.innerHTML=i,e.classList.toggle("st-short",!card&&!o.dataset.skill),e.classList.remove("hidden"),e4(e,o.getBoundingClientRect())},s.onmouseleave=()=>e.classList.add("hidden");Te("runitems").onclick=s=>{s.target.closest("[data-pick-deity]")&&a.openSkillDeity()},Te("buffs").onclick=s=>{tt&&(Te("buffs").onmouseover(s),clearTimeout(t),t=window.setTimeout(()=>e.classList.add("hidden"),3e3))}}function PC(a,e){var t;
   if (e === "dark_lord_silence") return new URL("../assets/fxtex/tex_silence_mark.png",import.meta.url).href;
   return bn(e)?nl(a,e):Rs[e]?Li("deity",e,a):re.icons.get(((t=we[e])==null?void 0:t.icon)??e)??""}function a4(a,e){const t=a.activeBuffs().find(c=>c.key===e);if(!t)return"";const s=we[t.skill]??Rs[t.skill],n=`#${t.color.toString(16).padStart(6,"0")}`,o=Math.ceil(t.left),i=t.charges&&t.stacks>0,r=[t.skill==="dark_lord_silence"?"":d("Buff"),i?"":t.charges?d("quedan {n} cargas",{n:o}):d("quedan {n} s",{n:o}),t.stacks>1||i?d("×{n} acumulado",{n:t.stacks}):""],l=t.text.split(" · ").map(c=>`<li>${c}</li>`).join("");return`<div class="st-head"><img src="${PC(a,t.skill)}" style="border-color:${n}"><div><b>${t.skill==="dark_lord_silence"?d("Silencio de área"):(s==null?void 0:s.name)??t.skill}</b><small>${r.filter(Boolean).join(" · ")}</small></div></div><ul class="st-hist st-item">${l}</ul>`}function Li(a,e,t){var n;if(t&&bn(e))return nl(t,e);if((a==="deity"||a==="skill")&&!Rs[e])return re.icons.get(((n=we[e])==null?void 0:n.icon)??"")??"";const s=Rs[e];return s!=null&&s.img?`assets/${s.img}`:Ee((s==null?void 0:s.icon)??0)}function cf(a,e,t,s,n){if((e==="deity"||e==="skill")&&!Rs[t]){const i=a.weapons.find(r=>r.id===t);return i?so.deityTexts(i,s.length+(n===void 0?0:1)):[]}const o=Rs[t];return o?so.itemText(o,s,n).split(" · "):[]}const kd=/([+\-−]?)(\d+(?:[.,]\d+)?)(\s?%)?/g;function s4(a,e){const t=[...a.matchAll(kd)],s=[...e.matchAll(kd)];if(t.length!==s.length||a.replace(kd,"#")!==e.replace(kd,"#"))return e;let n=0;return e.replace(kd,o=>{const i=t[n++][0];return i===o?o:`${i} → ${o}`})}function n4(a,e){var o;const t=a.runItems.slots.get(e);if(!t)return"";const s=Rs[t.item]?((o=Hi.find(i=>i.id===e))==null?void 0:o.name)??e:d("Deity"),n=cf(a,e,t.item,t.vals).map(i=>`<li>${i}</li>`).join("");return`<div class="st-head"><img src="${Li(e,t.item,a)}"><div><b style="color:${ia(t.quality)}">${a.runItemName(e,t.item)} +${t.vals.length-1}</b><small>${d("{slot} · solo esta partida",{slot:s})}</small></div></div><ul class="st-hist st-item">${n}</ul>`}function o4(a,e){var G,O,A,_;const t=a.skillDef(e),s=t.type?d(Gu[t.type].label):"",n=bn(e)?`${d("Ataque básico")}${s?` · ${s}`:""}`:t.kind==="passive"?d("Pasiva"):s||d("Activa"),o=`<div class="st-head"><img src="${nl(a,e)}"><div><b>${t.name}${Gi(t.name)?` <span class="ro-orig">(${Gi(t.name)})</span>`:""}</b><small>${n} · ${d("Nv {n}",{n:a.skillLevel(e)})}</small></div></div>`,i=(G=t.tags)!=null&&G.length?`<div class="st-tags">${t.tags.map(V=>`<span>${d(NE[V])}</span>`).join("")}</div>`:"",r=a.weapons.find(V=>V.id===e);if(!r){const V=a.passives.get(e)??1,J=t.passive?DE(Ia(a.classDef),t.passive,0,V):"";return`${o}${i}<div class="st-desc">${t.desc(V)}</div>${J?`<div class="st-rows"><span>${d("En total")}</span><b>${J}</b></div>`:""}`}const l=a.stats,c=r.mod(a),u=a.skillMod(e),h=r.aspects(),m=[],f=((A=(O=r.cfg)==null?void 0:O.dmg)==null?void 0:A.call(O,r.level))??0,g=(1+c.dmg)*l.damageMult;f>0&&m.push(["Daño por golpe",`~${Math.round(f*g).toLocaleString(d("es-ES"))}`]),m.push(["Daño total",go(g-1)]);
@@ -4239,7 +4237,7 @@ dropPickup(e,t,s,n,o=0,i=-1,r="",l=!1){if(this.wbRun?.prizes===false&&HUNT_ITEMS
   break;
 }case"loot":{checkpointImportantRun(this);const worldLoot=!!BOSSES[e.src]&&!!this.script?.worldRun,n=Math.max(0,e.quality),o=worldLoot?WORLD_BOSS_LOOT_LEVEL:this.itemLevel(),i=worldLoot?WORLD_BOSS_LOOT_TIER:this.itemTier(),r=this.serverLoot,l=r?[]:Sh(n,i,e.ref,this.classDef.id);
   // 賣出 (auto sell): the gear stays in the run loot, marked, and is sold when the run is saved.
-  const autoSold=!r&&!t?.roll&&!t?.result&&!Du(e.ref)&&wantsAutoSell(this,n);
+  const autoSold=!r&&!t?.roll&&!t?.result&&!Du(e.ref)&&battleShortcuts.wantsAutoSell(this,n);
   if(Du(e.ref)||this.runLoot.push({id:e.ref,quality:n,affixes:l,ilvl:o,tier:i,...e.src?{src:e.src}:{},...r?{unid:!0}:{},...autoSold?{autoSold:!0}:{}}),s)break;H.play("bs_refinesuccess",.5),t?.sharedPartyLoot||(this.state="reveal"),this.events.onDrop({kind:"gear",id:e.ref,quality:n,affixes:l,tier:i,...r?{unid:!0}:{},...t,...autoSold?{autoSold:!0}:{}})}break;case"card":checkpointImportantRun(this);if(this.runCards.push(e.ref),s)break;H.play("bs_refinesuccess",.5),t?.sharedPartyLoot||(this.state="reveal"),this.events.onDrop({kind:"card",id:e.ref,quality:Math.max(0,e.quality),affixes:[],...t});break;case"egg":checkpointImportantRun(this);if(this.runEggs.push(e.ref),s)break;H.play("bs_refinesuccess",.5),t?.sharedPartyLoot||(this.state="reveal"),this.events.onDrop({kind:"egg",id:e.ref,quality:Math.max(0,e.quality),affixes:[],...t});break;default:this.gainExp(e.value)}}replicaPickups(e,t){const s=this.player,n=this.state==="playing"&&!s.dead&&this.zeny>=this.chestCost();for(const o of this.pickups){if(o.dead)continue;if(o.kind==="mystery"){this.fadeMystery(o,e);continue}const i=s.x-o.x,r=s.y-20-o.y,l=i*i+r*r;if(o.kind==="drop"){this.updateDrop(o,i,r,l,t,e);continue}if(o.kind==="ball"){if(!o.magnet&&l<t&&!s.dead&&(o.magnet=!0),o.magnet){const c=Math.sqrt(l)||1,u=Math.min(c,420*e);o.x+=i/c*u,o.y+=r/c*u,c-u<18&&(o.dead=!0,this.collect(o))}o.update(e),o.beam&&this.world3d.setBeam(o.beam,o.x,o.y);continue}if(o.kind==="chest"){if(!o.vacuum&&!o.magnet&&n&&l<t&&(o.vacuum=!0),o.vacuum&&this.chestToPlayer(o,i,r,l,e),l<1156&&this.state==="playing"&&!s.dead){const c=this.chestCost();this.zeny<c?this.chestMsgCd<=0&&(this.events.onLoot(d("Necesitas {have}/{cost} zeny para abrir el cofre",{have:this.zeny,cost:c})),this.chestMsgCd=2.5):(!o.magnet||this.time>=o.retryAt)&&(o.magnet=!0,o.retryAt=this.time+h7,this.coop.take(o))}}else if(l<t&&!o.magnet&&!s.dead&&(o.magnet=!0,this.coop.take(o),o.kind==="magnet"))for(const c of this.pickups)c.kind==="chest"&&!c.dead&&(c.vacuum=!0);if(o.magnet&&o.kind!=="chest"){const c=Math.sqrt(l)||1,u=Math.min(c,420*e);o.x+=i/c*u,o.y+=r/c*u,c-u<18&&(o.view.visible=!1)}o.update(e),o.beam&&this.world3d.setBeam(o.beam,o.x,o.y)}this.sweepPickups()}sweepPickups(){if(this.pickups.some(e=>e.dead)){for(const e of this.pickups)e.dead&&(e.beam&&this.world3d.removeBeam(e.beam),e.view.destroy());this.pickups=this.pickups.filter(e=>!e.dead)}}netPickup(e,t,s,n,o,i,r){if(this.pickups.some(c=>c.nid===e)||this.dropTaken.has(e))return;this.dropPickup(t,s,n,o,i,r,"",!0);const l=this.pickups[this.pickups.length-1];l.nid=e,l.value=o}netPickupGone(e){const t=this.pickups.find(s=>s.nid===e);t&&(t.dead=!0)}netTake(e,t){var s;if(!e.dead){if(e.kind==="chest"){if(this.state!=="playing"||this.zeny<this.chestCost())return;this.tryOpenChest(e);return}e.dead=!0,this.standaloneParty&&e.kind==="meat"?this.coop.shareLoot(e.kind,e.ref,e.quality,e.src,e.value):e.kind==="magnet"?this.vacuum(!1):e.kind==="meat"?t(e.kind,e.value,e.ref,e.quality):e.kind==="loot"||e.kind==="card"||e.kind==="egg"?(s=this.coop)==null||s.lootRoll(e.kind,e.ref,e.quality,e.src):this.collect(e)}}netBank(e,t,s,n=""){this.isStory&&(e==="loot"||e==="card"||e==="egg")||this.collect({kind:e,value:0,ref:t,quality:s,src:n},void 0,!0)}netGot(e,t,s,n,o,i=""){if(this.isStory&&(e==="loot"||e==="card"||e==="egg"))return;const r={kind:e,value:t,ref:s,quality:n,src:i};this.collect(r,o)}get bossesOut(){return this.nextBoss}netEcon(e,t,s,n,o,i,r){typeof i=="number"&&i>this.mobLoot&&(this.mobLoot=i),typeof r=="number"&&r>this.nextBoss&&(this.nextBoss=Math.min(r,this.script.bosses.length));const l=e-this.level;this.level=e,this.exp=t,this.expNext=s,this.zeny=n,this.chestsOpened=o,l>0?(this.pendingLevelUps+=l,this.leveledUp(l)):l<0&&this.pendingLevelUps>0&&(this.pendingLevelUps=Math.max(0,this.pendingLevelUps+l))}dropHostedWorld(){for(const e of this.enemies)!e.dead&&!e.removed&&this.vanishEnemy(e);for(const e of this.pickups)e.dead=!0}openPartyChest(e){if(this.banking){this.bankedChests.push(e),H.play("ef_coin",.5);return}if(this.state==="levelup"||this.state==="reveal"||this.state==="paused"){this.partyChests.push(e);return}const t=this.rollChest();!t.length||this.player.dead||(H.play("ef_coin",.5),this.state="levelup",this.events.onChest(t,e))}itemLevel(){return Ch(this.stageId)}itemTier(){return xn(this.stageId)+((window.__GM?.cycle??1)-1)}gainExp(e){this.exp+=e*(window.__GM?.expMultiplier??1)*(window.__GM?.cycle??1)*(this.coop?this.coop.expMult(this.stats.expMult):this.stats.expMult);let t=0;for(;this.exp>=this.expNext;)this.exp-=this.expNext,this.level++,this.expNext=ay(this.level),this.pendingLevelUps++,t++;t&&this.leveledUp(t)}leveledUp(e){checkpointImportantRun(this);if(this.recomputeStats(),H.play("levelup",.6),this.player.dead||this.healPlayer(this.stats.maxHp*this.stats.levelUpHeal*e),this.angelWings(),!this.banking){if(this.coop||this.livePicks)return this.openLevelUp();this.levelUpQueued||(this.levelUpQueued=!0,this.schedule(u7,()=>{this.levelUpQueued=!1,!(this.player.dead||this.pendingLevelUps<=0)&&(this.state="levelup",this.events.onLevelUp(this.rollChoices()))}))}}openLevelUp(){this.player.dead||this.pendingLevelUps<=0||this.state==="levelup"||this.state==="over"||(this.state="levelup",this.events.onLevelUp(this.rollChoices()))}applyKillerMantisBleed(attacker) {
     const chance = this.stats.ext.killerMantisChance;
     if (!chance || !attacker || attacker.dead || attacker.removed || this.hp <= 0 || ge() >= chance) return;
@@ -4404,6 +4402,9 @@ function bindAlbumCardTips(panel, key, getCount) {
   if (tt) return;
   tn(panel, `[data-${key}]`, element => {
     const id = Number(element.dataset[key]), n = getCount(id) ?? 0;
+    if (element.dataset.group === "missing") {
+      return `<div class="album-missing-tip">${rd(id, '<div class="muted">' + S("No disponible","Not owned","未擁有","Não possui","未所持") + '</div>')}</div>`;
+    }
     return rd(id, `<div class="muted">${d("Tienes {n} en el álbum", {n})}</div>${AM(id, n)}`);
   });
   return () => {
@@ -4841,7 +4842,8 @@ function EG(a,e,t){
   gt("stages");
   selectStage(initial);
 }
-const Se=a=>document.getElementById(a),ot=a=>a.replace(/[&<>"]/g,e=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[e]),ma=a=>`${Math.round(a*100)}%`,k0=[{id:"all",name:"Todo",slots:null},{id:"weapon",name:"Armas",slots:["weapon"]},{id:"head",name:"Cabeza",slots:["head_top","head_mid","head_low"]},{id:"armor",name:"Armadura",slots:["armor"]},{id:"shield",name:"Escudo",slots:["shield"]},{id:"garment",name:"Capa",slots:["garment"]},{id:"shoes",name:"Calzado",slots:["shoes"]},{id:"acc",name:"Accesorios",slots:["acc"]}],ZM="mats",CG=[Ut.phracon,Ut.emveretarcon,Ut.oridecon,Ut.elunium,Ut.enrichedOridecon,Ut.enrichedElunium],x0=[{id:"all",name:"Todo",slot:null},{id:"weapon",name:"Arma",slot:"weapon"},{id:"headgear",name:"Casco",slot:"headgear"},{id:"armor",name:"Armadura",slot:"armor"},{id:"shield",name:"Escudo",slot:"shield"},{id:"garment",name:"Capa",slot:"garment"},{id:"shoes",name:"Calzado",slot:"shoes"},{id:"accessory",name:"Accesorio",slot:"accessory"}];let S0="all",e$="all",M0=!1,t$=!1;const TG=[{id:"gs",name:"Puntuación"},{id:"quality",name:"Calidad"},{id:"tier",name:"Tier"},{id:"new",name:"Llegada"}];let zd="gs",pi=0,Da="weapon";function AG(a,e){const s=Math.max(...da.map(({id:h})=>e[h])),n=Math.min(ul,Math.max(20,Math.ceil(s/10)*10)),o=(h,m)=>{const f=(h*60-90)*Math.PI/180;return[Math.cos(f)*m,Math.sin(f)*m]},i=h=>da.map((m,f)=>o(f,h(f)).map(g=>g.toFixed(1)).join(",")).join(" "),r=[1,2/3,1/3].map(h=>`<polygon class="ring${h===1?" outer":""}" points="${i(()=>78*h)}"/>`).join(""),l=da.map((h,m)=>{const[f,g]=o(m,78);return`<line class="spoke" x1="0" y1="0" x2="${f.toFixed(1)}" y2="${g.toFixed(1)}"/>`}).join(""),c=h=>m=>78*Math.min(h[da[m].id],n)/n,u=da.map(({id:h,name:m},f)=>{const[g,y]=o(f,100),p=e[h]-a[h];return`<text x="${g.toFixed(1)}" y="${(y-3).toFixed(1)}"><tspan class="lbl">${m}</tspan><tspan class="num" x="${g.toFixed(1)}" dy="13">${a[h]}${p?`<tspan class="bon"> +${p}</tspan>`:""}</tspan></text>`}).join("");return`<svg viewBox="-135 -112 270 228" role="img" aria-label="${d("Estadísticas")}">${r}${l}<polygon class="total" points="${i(c(e))}"/><polygon class="base" points="${i(c(a))}"/>${u}<text class="scale" x="133" y="112">${d("escala")} 0–${n}</text></svg>`}let Hd=null;
+const Se=a=>document.getElementById(a),ot=a=>a.replace(/[&<>"]/g,e=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[e]),ma=a=>`${Math.round(a*100)}%`,k0=[{id:"all",name:"Todo",slots:null},{id:"weapon",name:"Armas",slots:["weapon"]},{id:"head",name:"Cabeza",slots:["head_top","head_mid","head_low"]},{id:"armor",name:"Armadura",slots:["armor"]},{id:"shield",name:"Escudo",slots:["shield"]},{id:"garment",name:"Capa",slots:["garment"]},{id:"shoes",name:"Calzado",slots:["shoes"]},{id:"acc",name:"Accesorios",slots:["acc"]}],ZM="mats",CG=[Ut.phracon,Ut.emveretarcon,Ut.oridecon,Ut.elunium,Ut.enrichedOridecon,Ut.enrichedElunium],x0=[{id:"all",name:"Todo",slot:null},{id:"weapon",name:"Arma",slot:"weapon"},{id:"headgear",name:"Casco",slot:"headgear"},{id:"armor",name:"Armadura",slot:"armor"},{id:"shield",name:"Escudo",slot:"shield"},{id:"garment",name:"Capa",slot:"garment"},{id:"shoes",name:"Calzado",slot:"shoes"},{id:"accessory",name:"Accesorio",slot:"accessory"}];const albumFilters = { slot: "all", sort: "gs", direction: -1 };
+let S0="all",M0=!1,t$=!1;const TG=[{id:"gs",name:"Puntuación"},{id:"quality",name:"Calidad"},{id:"tier",name:"Tier"},{id:"new",name:"Llegada"}];let zd="gs",pi=0,Da="weapon";function AG(a,e){const s=Math.max(...da.map(({id:h})=>e[h])),n=Math.min(ul,Math.max(20,Math.ceil(s/10)*10)),o=(h,m)=>{const f=(h*60-90)*Math.PI/180;return[Math.cos(f)*m,Math.sin(f)*m]},i=h=>da.map((m,f)=>o(f,h(f)).map(g=>g.toFixed(1)).join(",")).join(" "),r=[1,2/3,1/3].map(h=>`<polygon class="ring${h===1?" outer":""}" points="${i(()=>78*h)}"/>`).join(""),l=da.map((h,m)=>{const[f,g]=o(m,78);return`<line class="spoke" x1="0" y1="0" x2="${f.toFixed(1)}" y2="${g.toFixed(1)}"/>`}).join(""),c=h=>m=>78*Math.min(h[da[m].id],n)/n,u=da.map(({id:h,name:m},f)=>{const[g,y]=o(f,100),p=e[h]-a[h];return`<text x="${g.toFixed(1)}" y="${(y-3).toFixed(1)}"><tspan class="lbl">${m}</tspan><tspan class="num" x="${g.toFixed(1)}" dy="13">${a[h]}${p?`<tspan class="bon"> +${p}</tspan>`:""}</tspan></text>`}).join("");return`<svg viewBox="-135 -112 270 228" role="img" aria-label="${d("Estadísticas")}">${r}${l}<polygon class="total" points="${i(c(e))}"/><polygon class="base" points="${i(c(a))}"/>${u}<text class="scale" x="133" y="112">${d("escala")} 0–${n}</text></svg>`}let Hd=null;
 // Character and siege use the same controls, costs, radar and stat breakdown.
 // The owner supplies a character and decides where point changes are written.
 function createStatPanel({tab,read,calculate,onChange}){
@@ -5083,6 +5085,23 @@ function saveEquipmentChange(hero, slot, uid, moveCards) {
   if (charactersKey === Cw) notifyCloudCheckpoint();
   return true;
 }
+function albumSources(id) {
+  const sources = new Set();
+  if (isBossCard(id)) {
+    for (const mode of Object.keys(BOSS_MODES)) {
+      if (bossOf(mode).card === id) sources.add(bossTitle(mode,S));
+    }
+  }
+  for (const {stage, mob, ball} of sK().get(id) ?? []) {
+    if (!We[stage]) continue;
+    const name = ball !== undefined ? d(Xs[ball]) : uu(mob);
+    sources.add(d(We[stage].name) + " · " + name);
+  }
+  if (STANDALONE_CARD_IDS.includes(id)) {
+    sources.add(S("Colección", "Collection shop", "收藏商店", "Coleção", "コレクションショップ"));
+  }
+  return [...sources];
+}
 function LG(a,e){document.getElementById("cp-pvp-build").onclick=()=>openStandalonePvpBuild(a);
   const inventoryPages = createItemPages(Se("cp-inventory"), S);
   const equipmentPages = createItemPages(Se("cp-eq-list"), S, 24);
@@ -5317,13 +5336,45 @@ function LG(a,e){document.getElementById("cp-pvp-build").onclick=()=>openStandal
   I.querySelectorAll("[data-equip-slot]").forEach(button => {
     button.onclick = () => B(P.uid, button.dataset.equipSlot);
   });
-  const Ge=document.getElementById("cp-chatlink");Ge&&(Ge.onclick=()=>lG(P.uid));const Pe=document.getElementById("cp-inv-cards");Pe&&(Pe.onclick=()=>O(P.uid));const Je=document.getElementById("cp-inv-sockets");Je&&(Je.onclick=()=>O(P.uid)),Se("cp-safe").onclick=()=>{P.safe?delete P.safe:P.safe=!0,n(),J()};const Ye=document.getElementById("cp-discard");Ye&&(Ye.onclick=()=>ga(d("Tirar objeto"),d("¿Tirar {what}? Las cartas encajadas vuelven a tu álbum.",{what:`<b>${ot(l(P))}</b>`}),d("Tirar"),()=>{J5(t,P.uid),F4(P.uid),_=null,n(),Ja()}))};let oe=null;const ht=rt("cards",()=>{const I=Object.entries(t.cards).map(([Pe,Je])=>({id:Number(Pe),n:Je})).filter(({id:Pe,n:Je})=>Je>0&&Zt[Pe]),P=(Pe,Je)=>!Pe.slot||Zt[Je].compound===Pe.slot,X=x0.find(Pe=>Pe.id===e$)??x0[0];Se("cp-card-filters").innerHTML=x0.map(Pe=>{const Je=I.filter(Ye=>P(Pe,Ye.id)).length;return`<button class="inv-chip${Pe.id===X.id?" active":""}" data-f="${Pe.id}"${Je||Pe.id==="all"?"":" disabled"}>${d(Pe.name)} <small>${Je}</small></button>`}).join(""),Se("cp-card-filters").querySelectorAll(".inv-chip").forEach(Pe=>{Pe.onclick=()=>{e$=Pe.dataset.f,ht()}});const Z=I.filter(Pe=>P(X,Pe.id)).sort((Pe,Je)=>Wl(Je.id,t.job)-Wl(Pe.id,t.job)),ae=Se("cp-cards");I.length?Z.length?(ae.innerHTML=Z.map(({id:Pe,n:Je})=>`<div class="item-cell card-cell${oe===Pe?" sel":""}" data-card="${Pe}"><img src="${menuCard(Pe)}"><span class="qty">${Je}</span></div>`).join(""),ae.querySelectorAll(".item-cell").forEach(Pe=>{Pe.onclick=()=>{oe=Number(Pe.dataset.card),ht()}})):ae.innerHTML=`<div class="empty-note">${d("Nada de este tipo.")}</div>`:ae.innerHTML=`<div class="empty-note">${d("Sin cartas. Cada monstruo puede soltar la suya.")}</div>`;const pe=Se("cp-card-detail"),de=oe!==null?Zt[oe]:void 0,le=oe!==null?t.cards[oe]??0:0,Ge=oe!==null?t.inventory.filter(Pe=>Lo(t,Pe)).reduce((Pe,Je)=>Pe+Je.cards.filter(Ye=>Ye===oe).length,0):0;if(!de||oe===null||!le&&!Ge){oe=null,pe.innerHTML=`<div class="box-title">${d("Detalle")}</div><div class="empty-note">${d("Selecciona una carta para ver lo que da.")}</div>`;return}pe.innerHTML=`<div class="box-title">${d("Detalle")}</div><div class="eq-item"><img class="card-art" src="${menuCard(oe)}"><div class="eq-info">
-      <div class="eq-name"><b>${ot(jt(oe))}</b>${y(Wl(oe,t.job))}</div>
-      <span class="muted">${d("Se encaja en")}: ${a$(de.compound)}</span>${AM(oe,le)}
-      ${g(de.bonuses)}${cardSetNote(de)}${de.uniquePerCharacter?`<div class="muted">${uniqueCardNote(de)}</div>`:""}
-      <div class="muted">${d("Tienes {n} en el álbum",{n:le})}${Ge?` · ${d("{n} encajadas",{n:Ge})}`:""}</div>
-      <div class="muted">${d("Se encajan desde Equipo, con «Añadir cartas».")}</div>
-    </div></div>`});let Me=null;const fe=I=>We.filter(P=>{const X=pt[P.id];return X&&!X.story&&(P.monsters.includes(I)||X.bosses.some(Z=>Z.id===I))}).map(P=>d(P.name)),De=rt("pets",()=>{var Je;const I=Bc(),P=Ye=>!!I.pets[Ye],X=N_(I);Se("cp-pet-count").textContent=`${X.filter(Ye=>P(Ye.id)).length}/${X.length}`,Se("cp-pets").innerHTML=X.map(Ye=>{const $t=P(Ye.id),Ce=$t?Tt(Wo(oo(Ye.id,I))):"",wt=$t&&Ce?`<img class="pet-pic" src="${Ce}" alt="">`:`<img src="${Ee(Ye.egg)}" alt="">`;return`<div class="item-cell pet-cell${$t?"":" locked"}${Me===Ye.id?" sel":""}${t.pet===Ye.id&&$t?" equipped":""}" data-pet="${Ye.id}" title="${ot(Aa(Ye.id))}">${wt}</div>`}).join(""),Se("cp-pets").querySelectorAll(".pet-cell").forEach(Ye=>{Ye.onclick=()=>{Me=Ye.dataset.pet,De()}});const Z=Se("cp-pet-detail"),ae=Me?$n[Me]:void 0;if(!ae){Z.innerHTML=`<div class="box-title">${d("Detalle")}</div><div class="empty-note">${d("Los pets son de la cuenta: su huevo cae de su monstruo y cada personaje lleva uno, que le sigue en partida y le da su bonus.")}</div>`;return}const pe=I.pets[ae.id],de=Tt(Wo(pe?oo(ae.id,I):ae.id),1.5),le=wa().kills,Ge=ae.hint?ae.hint(S):isStandaloneSnakePet(ae)?S("Derrota a Evil Snake Lord en el Festival de los Faroles: un 1% de probabilidad base de que caiga su huevo.","Defeat Evil Snake Lord in the Lantern Festival for a 1% base chance to drop its pet egg.","在龍之城燈籠祭擊敗蛇王，有 1% 基礎機率掉落寵物蛋。","Derrote Evil Snake Lord no Festival das Lanternas para ter 1% de chance base de obter seu ovo.","灯籠祭でEvil Snake Lordを倒すと、基本確率1%でペットの卵をドロップします。"):ae.secret?d("Pet única: no sale de ningún huevo ni de ninguna evolución."):ae.from?petEvolutionHint(ae):d("Su huevo cae de {m} ({where}).",{m:Aa(ae.id),where:fe(ae.id).join(", ")});let Pe;if(pe){const Ye=N5(pe.intimacy),$t=tl.find(ha=>ha.min>pe.intimacy),Ce=Math.round(pe.intimacy/fb*100),wt=ae.acc?pe.acc?`<div class="pet-acc"><img src="${Ee(ae.acc)}" alt=""><span>${ot(kt(ae.acc))} <small>(${d("bonus ×{m}",{m:Qe(gn,1)})})</small></span></div>`:`<div class="pet-acc off"><img src="${Ee(ae.acc)}" alt=""><span>${ot(kt(ae.acc))} <small>${d(pe.intimacy>=gb?"Lo vende la Cuidadora de pets de la plaza (bonus ×{m}).":"En Cordial, la Cuidadora de pets de la plaza te venderá su accesorio (bonus ×{m}).",{m:Qe(gn,1)})}</small></span></div>`:"";Pe=`<div class="muted">${d("Intimidad")}: <b>${d(Ye.name)}</b>${$t?` · ${d("{tier} en {n}",{tier:d($t.name),n:$t.min})}`:""}</div>
+  const Ge=document.getElementById("cp-chatlink");Ge&&(Ge.onclick=()=>lG(P.uid));const Pe=document.getElementById("cp-inv-cards");Pe&&(Pe.onclick=()=>O(P.uid));const Je=document.getElementById("cp-inv-sockets");Je&&(Je.onclick=()=>O(P.uid)),Se("cp-safe").onclick=()=>{P.safe?delete P.safe:P.safe=!0,n(),J()};const Ye=document.getElementById("cp-discard");Ye&&(Ye.onclick=()=>ga(d("Tirar objeto"),d("¿Tirar {what}? Las cartas encajadas vuelven a tu álbum.",{what:`<b>${ot(l(P))}</b>`}),d("Tirar"),()=>{J5(t,P.uid),F4(P.uid),_=null,n(),Ja()}))};
+  let renderAlbum;
+  const ht = rt("cards", async () => {
+    if (renderAlbum) return renderAlbum();
+    const panel = Se("cp-tab-cards");
+    const grid = Se("cp-cards");
+    grid.textContent = S("Cargando…","Loading…","載入中…","Carregando…","読み込み中…");
+    let module;
+    try {
+      module = await import("../standalone-card-album.js");
+    } catch {
+      if (Hd !== Xh) return;
+      const retry = document.createElement("button");
+      retry.className = "ro-btn";
+      retry.textContent = S("Reintentar","Retry","重新載入卡冊","Tentar novamente","再読み込み");
+      retry.onclick = ht;
+      grid.replaceChildren(retry);
+      return;
+    }
+    if (Hd !== Xh) return;
+    renderAlbum ??= module.createCardAlbum(panel, {
+      tr: S, translate: d, escape: Tc, definitions: Zt, slots: x0, filters: albumFilters,
+      cardName: jt, cardImage: menuCard, cardSource: albumSources,
+      read: () => ({
+        stash: Pt(), score: id => Wl(id, t.job),
+        // Some saves split stored gear from the shared inventory. Read only the active slot.
+        stored: ["ro-survivors.warehouse.v1", "ro-survivors.reserve.v1"].filter(isProgressKey).map(key => Lw(xa(key))),
+      }),
+      cardInfo: ({ id, loose, inserted, tier, gs }) => {
+        const card = Zt[id];
+        return `<div class="album-meta">${a$(card.compound)} · T${tier} · ${y(gs)}${AM(id,loose)}</div>
+          ${g(card.bonuses)}${cardSetNote(card)}${card.uniquePerCharacter ? `<div class="muted">${uniqueCardNote(card)}</div>` : ""}
+          <div class="muted">${d("Tienes {n} en el álbum",{n:loose})}${inserted ? " · " + d("{n} encajadas",{n:inserted}) : ""}</div>
+          ${loose ? `<div class="muted">${d("Se encajan desde Equipo, con «Añadir cartas».")}</div>` : ""}`;
+      }
+    });
+    renderAlbum();
+  });
+  let Me=null;const fe=I=>We.filter(P=>{const X=pt[P.id];return X&&!X.story&&(P.monsters.includes(I)||X.bosses.some(Z=>Z.id===I))}).map(P=>d(P.name)),De=rt("pets",()=>{var Je;const I=Bc(),P=Ye=>!!I.pets[Ye],X=N_(I);Se("cp-pet-count").textContent=`${X.filter(Ye=>P(Ye.id)).length}/${X.length}`,Se("cp-pets").innerHTML=X.map(Ye=>{const $t=P(Ye.id),Ce=$t?Tt(Wo(oo(Ye.id,I))):"",wt=$t&&Ce?`<img class="pet-pic" src="${Ce}" alt="">`:`<img src="${Ee(Ye.egg)}" alt="">`;return`<div class="item-cell pet-cell${$t?"":" locked"}${Me===Ye.id?" sel":""}${t.pet===Ye.id&&$t?" equipped":""}" data-pet="${Ye.id}" title="${ot(Aa(Ye.id))}">${wt}</div>`}).join(""),Se("cp-pets").querySelectorAll(".pet-cell").forEach(Ye=>{Ye.onclick=()=>{Me=Ye.dataset.pet,De()}});const Z=Se("cp-pet-detail"),ae=Me?$n[Me]:void 0;if(!ae){Z.innerHTML=`<div class="box-title">${d("Detalle")}</div><div class="empty-note">${d("Los pets son de la cuenta: su huevo cae de su monstruo y cada personaje lleva uno, que le sigue en partida y le da su bonus.")}</div>`;return}const pe=I.pets[ae.id],de=Tt(Wo(pe?oo(ae.id,I):ae.id),1.5),le=wa().kills,Ge=ae.hint?ae.hint(S):isStandaloneSnakePet(ae)?S("Derrota a Evil Snake Lord en el Festival de los Faroles: un 1% de probabilidad base de que caiga su huevo.","Defeat Evil Snake Lord in the Lantern Festival for a 1% base chance to drop its pet egg.","在龍之城燈籠祭擊敗蛇王，有 1% 基礎機率掉落寵物蛋。","Derrote Evil Snake Lord no Festival das Lanternas para ter 1% de chance base de obter seu ovo.","灯籠祭でEvil Snake Lordを倒すと、基本確率1%でペットの卵をドロップします。"):ae.secret?d("Pet única: no sale de ningún huevo ni de ninguna evolución."):ae.from?petEvolutionHint(ae):d("Su huevo cae de {m} ({where}).",{m:Aa(ae.id),where:fe(ae.id).join(", ")});let Pe;if(pe){const Ye=N5(pe.intimacy),$t=tl.find(ha=>ha.min>pe.intimacy),Ce=Math.round(pe.intimacy/fb*100),wt=ae.acc?pe.acc?`<div class="pet-acc"><img src="${Ee(ae.acc)}" alt=""><span>${ot(kt(ae.acc))} <small>(${d("bonus ×{m}",{m:Qe(gn,1)})})</small></span></div>`:`<div class="pet-acc off"><img src="${Ee(ae.acc)}" alt=""><span>${ot(kt(ae.acc))} <small>${d(pe.intimacy>=gb?"Lo vende la Cuidadora de pets de la plaza (bonus ×{m}).":"En Cordial, la Cuidadora de pets de la plaza te venderá su accesorio (bonus ×{m}).",{m:Qe(gn,1)})}</small></span></div>`:"";Pe=`<div class="muted">${d("Intimidad")}: <b>${d(Ye.name)}</b>${$t?` · ${d("{tier} en {n}",{tier:d($t.name),n:$t.min})}`:""}</div>
         <div class="chr-bar"><span style="width:${Ce}%"></span><em>${pe.intimacy} / ${fb}</em></div>
         ${g(F5(ae.id,I))}
         ${Ye.mult<1?`<div class="muted">${d("En Leal")}: ${vu(ae.id,pe.acc?gn:1).join(" · ")}</div>`:""}
@@ -5850,7 +5901,7 @@ async function loadCardGacha(job) {
     const lobby=ce, key=xa(Ir), slot=saveKey(Ir), revision=Qr();
     return {
       showDialog:qe, escape:Tc, cardName:jt, cardImage:menuCard, cardDetails:rd, bindAlbumCardTips, cardScore:id=>Wl(id,job), definitions:Zt,
-      isMvp:id=>Xe[Zt[id].monster]?.boss==="mvp", machineImage:Tt("npc_vending"), playSound:id=>H.ui(id,.5),
+      isMvp:isMvpCard, machineImage:Tt("npc_vending"), playSound:id=>H.ui(id,.5),
       readStash:()=>ce===lobby && !cloudPlayBlocked && slot===saveKey(Ir) &&
         key===xa(Ir) && revision===Qr() ? Lw(key) : null,
       saveStash:stash=>jw(key,stash),
@@ -5865,6 +5916,7 @@ if(isStandaloneGame()){
  button.onclick=()=>openCollection(a,o);document.getElementById("npc-text").append(button);
 }
 (h=document.activeElement)==null||h.blur()},i=l=>{n=!1,H.ui("ef_coin",.5),s=d("Has comprado {what} por {price}. Lo tienes en el inventario de {who}.",{what:`<b>${Rl(kt(l))}</b>`,price:`<b>${Wd(Ml)} ${d("Puntos Kafra")}</b>`,who:Rl(e.name)}),o()},r=l=>{if(n||Pt().kafra<Ml)return;if(en()){n=!0,o(),AB(l,a).then(()=>i(l)).catch(u=>{n=!1,s=Rl(u.message),o()});return}const c=Pt();c.kafra-=Ml,c.inventory.push({...Lh(l,Ae[l].cardSlots),owner:a,isNew:!0}),Yo(c),i(l)};o()}const xo=a=>document.getElementById(a),A$=a=>{var e;return!!((e=a.jewels)!=null&&e.some(Boolean))},Ns=a=>a.replace(/[&<>"]/g,e=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[e]),j0=[{id:"all",name:"Todo",weapon:null},{id:"weapon",name:"Armas",weapon:!0},{id:"armor",name:"Armaduras",weapon:!1}];let L$="all";const j$=new Map;let Bl=!1,So=null;
+const loadSmithReroll = () => import("../standalone-smith-reroll.js");
 function WU(a,e){
   let t=st(a),s=null,n="",o=false,i=true;
   const r=uid=>uid?t.inventory.find(item=>item.uid===uid):undefined;
@@ -5882,6 +5934,10 @@ function WU(a,e){
   const selectionKey = saveKey(a);
   const mineKey = saveKey("ro-survivors.smith-mine");
   let mine = false, part = "", batch = null;
+  // The reroll view while that mode is open. Its code loads with the smith window.
+  let reroll = null;
+  const modes = xo("smith-modes");
+  const rerollName = uiText("技能洗鍊");
   try { mine = localStorage.getItem(mineKey) === "1"; } catch {}
   const armorParts = [
     ["", S("Todas las partes", "All slots", "全部部位", "Todas as partes", "全部位")],
@@ -5893,6 +5949,9 @@ function WU(a,e){
   ];
   parts.setAttribute("aria-label", d("Armaduras"));
   const skillOptions = gearSkillOptions(t);
+  // While rerolling, neither the list nor its filter should include socketed gems.
+  const sockets = skillOptions.rules.socketCount;
+  skillOptions.rules.socketCount = (...args) => reroll ? 0 : sockets(...args);
   const smithSkills = createInventorySkills({
     ...skillOptions, root: xo("smith-skills"),
     redraw() {
@@ -5927,7 +5986,7 @@ function WU(a,e){
     const bonus = skillBonus(item);
     return Ns(label) + (bonus ? ` · <span class="skill-bonus">${bonus}</span>` : "");
   }
-  const emptyList=()=>`<div class="empty-note">${d("No tienes nada que se pueda refinar.")}</div>`;
+  const emptyList=()=>`<div class="empty-note">${reroll ? uiText("沒有符合條件的裝備") : d("No tienes nada que se pueda refinar.")}</div>`;
   const matchesCategory = (entry, filter) =>
     (filter.weapon === null || entry.weapon === filter.weapon) && smithSkills.matches(entry.item);
   const matches = (entry, filter) => matchesCategory(entry, filter) &&
@@ -5956,6 +6015,7 @@ function WU(a,e){
       L$=chip.dataset.f;
       list.scrollTop = 0;
       renderList();
+      if (reroll) renderDetail();
     };
     parts.hidden = L$ !== "armor";
     if (parts.hidden) return;
@@ -6015,7 +6075,7 @@ function WU(a,e){
   function refreshSmith(){
     if(!i)return;
     const taken=nu(t);
-    candidates=t.inventory.filter(item=>Lo(t,item)&&au(Ae[item.itemId])&&!taken.has(item.uid)&&(!mine||Ao(t,Ae[item.itemId])))
+    candidates=t.inventory.filter(item=>Lo(t,item)&&(reroll ? reroll.affixIndex(item) >= 0 : au(Ae[item.itemId]))&&!taken.has(item.uid)&&(!mine||Ao(t,Ae[item.itemId])))
       .map((item,order)=>({item,order,score:c(item),equipped:Jn(t,item.uid),weapon:Ae[item.itemId].slot==="weapon"}));
     if(!candidates.some(entry=>entry.item.uid===s)){
       s=null;
@@ -6073,9 +6133,51 @@ function WU(a,e){
   const interrupted = S("Refinado detenido. Comprueba la sincronización.", "Auto-refine stopped. Check cloud sync.",
     "已停止連續衝裝，請確認雲端同步狀態。", "Refino interrompido. Verifique a sincronização.", "連続精錬を停止しました。同期状態を確認してください。");
   const batchControls = xo("smith-batch");
-  batchControls.hidden = !isStandaloneGame();
+  modes.hidden = !isStandaloneGame();
+  function showMode() {
+    batchControls.hidden = reroll || modes.hidden;
+    for (const button of modes.children) {
+      const active = (button.dataset.mode === "reroll") === !!reroll;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    }
+  }
+  for (const button of modes.children) {
+    const isReroll = button.dataset.mode === "reroll";
+    button.querySelector("span").textContent = isReroll ? rerollName : d("Refinar");
+    button.onclick = async () => {
+      const blocked = () => !i || modes.hidden || Bl || !!reroll === isReroll;
+      if (blocked()) return;
+      clearBatch();
+      let view = null;
+      if (isReroll) {
+        try {
+          view = (await loadSmithReroll()).createSmithReroll(rerollKit);
+        } catch (error) {
+          console.error("Skill reroll", error);
+          if (blocked()) return;
+          o = true;
+          n = uiText("載入失敗，請確認連線後重新整理頁面。");
+          return renderDetail();
+        }
+        if (blocked()) return;
+        clearBatch();
+      }
+      reroll = view;
+      L$ = "all";
+      part = n = "";
+      o = false;
+      smithSkills.resetFilter();
+      showMode();
+      list.scrollTop = 0;
+      reloadSmith();
+      list.querySelector(".cand.sel")?.scrollIntoView({block:"nearest"});
+    };
+  }
+  showMode();
   batchControls.querySelector("label").textContent = S("Objetivo", "Target", "目標", "Meta", "目標");
   function updateTarget() {
+    if (reroll) return;
     const goal = Number(target.value);
     target.classList.toggle("risk", goal > j_());
     auto.disabled = !batch && (single.disabled || !goal || !list.querySelector(".cand.sel"));
@@ -6101,6 +6203,7 @@ function WU(a,e){
   }
   target.onchange = updateTarget;
   function renderDetail() {
+    if (reroll) return reroll.render();
     renderPiece();
     renderControls();
   }
@@ -6142,7 +6245,7 @@ function WU(a,e){
     else closeSmith();
   }
   function refineStep(expected) {
-    if (!i || Bl || s !== expected.uid || slotKey !== saveKey(Ir) || cloudPlayBlocked ||
+    if (!i || reroll || Bl || s !== expected.uid || slotKey !== saveKey(Ir) || cloudPlayBlocked ||
         xo("smith").classList.contains("hidden")) return stopBatch();
     if (batch && (!canContinueCloudPlay() || document.hidden || en())) return stopBatch(interrupted);
     const level = expected.refine ?? 0;
@@ -6192,7 +6295,7 @@ function WU(a,e){
   }
   function confirmRefine(continuous) {
     const item = r(s);
-    if (!i || !item || Bl || batch || single.disabled || !au(Ae[item.itemId])) return;
+    if (!i || reroll || !item || Bl || batch || single.disabled || !au(Ae[item.itemId])) return;
     const level = item.refine ?? 0;
     const goal = continuous ? Number(target.value) : level + 1;
     if (!Number.isInteger(goal) || goal <= level || goal > zs) return;
@@ -6219,12 +6322,35 @@ function WU(a,e){
     }
     if (goal > j_() && A$(item)) prompt += `<div class="ref-warn">${d("También se pierden sus gemas.")}</div>`;
     ga(title, prompt, continuous ? S("Empezar", "Start", "開始衝裝", "Iniciar", "開始") : title, () => {
-      if (!i || batch || Bl || item !== r(s) || (continuous && Number(target.value) !== goal)) return;
+      if (!i || reroll || batch || Bl || item !== r(s) || (continuous && Number(target.value) !== goal)) return;
       if (continuous) batch = {goal};
       refineStep(item);
     });
   }
-  single.onclick = () => confirmRefine(false);
+  const rerollKit = {
+    text:d, money:Dl, escape:Ns, catalogue:skillOptions.catalogue,
+    items:Ae, qualities:Ue, basic:CL, skillName:bL, icon:Ee, name:ea, tier:En,
+    color:l, gems:u, score:c, bonus:skillBonus,
+    pool:smithSkillPool, roll:rollEquipmentSkillAffix, balance:Ho,
+    dialog:{confirm:ga, show:qe, hide:ve, visible:gi},
+    active:() => i && !!reroll,
+    busy:() => Bl || !!batch,
+    piece:() => r(s),
+    selected:() => list.querySelector(".cand.sel") && r(s),
+    result:() => ({message:n, failed:o}),
+    say(message, failed = false) { n = message; o = failed; },
+    saveKey:() => xa(Ir), slotChanged:() => slotKey !== saveKey(Ir), read:Lw, write:jw,
+    owns:item => Jm.get(t) === Qr() && Lo(t, item) && !nu(t).has(item.uid),
+    writable:() => !cloudPlayBlocked && canContinueCloudPlay() && !en() && isStandaloneGame(),
+    sound:() => H.ui("bs_refinesuccess", .6),
+    reload:reloadSmith, close:closeSmith,
+    applied(item) {
+      if (!smithSkills.matches(item)) smithSkills.resetFilter();
+      reloadSmith();
+    },
+  };
+  if (!modes.hidden) loadSmithReroll().catch(() => {});
+  single.onclick = () => reroll ? reroll.confirm() : confirmRefine(false);
   auto.onclick = () => batch ? stopBatch() : confirmRefine(true);
 
   const listeners = new AbortController();
@@ -11312,15 +11438,38 @@ async function enterStandaloneSouthGate(characterId, onBack, options = {}) {
   } finally { southGateOpening = false; }
 }
 
+function isMvpCard(id) {
+  return Xe[Zt[id]?.monster]?.boss === "mvp";
+}
+
+function battleDropName(drop) {
+  return drop.kind === "card" ? jt(drop.id) : to(drop.id, drop.kind === "egg" ? "" : vh(drop.affixes));
+}
+
+function showBattleLootCard(drop, compact = false, sold = "") {
+  const quality = Math.max(0, drop.quality), info = Ue[quality] ?? Ue[0];
+  const card = drop.kind === "card", egg = drop.kind === "egg", art = card && Ca(drop.id);
+  const pet = compact && egg && B5[drop.id];
+  const label = card ? d("Carta") : egg ? d("Huevo de pet")
+    : `${d(info.name)}${drop.tier ? ` · Tier ${drop.tier}` : ""}`;
+  lootFeed.showPartyLootDrop({
+    name: pet ? d(Aa(pet)) : battleDropName(drop), label: sold ? `${sold} · ${label}` : label,
+    image: art || Ee(drop.id), card: !!art, color: ia(quality), qualityClass: info.cls,
+    special: compact && egg ? "egg" : compact && card && isMvpCard(drop.id) ? "mvp" : "",
+  });
+}
+
 function mountStandaloneBattleShortcuts(game,hud) {
-  return mountBattleControls({
+  return battleShortcuts.mountBattleControls({
     game, enabled:isStandaloneGame() && !game.isSkillTest, text:S,
     getSpeed:()=>qc,
     setSpeed:speed=>{if(W===game&&!Ot&&!Ko)oW(speed)},
     pickLevel:dE, pickChest:uE,
     closePicker:()=>{rf();ve("skill-tip")},
     checkpoint:()=>{if(W===game)Ts()},
-    dropName:drop=>drop.kind==="card"?jt(drop.id):to(drop.id,drop.kind==="egg"?"":vh(drop.affixes)),
+    dropName:battleDropName,
+    showCompactDrop:(drop,sold)=>showBattleLootCard(drop,true,sold),
+    clearCompactDrops:lootFeed.clearPartyLootDrops,
     toast:(message,quality)=>hud.toast(message,quality),
     qualities:Ue,
   });
@@ -11461,10 +11610,10 @@ function expeditionProgressionEvents() {
     }), Ts();
   }, onSkillDeity: (T) => {
     const q = W;
-    if (wantsAutoDeity(q)) {
+    if (battleShortcuts.wantsAutoDeity(q)) {
       queueMicrotask(() => {
         if (W !== q || q.state !== "levelup" || !q.needsSkillDeity()) return;
-        const N = pickSkillDeity(q, q.skillDeitySkills());
+        const N = battleShortcuts.pickSkillDeity(q, q.skillDeitySkills());
         N && (q.chooseSkillDeity(N), q.state !== "levelup" && Ts());
       });
       return;
@@ -11473,7 +11622,7 @@ function expeditionProgressionEvents() {
     ml({ bar: [{ label: S("Auto Deity", "Auto deity", "自動神祇", "Deity auto", "神格自動"), title: S("Elige esta y las siguientes Deity sola, en la skill con más mejoras, sin parar la partida.", "Pick this and later deities on its own, on your most-upgraded skill, without pausing.", "自動選擇本次及之後的神祇（升級次數最多的技能），遊戲不會暫停。", "Escolhe esta e as próximas Deity sozinha, na skill mais melhorada, sem pausar.", "今回以降の神格を、最も強化したスキルに自動で付けます。ゲームは止まりません。"), run: () => {
       if (W !== q || !q.needsSkillDeity()) return;
       q.autoDeity = true, rf(), ve("skill-tip");
-      const N = pickSkillDeity(q, q.skillDeitySkills());
+      const N = battleShortcuts.pickSkillDeity(q, q.skillDeitySkills());
       N && q.chooseSkillDeity(N), Ts();
     } }], title: d("Elige tu Deity"), subtitle: d("Solo una: sube un rango cada {n} niveles", { n: Hu.every }), cards: T.map((N) => {
       const D = q.weapons.find((R) => R.id === N);
@@ -11722,9 +11871,15 @@ async function startTowerDefense(module, squad, back) {
 }
 
 // Load with battle assets, before any scene creates the HUD.
-let cardHud;
-async function loadCardHud() {
-  cardHud ??= await import("../standalone-card-cooldowns.js");
+let cardHud, battleShortcuts, lootFeed;
+async function loadBattleHud() {
+  if (!cardHud) {
+    [cardHud, battleShortcuts, lootFeed] = await Promise.all([
+      import("../standalone-card-cooldowns.js"),
+      import("../standalone-battle-controls.js"),
+      import("../standalone-party-loot-feed.js"),
+    ]);
+  }
   await cardHud.loadStyles();
 }
 
@@ -11759,7 +11914,7 @@ async function startPractice(characterId, config) {
     const sheets = eW(stage);
     if (loadout.pet) sheets.add(Wo(loadout.petLook ?? oo(loadout.pet)));
     const [parts] = await Promise.all([
-      Ta(Cn(hero), look, equip), re.loadMap(stage.map), re.loadBattle(), loadCardHud(),
+      Ta(Cn(hero), look, equip), re.loadMap(stage.map), re.loadBattle(), loadBattleHud(),
       requireSheets(re, [...sheets, "fx_angelwing", "fx_angelfeather"]),
     ]);
     const ignore = () => {};
@@ -11861,7 +12016,7 @@ async function launchModScene(characterId, back, {map, bgm, mood, areas, target,
     if (!startSkills) loadout.starts=[];
     if (loadout.pet) sheets.add(Wo(loadout.petLook ?? oo(loadout.pet)));
     const [parts]=await Promise.all([
-      Ta(Cn(hero), look, equip), re.loadMap(map), re.loadBattle(), loadCardHud(),
+      Ta(Cn(hero), look, equip), re.loadMap(map), re.loadBattle(), loadBattleHud(),
       requireSheets(re, [...sheets, "fx_angelwing", "fx_angelfeather", "fx_angel"]),
     ]);
     const ignore=() => {};
@@ -11957,7 +12112,7 @@ function launchGuildWar({session,build,create,quit,active,takeParty}) {
     const [parts,emperium]=await Promise.all([
       Ta(peco ? job+"_peco" : job,look,equip),
       re.loadSceneryModels(new URL("../assets/props/emperium/",import.meta.url)),
-      re.loadMap(stage.map),requireSheets(re,[...sheets]),re.loadBattle(), loadCardHud(),
+      re.loadMap(stage.map),requireSheets(re,[...sheets]),re.loadBattle(), loadBattleHud(),
     ]);
     if(closed||!active())return;
     const loadout=guildWarLoadout(hero,build);
@@ -11994,6 +12149,10 @@ function launchGuildWar({session,build,create,quit,active,takeParty}) {
       skillId(g,w){
         return w.id===g.basicAttack?g.weaponBasic:w.id;
       },
+      touch:tt,
+      jobName:look=>d(La(_e(look.promotion??look.job),look.gender)),
+      groundMarker:canvas=>game.groundSprite(Mn.from(canvas),false,false),
+      sound:(name,volume=.5)=>H.play(name,volume,2),
       avatar(g,row,label){
         const peer=new KA({id:row.id,name:row.name,look:row.look,x:g.player.x,y:g.player.y,f:0},g.entityLayer,label,60);
         const ghost=new wU(g,()=>peer.player);
@@ -12873,7 +13032,7 @@ async function Zi(...a){if(!X0){X0=!0;try{await YV(...a)}finally{X0=!1}}}let X0=
         showBiolabStory ? loadStoryParty() : null,
         showBiolabStory ? re.loadMap(GLAST_EPILOGUE_MAP) : null,
         s === "pyramid" ? import("../standalone-stage-state.js") : null,
-        re.loadBattle(), loadCardHud(),
+        re.loadBattle(), loadBattleHud(),
       ]);
       if (s === CLOCK_TOWER_ID) re.str("str_stonecurse");
       if (s === BIOLAB_ID) re.str("str_lightning");
