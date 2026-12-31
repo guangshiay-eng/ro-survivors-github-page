@@ -5,8 +5,8 @@ import * as sync from "./cloud-save-sync.js";
 import {installGuilds} from "./standalone-guilds.js";
 import {installGameFriends} from "./standalone-friends.js";
 import {createCloudPlay} from "./cloud-play.js";
-import {saveKey, selectSaveSlot} from "./save-slots.js";
-import {progressSaved, progressStorage} from "./save-storage.js";
+import {saveKey, savePrefix, selectSaveSlot} from "./save-slots.js";
+import {eraseProgress, progressSaved, progressStorage} from "./save-storage.js";
 
 // A cached pre-checkpoint helper still supports full v1 uploads.
 const {createCheckpointBudget, progressDigest, reconcileProgress, recoverUpload, runCheckpoint, sameProgress, uploadReceipt} = sync;
@@ -123,6 +123,39 @@ const copy = {
   reloadPlayerId: ["Volver a cargar el ID de jugador", "Reload player ID", "重新讀取玩家 ID", "Recarregar ID de jogador", "プレイヤーIDを再読み込み"],
   changeEmail: ["Cambiar correo", "Change email", "重新輸入信箱", "Alterar e-mail", "メールアドレスを変更"],
   signOut: ["Cerrar sesión", "Sign out", "登出", "Sair", "ログアウト"],
+  deleteAccount: ["Eliminar cuenta", "Delete account", "刪除帳號", "Excluir conta", "アカウントを削除"],
+  deleteWarning: [
+    "No se puede deshacer. Se borrarán la cuenta, los personajes, la partida en la nube y su historial, el ID de jugador, los amigos, los susurros y la partida guardada en este dispositivo.",
+    "This cannot be undone. It deletes your account, characters, cloud save and its history, player ID, friends, whispers and the save on this device.",
+    "刪除後無法復原。帳號、角色、雲端存檔與歷史備份、玩家 ID、好友、密語，以及這台裝置上的存檔都會永久刪除。",
+    "Não é possível desfazer. Serão excluídos a conta, os personagens, o save na nuvem e seu histórico, o ID de jogador, os amigos, os sussurros e o save deste dispositivo.",
+    "この操作は取り消せません。アカウント、キャラクター、クラウドセーブと履歴、プレイヤーID、フレンド、ささやき、この端末のセーブがすべて削除されます。",
+  ],
+  deleteShared: [
+    "Esta cuenta también se usa en {service}. Se borrarán igualmente tu cuenta y tus datos de {service}.",
+    "This account is also used for {service}. Your {service} account and data will be deleted too.",
+    "這個帳號也用於 {service}。你在 {service} 的帳號和資料會一併永久刪除。",
+    "Esta conta também é usada no {service}. Sua conta e seus dados do {service} também serão excluídos.",
+    "このアカウントは {service} でも使われています。{service} のアカウントとデータも削除されます。",
+  ],
+  deleteGuild: [
+    "Saldrás de tu gremio. Si lo diriges, pasará al miembro de mayor rango, o se disolverá si no queda nadie.",
+    "You will leave your guild. If you lead it, the highest-ranking member takes over, or it closes if nobody is left.",
+    "你會退出公會。如果你是會長，會長會交給職位最高的成員；沒有其他成員時，公會會解散。",
+    "Você sairá do seu clã. Se for o líder, o membro de maior cargo assume, ou o clã é desfeito se não restar ninguém.",
+    "ギルドから脱退します。マスターの場合は最も役職の高いメンバーに引き継がれ、ほかに誰もいなければ解散します。",
+  ],
+  deleteExport: [
+    "Para conservar tus personajes, cancela y exporta antes la partida desde la selección de personajes.",
+    "To keep your characters, cancel and export the save from character select first.",
+    "想保留角色，請先取消，到選角畫面匯出存檔。",
+    "Para manter seus personagens, cancele e exporte antes o save na seleção de personagens.",
+    "キャラクターを残したい場合は、キャンセルして、先にキャラクター選択画面でセーブを書き出してください。",
+  ],
+  deleteCheck: ["Verifica {email} para continuar.", "Verify {email} to continue.", "請先驗證 {email}。", "Verifique {email} para continuar.", "続けるには {email} の確認が必要です。"],
+  deleteConfirm: ["Eliminar para siempre", "Delete permanently", "永久刪除帳號", "Excluir para sempre", "完全に削除"],
+  deleteError: ["No se pudo eliminar la cuenta. Inténtalo de nuevo.", "Could not delete the account. Try again.", "無法刪除帳號，請再試一次。", "Não foi possível excluir a conta. Tente novamente.", "アカウントを削除できませんでした。もう一度お試しください。"],
+  accountDeleted: ["Cuenta eliminada.", "Account deleted.", "帳號已刪除。", "Conta excluída.", "アカウントを削除しました。"],
   sender: ["El correo llegará de {sender}.", "The verification email comes from {sender}.", "驗證信的寄件者會顯示為 {sender}。", "O e-mail chegará de {sender}.", "確認メールの差出人は {sender} です。"],
   emailSubject: ["Busca el mensaje con el asunto «{subject}».", "Look for the email titled “{subject}”.", "請找主旨為「{subject}」的信件。", "Procure o e-mail com o assunto “{subject}”.", "件名「{subject}」のメールを確認してください。"],
   sent: ["Código enviado a {email}.", "Code sent to {email}.", "驗證碼已寄到 {email}。", "Código enviado para {email}.", "{email} に確認コードを送信しました。"],
@@ -229,6 +262,8 @@ async function loadConfig() {
       saveProtection: settings.saveProtection === true,
       confirmedImports: settings.saveProtection === true && settings.confirmedImports === true,
       liveHandoff: settings.liveHandoff === true,
+      accountDeletion: settings.accountDeletion === true && settings.saveProtection === true,
+      sharedAccountService: settings.sharedAccountService,
       turnstileSiteKey: settings.turnstileSiteKey,
       signupEmailSubject: settings.signupEmailSubject || emailSubject,
       resetEmailRedirectTo: settings.resetEmailRedirectTo || emailRedirectTo,
@@ -543,7 +578,9 @@ export async function installCloudSave({translate, canManage, canRestore, readLo
       renderPasswordSettings();
     } else if (accountView === "playerId" && user) {
       renderPlayerIdSettings();
-    } else if (!user || accountView === "verifyPassword") {
+    } else if (accountView === "deleteAccount" && user) {
+      renderDeleteAccount();
+    } else if (!user || accountView === "verifyPassword" || accountView === "verifyDelete") {
       renderLogin();
     } else if (splashTab !== "guest") {
       paragraph("signedInAs", {email: accountName()});
@@ -953,10 +990,15 @@ export async function installCloudSave({translate, canManage, canRestore, readLo
       renderRegistration();
       return;
     }
-    const verifyPassword = accountView === "verifyPassword";
+    const deleting = accountView === "verifyDelete";
+    const verifyPassword = deleting || accountView === "verifyPassword";
     const resetPassword = accountView === "resetPassword";
+    if (deleting) {
+      title.textContent = label("deleteAccount");
+      if (!verifying) deletionWarnings();
+    }
     if (verifying) paragraph(registering ? "registerSent" : "sent", {email: pendingEmail});
-    else if (verifyPassword || resetPassword && address) paragraph("checkEmail", {email: verifyPassword ? user.email : address});
+    else if (verifyPassword || resetPassword && address) paragraph(deleting ? "deleteCheck" : "checkEmail", {email: verifyPassword ? user.email : address});
     if (typeof config.emailSender === "string" && config.emailSender) paragraph("sender", {sender: config.emailSender});
     if (verifying) {
       let subject = config.emailSubject;
@@ -1035,6 +1077,23 @@ export async function installCloudSave({translate, canManage, canRestore, readLo
     action("savePassword", null, {primary: true, form});
   }
 
+  function deletionWarnings() {
+    paragraph("deleteWarning");
+    if (config.guildsEnabled) paragraph("deleteGuild");
+    if (config.sharedAccountService) paragraph("deleteShared", {service: config.sharedAccountService});
+    paragraph("deleteExport");
+  }
+
+  function renderDeleteAccount() {
+    title.textContent = label("deleteAccount");
+    const identity = document.createElement("p");
+    identity.textContent = accountName();
+    content.append(identity);
+    deletionWarnings();
+    action("cancel", () => showAccountView("account"));
+    action("deleteConfirm", () => run(deleteAccount, "deleteError")).classList.add("cloud-delete");
+  }
+
   function renderPlayerIdSettings() {
     title.textContent = label("choosePlayerId");
     paragraph("playerIdRule");
@@ -1063,6 +1122,10 @@ export async function installCloudSave({translate, canManage, canRestore, readLo
     action("transferGuest", () => run(previewGuest, "invalidSave"), {
       parent: accountActions, disabled: !canTransferGuest(),
     });
+    // The account belongs to the official site. A fork cannot delete it.
+    if (config.accountDeletion && !config.delegated) {
+      action("deleteAccount", () => showAccountView(hasPasswordProof() ? "deleteAccount" : "verifyDelete"), {parent: accountActions});
+    }
     content.append(accountActions);
     if (remote) paragraph("latest", {date: cloudDate(remote)});
     if (remote === null) paragraph("noBackup");
@@ -1421,7 +1484,7 @@ export async function installCloudSave({translate, canManage, canRestore, readLo
 
   async function sendCode(resumeOnly = false, password = null) {
     const registering = accountView === "register";
-    const verifyPassword = accountView === "verifyPassword";
+    const verifyPassword = accountView === "verifyPassword" || accountView === "verifyDelete";
     const resetting = accountView === "resetPassword";
     if (!registering && !verifyPassword && !resetting) return;
     const email = (pendingEmail ?? (verifyPassword ? user.email : address)).trim();
@@ -1530,7 +1593,8 @@ export async function installCloudSave({translate, canManage, canRestore, readLo
       }
       return;
     }
-    if (verifiedView !== "register" && !(verifiedView === "verifyPassword" && owner)) return;
+    const nextView = {verifyPassword: "setPassword", verifyDelete: "deleteAccount"}[verifiedView];
+    if (verifiedView !== "register" && !(nextView && owner)) return;
     const type = verifiedView === "register" ? "signup" : "email";
     const signedIn = check(await client.auth.verifyOtp({...credentials, type}));
     const next = signedIn.session?.user;
@@ -1541,8 +1605,7 @@ export async function installCloudSave({translate, canManage, canRestore, readLo
     pendingEmail = undefined;
     address = "";
     passwordProof = {owner: next.id, expiresAt: Date.now() + passwordProofMs};
-    accountView = accountPanel() && accountGeneration === generation
-      && verifiedView === "verifyPassword" ? "setPassword" : "account";
+    accountView = accountPanel() && accountGeneration === generation && nextView || "account";
     await onSignedIn();
     if (accountView === "account") finishSplashSignIn(generation);
   }
@@ -1581,6 +1644,36 @@ export async function installCloudSave({translate, canManage, canRestore, readLo
     passwordProof = undefined;
     accountView = "account";
     result("passwordSaved");
+  }
+
+  async function deleteAccount() {
+    const {error} = hasPasswordProof() ? await client.rpc("ro_account_delete") : {error: {code: "PT403"}};
+    // The database accepts only a recent email code, whatever this page thinks.
+    if (error?.code === "PT403") {
+      passwordProof = undefined;
+      accountView = "verifyDelete";
+      result("passwordExpired", true);
+      return;
+    }
+    if (error) throw error;
+    // The account is gone. From here nothing may report that deletion failed.
+    rememberEmail("");
+    setReceipts([]);
+    unsavedImports.delete(importKey);
+    try {
+      localStorage.removeItem(baseKey);
+      localStorage.removeItem(importKey);
+      await eraseProgress(savePrefix());
+      const {eraseHistory} = await import("./save-history.js");
+      await eraseHistory();
+    } catch (failure) {
+      console.error("Erase the deleted account's local save", failure);
+    }
+    // The server already dropped this session, so only the local copy matters.
+    await client.auth.signOut({scope: "local"}).catch(() => {});
+    try { localStorage.removeItem(storageKey); } catch { /* Storage unavailable. */ }
+    setUser(undefined);
+    result("accountDeleted");
   }
 
   async function loadPlayerId() {

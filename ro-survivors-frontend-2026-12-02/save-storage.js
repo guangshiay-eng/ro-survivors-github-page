@@ -356,6 +356,13 @@ async function initialize() {
   }
 }
 
+// Remove one identity's progress. The guest and other accounts keep theirs.
+export async function eraseProgress(prefix, storage = progressStorage) {
+  const keys = typeof storage.keys === "function" ? [...storage.keys()] : Object.keys(storage);
+  for (const key of keys) if (prefixOf(key) === prefix) storage.removeItem(key);
+  await storage.flush?.();
+}
+
 // Reloading drops whatever only this page still holds. A stalled database may
 // never answer, so report that as a failure too instead of waiting forever.
 export async function progressSaved(storage = progressStorage, limit = 10000) {
