@@ -40,8 +40,8 @@ test("a database at or ahead of this revision lets the release continue",async()
 });
 
 test("an outdated database stops the release and names the files in apply order",async()=>{
-  const [security,rejections,deletion]=DATABASE_FILES;
-  const both=/請依序套用 server\/game-security\.sql（.*）、server\/save-rejections\.sql（.*）、server\/account-deletion\.sql（/;
+  const [security,rejections]=DATABASE_FILES;
+  const both=/請依序套用 server\/game-security\.sql（.*）、server\/save-rejections\.sql（/;
   // Never enabled, and the first file behind: the second must follow the first.
   await assert.rejects(release(async()=>missing()),both);
   await assert.rejects(release(async()=>reply({...expected,[security]:expected[security]-1})),both);
@@ -50,8 +50,7 @@ test("an outdated database stops the release and names the files in apply order"
     assert.doesNotMatch(error.message,/game-security/);
     return true;
   });
-  assert.deepEqual(outdatedFiles(expected,{...expected,[rejections]:0}),[rejections,deletion]);
-  assert.deepEqual(outdatedFiles(expected,{...expected,[deletion]:0}),[deletion]);
+  assert.deepEqual(outdatedFiles(expected,{...expected,[rejections]:0}),[rejections]);
 });
 
 test("an unreadable database stops the release without blaming a file",async()=>{
@@ -94,20 +93,17 @@ test("the database reports applied versions to the public key and nothing else",
     started=true;
     psql("-f","tests/fixtures/guild-auth.sql");
     for(const name of ["cloud-save","player-profiles","friends","cloud-save-protection","cloud-handoff"])apply(`${name}.sql`);
-    const [security,rejections,deletion]=DATABASE_FILES;
+    const [security,rejections]=DATABASE_FILES;
     apply(security);
-    assert.deepEqual(outdatedFiles(expected,live()),[rejections,deletion]);
+    assert.deepEqual(outdatedFiles(expected,live()),[rejections]);
     apply(rejections);
-    assert.deepEqual(outdatedFiles(expected,live()),[deletion]);
-    apply(deletion);
     assert.deepEqual(live(),expected);
     apply(rejections);
     assert.deepEqual(live(),expected);
     // Applying the first file again undoes part of the second.
     apply(security);
-    assert.deepEqual(outdatedFiles(expected,live()),[rejections,deletion]);
+    assert.deepEqual(outdatedFiles(expected,live()),[rejections]);
     apply(rejections);
-    apply(deletion);
     for(const role of ["anon","authenticated"]){
       assert.throws(()=>psql("-c",`set role ${role}; select * from ro_guard.schema_versions`),/permission denied/);
     }

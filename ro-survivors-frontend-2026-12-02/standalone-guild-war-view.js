@@ -2,8 +2,6 @@ import {uiText} from "./standalone-ui-text.js";
 import { warRanking } from "./standalone-guild-war-ranking.js";
 import {warProgress} from "./standalone-guild-war-progress.js";
 import {CENTER,HALL,CELL,WAR_GUARDIANS,warRespawnMs,targetNid,warXpNext,MAX_PERSONAL_LEVELS} from "./standalone-guild-war-rules.js";
-import {aimAtLocked,aimAgain,playerAt,nextTarget,onTab,createReticle} from "./extensions/pk-arena/targets.js";
-import {createTargetPanel} from "./extensions/pk-arena/target-panel.js";
 
 // The castle renderer owns the model, its depth testing and its disposal.
 function emperium(game,assets){
@@ -172,12 +170,8 @@ export function mountNativeWar({game:g,session,build,native,emblem,send,cast,qui
   g.guildPeers=people;
   const metal=emperium(g,native.emperium);
   const hud=makeHud(g,session,emblem,quit,cast);
-  const panel=createTargetPanel("war-target",()=>lock(null)),reticle=createReticle(native);
-  document.getElementById("hud").append(panel.node);
   let epoch=session.epoch,life=session.spawn[6],host=false,active=true,loaded=false,respawnAt=0;
-  let world,nextRoster,received=performance.now(),lastSend=-Infinity,seq=0,actions=[];
-  // One lock at a time: the id of a rival, 0 for the metal, or null.
-  let selected=null,reach={};
+  let world,nextRoster,received=performance.now(),lastSend=-Infinity,seq=0,selected=null,actions=[];
   let friendlyGuard;
   let myGuild,oldHp=session.metal;
   const mates=new Map();
@@ -224,17 +218,11 @@ export function mountNativeWar({game:g,session,build,native,emblem,send,cast,qui
     // must not hide it on this client or create loot before the next frame.
     if(enemy.hp<=0)enemy.hp=1;
   };
-  // Everything takes the locked target first. Out of reach of a rival, a skill hits
-  // someone nearby. Out of reach of the metal it waits instead: heals, buffs and
-  // basic attacks are not in the server's list and carry on.
-  aimAtLocked(g,()=>targets.get(selected),weapon=>selected===0&&reach[weapon.id]!==undefined);
-  const runWeapons=g.updateRunWeapons.bind(g);
-  g.updateRunWeapons=dt=>{
-    const target=selected===0?targets.get(0):null,own=g.disabledSkills;
-    if(!target)return runWeapons(dt);
-    const far=Math.hypot(target.x-g.player.x,target.y-g.player.y);
-    g.disabledSkills=new Set([...own??[],...Object.keys(reach).filter(id=>far>reach[id])]);
-    try{return runWeapons(dt);}finally{g.disabledSkills=own;}
+  const nearest=g.nearestEnemies.bind(g);
+  g.nearestEnemies=(limit,range)=>{
+    const result=nearest(limit,range),target=targets.get(selected);
+    if(!target||target.dead||!limit||Math.hypot(target.x-g.player.x,target.y-g.player.y)>=range)return result;
+    return [target,...result.filter(e=>e!==target)].slice(0,limit);
   };
   const origin=g.chaseTarget.bind(g);
   g.chaseTarget=enemy=>{
@@ -246,44 +234,9 @@ export function mountNativeWar({game:g,session,build,native,emblem,send,cast,qui
     }
     return best;
   };
-  // Only living rivals and the metal have an entry here. Monsters cannot be locked.
-  const lockable=id=>id===0||id>0?targets.get(id):undefined;
-  function lock(id){
-    if(id!==null&&!lockable(id)||id===selected)return;
-    people.get(selected)?.avatar?.label.classList.remove("target-locked");
-    selected=id;
-    people.get(id)?.avatar?.label.classList.add("target-locked");
-    if(id!==null){native.sound("ef_steal",.35);aimAgain(g);}
-    showLock();
-  }
-  function showLock(){
-    const other=selected>0?people.get(selected):null;
-    panel.show(other&&{name:other.name,job:native.jobName(other.look),hp:other.hp,mhp:other.mhp});
-    if(selected===0)reticle.follow({visible:true,x:CENTER.x,y:CENTER.y},130);
-    else reticle.follow(other?.avatar?.player?.view,other?.look.peco?110:86);
-  }
-  const rivals=()=>[...people].filter(([id,p])=>id>0&&p.avatar?.player&&targets.has(id))
-    .map(([,person])=>({person,at:g.world3d.project(person.avatar.x,person.avatar.y)}));
-  const input=new AbortController();
-  const ready=()=>active&&loaded&&!g.player.dead&&!g.guildWar.waiting;
-  // Tab goes through the rivals only, never the monsters or the metal.
-  onTab(ready,()=>{
-    const next=nextTarget(rivals(),people.get(selected),g.player);
-    if(next)lock(next.id);
-  },input.signal);
-  // A click on a rival or on the metal locks it without walking. The next one
-  // walks there. The engine asks a scene for this before it moves.
-  g.modScene={pick(x,y){
-    if(!ready())return false;
-    const id=playerAt(rivals(),x,y,native.touch)?.id??(targets.has(0)?
-      playerAt([{person:{id:0},at:g.world3d.project(CENTER.x,CENTER.y)}],x,y,native.touch)?.id:undefined);
-    if(id===undefined||id===selected)return false;
-    lock(id);
-    return true;
-  }};
-  function focusMetal(){
+  function focus(id){
     if(controlled())return;
-    lock(selected===0?null:0);
+    selected=selected===id?null:id;
     if(selected!==0)return;
     const x=CENTER.x,y=CENTER.y+52;
     moveTo(x,y);
@@ -294,9 +247,12 @@ export function mountNativeWar({game:g,session,build,native,emblem,send,cast,qui
       if(legs?.length===1&&legs[0].every(p=>g.walk.walkable(p.x,p.y)))g.movePath=legs[0];
     }
   }
-  hud.focus.onclick=focusMetal;
+  hud.focus.onclick=()=>focus(0);
   g.moveTo=(x,y)=>{
-    if(!g.player.dead&&!controlled())moveTo(x,y);
+    if(g.player.dead||controlled())return;
+    const target=[...targets.values()].find(e=>Math.hypot(e.x-x,e.y-y)<(e.warId===0?62:24));
+    if(target)selected=target.warId;
+    moveTo(x,y);
   };
   // Native releases animate locally. The server selects legal victims and
   // sends back its absolute deadlines even when it rejected an early cast.
@@ -309,8 +265,7 @@ export function mountNativeWar({game:g,session,build,native,emblem,send,cast,qui
     const target=weapon.shot?.e?.warId??selected;
     actions.push({skill,target,life:target===0?epoch:people.get(target)?.life});
   };
-  function timers({at,cooldowns,reach:ranges}){
-    if(ranges)reach=ranges;
+  function timers({at,cooldowns}){
     for(const w of g.weapons){
       const key=w.id===g.basicAttack?"basic":w.id;
       const remaining=(cooldowns[key]-at)/1000;
@@ -319,7 +274,7 @@ export function mountNativeWar({game:g,session,build,native,emblem,send,cast,qui
       w.cdTotal=Math.max(w.timer,w.cdTotal);
     }
   }
-  timers({at:session.now,...session.progress});
+  timers({at:session.now,cooldowns:session.progress.cooldowns});
   const number=g.addNumber.bind(g);
   // No local combat callbacks may change HP, create a second number, or
   // forward a support effect. Even healing from passive ticks is server-only.
@@ -332,10 +287,8 @@ export function mountNativeWar({game:g,session,build,native,emblem,send,cast,qui
     }
     const target=targets.get(id);
     if(!target)return;
-    // A rival who falls or leaves is released. A card revives in the same moment, so
-    // that rival never shows up here as down and stays locked.
-    if(selected===id)lock(null);
     targets.delete(id);byNid.delete(target.nid);
+    if(selected===id)selected=null;
     if(id<0)g.replicaDeath(target);
     else{target.removed=true;target.killed=true;target.setState("dead");target.view.visible=false;}
   }
@@ -500,7 +453,7 @@ export function mountNativeWar({game:g,session,build,native,emblem,send,cast,qui
       // The native revive announcement can outlast spawn protection.
       document.getElementById("announce")?.classList.remove("show");
       g.player.die();
-      actions=[];
+      actions=[];selected=null;
     }
     if(Math.hypot(g.player.x-own[1],g.player.y-own[2])>170)resetPos(own);
     g.hp=own[3]*hpScale();
@@ -602,7 +555,6 @@ export function mountNativeWar({game:g,session,build,native,emblem,send,cast,qui
     }
     growth.update();
     hud.growth(growth);
-    showLock();
     for(const [id,other] of people){
       if(other.guardianGuild){
         const mob=friendlyGuard??targets.get(id);
@@ -631,13 +583,10 @@ export function mountNativeWar({game:g,session,build,native,emblem,send,cast,qui
     for(const p of people.values()){p.avatar?.destroy();p.label?.remove();}
     if(friendlyGuard)remove(friendlyGuard.warId);
     people.clear();targets.clear();hud.destroy();
-    input.abort();panel.node.remove();reticle.destroy();
   }
   g.state="partywait";
   g.pvp={remaining,destroy,controlled};
   g.guildWar={quit,update,me,mates,growth,
-    // The test and the console can read the lock. Nothing in the game uses it.
-    get locked(){return selected;},
     drawMinimap(ctx,project,scale,size){
       // The castle minimap image only covers the story's outdoor section.
       // Fill the palace using the native walk mask and native zoom projection.
@@ -650,10 +599,7 @@ export function mountNativeWar({game:g,session,build,native,emblem,send,cast,qui
       }
       for(const p of people.values())if(p?.avatar&&p.online&&p.hp){
         const [x,y]=project(p.avatar.x,p.avatar.y);
-        const mine=p===people.get(selected);
-        ctx.fillStyle=mine?"#ffd23e":p.guild===myGuild?"#2d71db":"#ba152c";
-        ctx.beginPath();ctx.arc(x,y,(mine?4.2:3)*scale,0,Math.PI*2);ctx.fill();
-        if(mine){ctx.strokeStyle="#1d2d57";ctx.lineWidth=2*scale;ctx.stroke();}
+        ctx.fillStyle=p.guild===myGuild?"#2d71db":"#ba152c";ctx.beginPath();ctx.arc(x,y,3*scale,0,Math.PI*2);ctx.fill();
       }
       if(friendlyGuard){
         const [x,y]=project(friendlyGuard.x,friendlyGuard.y);
@@ -681,7 +627,7 @@ export function mountNativeWar({game:g,session,build,native,emblem,send,cast,qui
       growth.reconnect(next);
       seq=0;life=next.spawn[6];actions=[];
       ownPose=next.spawn;world=null;session.now=next.now;received=performance.now();
-      timers({at:next.now,...next.progress});
+      timers({at:next.now,cooldowns:next.progress.cooldowns});
       resetPos(next.spawn);update(0);
     },
     captured(banner){

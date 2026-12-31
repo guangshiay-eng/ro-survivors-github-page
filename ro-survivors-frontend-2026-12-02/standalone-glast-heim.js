@@ -1,3 +1,4 @@
+const __sp=(id,key,def)=>{const v=globalThis.__GM?.specialOverrides?.[id]?.[key];return typeof v==="number"&&Number.isFinite(v)?v:def};
 import { SONIC_BLOW_ON_HIT } from "./standalone-card-triggers.js";
 
 // Glast Heim Castle (Lv 52–56): the stage after Labyrinth Forest. It plays on the
@@ -177,8 +178,8 @@ export function linkPrisonDrops(drops) {
   drops.injustice_boss = drops.injustice;
 }
 
-export const PRISON_STUN = Object.freeze({ chance: .03, seconds: 2, dex: 77, dexFactor: 3 });
-export const PRISON_SLEEP = Object.freeze({ chance: .03, seconds: 3 });
+export const PRISON_STUN = Object.freeze({ chance: .03, seconds: __sp(4194,"seconds",2), dex: __sp(4194,"dexThreshold",77), dexFactor: __sp(4194,"dexFactor",3) });
+export const PRISON_SLEEP = Object.freeze({ chance: .03, seconds: __sp(4222,"seconds",3) });
 // Bards and Dancers have these two attacks in place of Musical Strike and Slinging Arrow.
 const performerAttacks = new Set(["arrow_vulcan", "dissonance"]);
 
@@ -386,9 +387,9 @@ export function linkKnightsDrops(drops) {
   drops.mighty_raydric = drops.raydric;
 }
 
-export const GIANT_WHISPER = Object.freeze({ threshold: 80, atk: 20, hp: .03, crit: .03 });
+export const GIANT_WHISPER = Object.freeze({ threshold: __sp(4303,"threshold",80), atk: __sp(4303,"atkBonus",20), hp: __sp(4303,"hpPercent",3)/100, crit: __sp(4303,"critPercent",3)/100 });
 
-const DARK_ILLUSION_SET_HP = .10;
+const DARK_ILLUSION_SET_HP = __sp(4169,"setHpPercent",10)/100;
 // The one card set. Both cards list it apart from their own effects, and it counts once.
 export const DARK_SET_CARDS = Object.freeze([4169, 4168]);
 export function darkSetText(text) {
@@ -429,9 +430,9 @@ export function registerKnightsCards(define, { neutral, flee, dex, extra, text }
   // As on Orc Baby, RO's FLEE +10 maps to two percentage points here.
   define(4303, "whisper_boss", "garment", [
     flee(.02), extra("giantWhisper", copies => {
-      const str = "STR ≥ 80 → ATK +" + GIANT_WHISPER.atk * copies;
-      const vit = "VIT ≥ 80 → HP +" + Math.round(GIANT_WHISPER.hp * copies * 100) + "%";
-      const luk = "LUK ≥ 80 → CRI +" + Math.round(GIANT_WHISPER.crit * copies * 100) + "%";
+      const str = "STR ≥ " + GIANT_WHISPER.threshold + " → ATK +" + GIANT_WHISPER.atk * copies;
+      const vit = "VIT ≥ " + GIANT_WHISPER.threshold + " → HP +" + Math.round(GIANT_WHISPER.hp * copies * 100) + "%";
+      const luk = "LUK ≥ " + GIANT_WHISPER.threshold + " → CRI +" + Math.round(GIANT_WHISPER.crit * copies * 100) + "%";
       const bonuses = [str, vit, luk].join("\n");
       return text("Atributos base\n", "Base attributes\n", "依基本素質分別判定\n", "Atributos base\n", "基本ステータスで個別判定\n") + bonuses;
     })(1),
