@@ -1,6 +1,7 @@
 // The blacksmith's skill reroll. The window, its list and the selection belong
 // to the native smith, which passes them in. Loaded when the smith opens, so the
 // title screen never downloads it.
+import { editGear } from "./bag-changes.js";
 import { uiText } from "./standalone-ui-text.js";
 
 const COST = 100_000;
@@ -153,7 +154,7 @@ export function createSmithReroll(smith) {
           note.setAttribute("role", "alert");
         };
         if (!smith.writable()) return error(syncError);
-        latest.item.affixes[latest.index] = drawn;
+        editGear(latest.stash.inventory, latest.item, "skill-reroll").affixes[latest.index] = drawn;
         if (!smith.write(key, latest.stash)) return error(saveError);
         applyButton.disabled = true;
         dialog.hide("npc-dialog");
