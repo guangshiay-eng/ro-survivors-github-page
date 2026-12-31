@@ -1,132 +1,150 @@
 {
   "date": "2026-12-31",
-  "updatedAt": "2026-12-31T09:01:58.140529+08:00",
+  "updatedAt": "2026-12-31T13:00:11.107877+08:00",
   "articles": [
     {
-      "title": "聯準會官員憂通膨壓力持續 2027年可能再升息兩次",
-      "category": "國際",
-      "publishedAt": "2026-12-31T08:13:13+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612310022.aspx"
+      "title": "美駐中大使館微信年度10大轉發文章 藝術家高兟遭判刑上榜",
+      "category": "兩岸",
+      "publishedAt": "2026-12-31T12:43:35+08:00",
+      "url": "https://www.cna.com.tw/news/acn/202612310116.aspx"
     },
     {
-      "title": "加州將遇強烈風暴 CNN：玫瑰花車遊行史上首度延期",
-      "category": "國際",
-      "publishedAt": "2026-12-31T08:06:11+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612310021.aspx"
+      "title": "花監引進黑水虻分解廚餘 每天可去化250公斤",
+      "category": "地方",
+      "publishedAt": "2026-12-31T12:34:29+08:00",
+      "url": "https://www.cna.com.tw/news/aloc/202612310113.aspx"
     },
     {
-      "title": "美股收黑台指期夜盤挫720點 法人：台股震盪築底",
-      "category": "財經",
-      "publishedAt": "2026-12-31T08:03:09+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612310020.aspx"
-    },
-    {
-      "title": "美國西岸豪雨大雪打亂新年假期 洛杉磯取消跨年晚會",
-      "category": "國際",
-      "publishedAt": "2026-12-31T07:57:07+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612310019.aspx"
-    },
-    {
-      "title": "法國蟬聯全球最悲觀國家 95%民眾嘆今年不好過",
-      "category": "國際",
-      "publishedAt": "2026-12-31T06:17:01+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612310018.aspx"
-    },
-    {
-      "title": "AI疑慮升溫 美股收黑",
-      "category": "財經",
-      "publishedAt": "2026-12-31T05:53:58+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612310017.aspx"
-    },
-    {
-      "title": "川普簽署豪豬法案 加速對台軍售流程",
+      "title": "中國海警跨年前再擾東沙 吳釗燮批霸凌",
       "category": "政治",
-      "publishedAt": "2026-12-31T05:52:56+08:00",
-      "url": "https://www.cna.com.tw/news/aipl/202612310016.aspx"
+      "publishedAt": "2026-12-31T12:25:20+08:00",
+      "url": "https://www.cna.com.tw/news/aipl/202612310109.aspx"
     },
     {
-      "title": "宜蘭規模4.2地震 最大震度4級",
+      "title": "台鐵百福站鋼軌下凹斷裂暫時加固 列車慢行晚間持續搶修",
       "category": "生活",
-      "publishedAt": "2026-12-31T05:49:54+08:00",
-      "url": "https://www.cna.com.tw/news/ahel/202612310015.aspx"
+      "publishedAt": "2026-12-31T12:23:18+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612310108.aspx"
     },
     {
-      "title": "紐時：美人計疑雲 北京利用律師接近美外交官",
-      "category": "國際",
-      "publishedAt": "2026-12-31T05:36:52+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612310014.aspx"
-    },
-    {
-      "title": "微軟人工智慧主管預測：2027年恐發生嚴重AI失控事件",
-      "category": "科技",
-      "publishedAt": "2026-12-31T05:32:49+08:00",
-      "url": "https://www.cna.com.tw/news/ait/202612310013.aspx"
-    },
-    {
-      "title": "美原油庫存大增 國際油價續跌",
-      "category": "財經",
-      "publishedAt": "2026-12-31T05:05:47+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612310012.aspx"
-    },
-    {
-      "title": "烏克蘭戰俘遭囚逾2年獲釋 鏡頭前向家鄉女友求婚",
-      "category": "國際",
-      "publishedAt": "2026-12-31T04:43:44+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612310011.aspx"
-    },
-    {
-      "title": "美空襲古巴前獲無人機情資 傳為政權內部異議者提供",
-      "category": "國際",
-      "publishedAt": "2026-12-31T04:42:42+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612310010.aspx"
-    },
-    {
-      "title": "尼坦雅胡拒搬出總理官邸 以色列新總理艾森科特被迫住飯店",
-      "category": "國際",
-      "publishedAt": "2026-12-31T02:56:38+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612310009.aspx"
-    },
-    {
-      "title": "川普下令攻擊古巴 華郵民調：近6成美國人反對",
-      "category": "國際",
-      "publishedAt": "2026-12-31T02:55:36+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612310008.aspx"
-    },
-    {
-      "title": "韓星Rain赴緬甸跨年演出 民主派憂替軍政府背書促取消",
-      "category": "娛樂",
-      "publishedAt": "2026-12-31T01:52:33+08:00",
-      "url": "https://www.cna.com.tw/news/amov/202612310007.aspx"
-    },
-    {
-      "title": "市場關注美國利率走向 歐股收高",
-      "category": "財經",
-      "publishedAt": "2026-12-31T01:42:31+08:00",
-      "url": "https://www.cna.com.tw/news/afe/202612310006.aspx"
-    },
-    {
-      "title": "紐時：SpaceX暗中用Anthropic AI訓練Grok",
-      "category": "國際",
-      "publishedAt": "2026-12-31T01:32:29+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612310005.aspx"
-    },
-    {
-      "title": "古巴局勢成契機 美媒：共和黨金主勸進盧比歐問鼎白宮",
-      "category": "國際",
-      "publishedAt": "2026-12-31T01:01:26+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612310004.aspx"
-    },
-    {
-      "title": "川普稱普丁希望結束戰爭 俄烏互控發動新一波攻擊",
-      "category": "國際",
-      "publishedAt": "2026-12-31T00:22:23+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202612310003.aspx"
-    },
-    {
-      "title": "林姿妙羈押禁見確定 2子及楊吉雄交保撤銷發回",
+      "title": "前海軍上士涉洩漏國防機密予中共 更一審改判6年",
       "category": "社會",
-      "publishedAt": "2026-12-31T00:04:21+08:00",
-      "url": "https://www.cna.com.tw/news/asoc/202612310002.aspx"
+      "publishedAt": "2026-12-31T12:20:16+08:00",
+      "url": "https://www.cna.com.tw/news/asoc/202612310107.aspx"
+    },
+    {
+      "title": "外國遊客增與物價漲 熊本觀光消費額創新高",
+      "category": "國際",
+      "publishedAt": "2026-12-31T12:20:14+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612310106.aspx"
+    },
+    {
+      "title": "冷氣團元旦來襲 台南加強農漁業防寒整備",
+      "category": "地方",
+      "publishedAt": "2026-12-31T12:17:12+08:00",
+      "url": "https://www.cna.com.tw/news/aloc/202612310105.aspx"
+    },
+    {
+      "title": "中捷綠線延伸環評通過初審 中彰攜手打造半小時生活圈",
+      "category": "地方",
+      "publishedAt": "2026-12-31T12:16:10+08:00",
+      "url": "https://www.cna.com.tw/news/aloc/202612310104.aspx"
+    },
+    {
+      "title": "11月製造業景氣燈號續亮黃紅燈 台經院示警業者面臨3挑戰",
+      "category": "財經",
+      "publishedAt": "2026-12-31T12:10:07+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612310103.aspx"
+    },
+    {
+      "title": "川普簽署豪豬法案 外交部：展現台美緊密安全夥伴關係",
+      "category": "政治",
+      "publishedAt": "2026-12-31T12:08:05+08:00",
+      "url": "https://www.cna.com.tw/news/aipl/202612310102.aspx"
+    },
+    {
+      "title": "調查：逾58％幼教人員考慮離職 民團籲減壓增人力",
+      "category": "生活",
+      "publishedAt": "2026-12-31T12:08:03+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612310101.aspx"
+    },
+    {
+      "title": "新台幣午盤貶5分 暫收33.1元",
+      "category": "財經",
+      "publishedAt": "2026-12-31T12:05:01+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612310100.aspx"
+    },
+    {
+      "title": "就業優先 中國官方強調2027年落實相關政策",
+      "category": "兩岸",
+      "publishedAt": "2026-12-31T12:00:59+08:00",
+      "url": "https://www.cna.com.tw/news/acn/202612310099.aspx"
+    },
+    {
+      "title": "前基警小隊長涉收賄助業者躲查緝 判刑15年定讞",
+      "category": "社會",
+      "publishedAt": "2026-12-31T11:59:57+08:00",
+      "url": "https://www.cna.com.tw/news/asoc/202612310098.aspx"
+    },
+    {
+      "title": "中國南海再擴建羚羊礁跑道 專家揭脅迫施壓越南意圖",
+      "category": "國際",
+      "publishedAt": "2026-12-31T11:57:55+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612310097.aspx"
+    },
+    {
+      "title": "台東農路弊案 前台東縣長吳俊立求刑10年以上",
+      "category": "社會",
+      "publishedAt": "2026-12-31T11:56:52+08:00",
+      "url": "https://www.cna.com.tw/news/asoc/202612310096.aspx"
+    },
+    {
+      "title": "台北最HIGH新年城 消防機器人、無人機進駐整備",
+      "category": "社會",
+      "publishedAt": "2026-12-31T11:53:50+08:00",
+      "url": "https://www.cna.com.tw/news/asoc/202612310095.aspx"
+    },
+    {
+      "title": "印尼爪哇島外海地震 規模6.1未觸發海嘯警報",
+      "category": "國際",
+      "publishedAt": "2026-12-31T11:51:48+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612310094.aspx"
+    },
+    {
+      "title": "失業勞工子女扶助金 公私校同額最高2萬6000元",
+      "category": "生活",
+      "publishedAt": "2026-12-31T11:50:46+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612310093.aspx"
+    },
+    {
+      "title": "AI狂熱退燒及升息陰影籠罩 全球股市震盪迎接2027年",
+      "category": "財經",
+      "publishedAt": "2026-12-31T11:50:44+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202612310092.aspx"
+    },
+    {
+      "title": "美超微晶片走私案爆內幕 訴狀指輝達員工遭收買",
+      "category": "國際",
+      "publishedAt": "2026-12-31T11:47:42+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202612310091.aspx"
+    },
+    {
+      "title": "未來一週2波冷氣團接力報到 跨年夜越晚越冷",
+      "category": "生活",
+      "publishedAt": "2026-12-31T11:47:40+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612310090.aspx"
+    },
+    {
+      "title": "外交部提供衛星訊號 台北101跨年煙火閃亮全球",
+      "category": "政治",
+      "publishedAt": "2026-12-31T11:46:38+08:00",
+      "url": "https://www.cna.com.tw/news/aipl/202612310089.aspx"
+    },
+    {
+      "title": "2026年均溫24.9度史上第3高 2027年首季估氣溫正常偏高[影]",
+      "category": "生活",
+      "publishedAt": "2026-12-31T11:43:35+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202612310088.aspx"
     }
   ]
 }
