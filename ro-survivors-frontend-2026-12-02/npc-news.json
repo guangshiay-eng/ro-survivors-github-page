@@ -1,7 +1,61 @@
 {
   "date": "2027-01-01",
-  "updatedAt": "2027-01-01T04:47:16.958144+08:00",
+  "updatedAt": "2027-01-01T09:12:27.626375+08:00",
   "articles": [
+    {
+      "title": "美股2026漲幅不如歐股 AI熱潮與地緣風險成市場焦點",
+      "category": "財經",
+      "publishedAt": "2027-01-01T08:13:05+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202701010024.aspx"
+    },
+    {
+      "title": "馬克宏任內最後新年演說 坦言10年執政並非事事順利",
+      "category": "國際",
+      "publishedAt": "2027-01-01T07:35:00+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202701010022.aspx"
+    },
+    {
+      "title": "美國「人口時鐘」新年1月倒著走 估每154秒減少1人",
+      "category": "國際",
+      "publishedAt": "2027-01-01T07:26:58+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202701010021.aspx"
+    },
+    {
+      "title": "總統府元旦升旗典禮 賴總統與韓國瑜握手致意",
+      "category": "政治",
+      "publishedAt": "2027-01-01T07:23:56+08:00",
+      "url": "https://www.cna.com.tw/news/aipl/202701010020.aspx"
+    },
+    {
+      "title": "白宮：對加拿大汽車及零組件關稅將提高至35%",
+      "category": "國際",
+      "publishedAt": "2027-01-01T06:38:51+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202701010019.aspx"
+    },
+    {
+      "title": "美股封關日收黑 標普500全年漲幅收斂至6%",
+      "category": "財經",
+      "publishedAt": "2027-01-01T05:51:48+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202701010018.aspx"
+    },
+    {
+      "title": "美伊戰爭推升油價 全年漲幅逾40%創2021年以來最大",
+      "category": "財經",
+      "publishedAt": "2027-01-01T05:34:45+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202701010017.aspx"
+    },
+    {
+      "title": "馬來西亞拉曼大學跨年夜遭炸彈恐嚇 警方未發現可疑物品",
+      "category": "國際",
+      "publishedAt": "2027-01-01T05:26:43+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202701010016.aspx"
+    },
+    {
+      "title": "法國身分證處理網站遭駭下線 駭客稱竊餘億筆資料",
+      "category": "國際",
+      "publishedAt": "2027-01-01T04:25:40+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202701010015.aspx"
+    },
     {
       "title": "曼谷跨年華語金曲掀回憶殺 流星雨、中國娃娃驚喜登場",
       "category": "娛樂",
@@ -77,6 +131,12 @@
     {
       "title": "台北101跨年煙火迎2027 五大章節點亮夜空",
       "category": "財經",
+      "publishedAt": "2027-01-01T00:09:08+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202701010002.aspx"
+    },
+    {
+      "title": "台北101跨年煙火迎2027 5大章節點亮夜空[影]",
+      "category": "生活",
       "publishedAt": "2027-01-01T00:09:08+08:00",
       "url": "https://www.cna.com.tw/news/ahel/202701010002.aspx"
     }
