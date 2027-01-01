@@ -967,6 +967,10 @@ body.in-shared-hunt #hud.has-battle-controls #speed-btn { display: none; }
 .festival-window.xmas .fe-splash {
   background: url(assets/stages/xmas.jpg) 50% 40% / cover no-repeat, #5d7ea8;
 }
+/* The shrine maiden's panel (New Year Festival). */
+.festival-window[data-festival="new-year"] .fe-splash {
+  background: url(assets/stages/newyear.jpg) 50% 40% / cover no-repeat, #1c2348;
+}
 
 .raid-tank-option {
   display:flex; flex:none; align-items:center; flex-wrap:wrap; gap:3px 8px;
@@ -1035,3 +1039,8 @@ body.in-shared-hunt #hud.has-battle-controls #speed-btn { display: none; }
 .st-toggle { display: flex; flex-direction: column; padding: 6px 10px; color: #1f7a3a; font-size: var(--fs-sm); border-top: 1px solid var(--ro-border); }
 .st-toggle.off { color: #b3261e; }
 .st-toggle span { color: var(--ro-text); }
+
+/* The Festival Host's list has two actions: keep both on one row on a phone. */
+@media (max-width: 480px) {
+  #stg-festival:not(.hidden), #stg-festival:not(.hidden) ~ .stg-go { min-width: 0; padding-inline: 14px; }
+}
