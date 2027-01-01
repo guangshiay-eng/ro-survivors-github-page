@@ -1,0 +1,25 @@
+name: align-0101
+on:
+  push:
+    branches: [upstream-0101]
+    paths: ['.github/workflows/align-0101.yml']
+permissions:
+  contents: write
+jobs:
+  align:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: upstream-0101
+          fetch-depth: 0
+      - run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git fetch origin main
+          F=ro-survivors-frontend-2026-12-02
+          for p in $F $F/build $F/extensions tests; do rm -rf $p; git checkout origin/main -- $p || true; done
+          rm .github/workflows/align-0101.yml
+          git add -A
+          git commit -m "align frontend/build/extensions/tests to main GM"
+          git push origin HEAD:upstream-0101
