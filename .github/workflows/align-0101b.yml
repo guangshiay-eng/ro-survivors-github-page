@@ -1,0 +1,47 @@
+name: align-0101b
+on:
+  push:
+    branches: [upstream-0101b-aux]
+permissions:
+  contents: write
+jobs:
+  align:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: upstream-0101b-aux
+          fetch-depth: 0
+      - name: Align upstream assets
+        run: |
+          git fetch --no-tags https://github.com/Unknown-ai-game/ro-survivors-github-page.git main
+          python3 - <<'PY'
+          import os, subprocess
+          BASE='a9184eb59468c602cd5e4304404f060c9f431082'; SRC='c8ba57762944536a94e06933c43811a861ed4421'
+          F='ro-survivors-frontend-2026-12-02'
+          def git(*a): return subprocess.check_output(['git']+list(a), text=True)
+          changed=git('diff','--name-only',BASE,SRC).splitlines()
+          exts=('.png','.jpg','.jpeg','.webp','.gif','.svg','.ico','.mp3','.wav','.ogg','.mp4','.webm','.woff','.woff2','.ttf','.otf','.json','.txt','.bin','.dat')
+          cand=set()
+          for p in changed:
+              if not p.startswith(F+'/'): continue
+              if '/build/' in p or '/extensions/' in p: continue
+              if '/assets/' in p or p.lower().endswith(exts): cand.add(p)
+          cand.add(f'{F}/assets/data/startup-packs.json')
+          for line in git('ls-tree','-r','--name-only',SRC,f'{F}/assets/sprites/new_year').splitlines():
+              if not os.path.exists(line): cand.add(line)
+          for p in sorted(cand):
+              try:
+                  git('cat-file','-e',f'{SRC}:{p}')
+              except subprocess.CalledProcessError:
+                  continue
+              subprocess.run(['git','checkout',SRC,'--',p], check=False)
+              print('aligned',p)
+          PY
+          rm -f .github/workflows/align-0101b.yml
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "GM: upstream 2.17.2 align"
+          git push origin HEAD:upstream-0101b-aux
