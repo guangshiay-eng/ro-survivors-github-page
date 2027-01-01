@@ -1,0 +1,65 @@
+name: align-0101-aux
+on:
+  push:
+    branches: [upstream-0101-aux]
+    paths: ['.github/workflows/align-0101.yml']
+permissions:
+  contents: write
+jobs:
+  align:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: upstream-0101-aux
+          fetch-depth: 0
+      - run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git fetch origin main
+          python3 - <<'PY'
+          import os,re,subprocess
+          F='ro-survivors-frontend-2026-12-02'
+          SRC='a9184eb59468c602cd5e4304404f060c9f431082'
+          def ls(ref):
+              return set(subprocess.check_output(['git','ls-tree','-r','--name-only',ref],text=True).splitlines())
+          main=ls('origin/main')
+          up=ls(SRC)
+          pat=re.compile(r"""[\"'`]([^\"'`\s]+?\.(?:png|jpg|jpeg|gif|webp|svg|ico|mp3|wav|ogg|js|css|html|json|woff2?|ttf))(?:\?[^\"'`]*)?[\"'`]""",re.I)
+          missing=set()
+          for root,dirs,files in os.walk(F):
+              for fn in files:
+                  if not fn.lower().endswith(('.js','.html','.css','.json')):
+                      continue
+                  p=os.path.join(root,fn)
+                  s=open(p,encoding='utf-8',errors='ignore').read()
+                  for r in pat.findall(s):
+                      if r.startswith(('http://','https://','data:','blob:','#')):
+                          continue
+                      r=r.split('?')[0].split('#')[0]
+                      if r.startswith('./'):
+                          cands=[os.path.normpath(os.path.join(os.path.dirname(p),r[2:]))]
+                      elif r.startswith('../'):
+                          cands=[os.path.normpath(os.path.join(os.path.dirname(p),r))]
+                      elif r.startswith('/'):
+                          cands=[F+r,r[1:]]
+                      else:
+                          cands=[os.path.normpath(os.path.join(F,r)),os.path.normpath(os.path.join(os.path.dirname(p),r)),r]
+                      for c in cands:
+                          c=c.replace(os.sep,'/')
+                          for cc in (c,F+'/'+c):
+                              if cc in up and cc not in main:
+                                  missing.add(cc)
+          for name in ['authorize.html','official-auth.css','official-auth.js','kafra-warehouse.js']:
+              c=F+'/'+name
+              if c in up and c not in main:
+                  missing.add(c)
+          print('MISSING',len(missing))
+          for c in sorted(missing):
+              print(c)
+              subprocess.check_call(['git','checkout',SRC,'--',c])
+          PY
+          rm .github/workflows/align-0101.yml
+          git add -A
+          git commit -m "GM: upstream 2.17.1 merge"
+          git push origin HEAD:upstream-0101-aux
