@@ -143,8 +143,7 @@ export function createCloudPlay({getClient, storageKey, label, setPlayBlocked, r
   function lose(key) {
     clearTimeout(timer);
     lease = undefined;
-    // Without an answer the same device usually gets play back within seconds.
-    onLeaseChange?.(key === "deviceOffline");
+    onLeaseChange?.();
     block(key);
     nextCheck = quiet() ? 0 : Date.now() + 15000;
   }

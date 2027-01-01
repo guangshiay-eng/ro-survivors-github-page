@@ -14,8 +14,7 @@ declare
   first_lease uuid;
   next_lease uuid;
   head jsonb;
-  progress jsonb := '{"format":"ro-survivors-save","version":1,"data":{"ro-survivors.characters.v1":[],
-    "ro-survivors.account.v1":{"inventory":[{"uid":"handoff","itemId":1105,"cards":[]}]}}}';
+  progress jsonb := '{"format":"ro-survivors-save","version":1,"data":{"ro-survivors.characters.v1":[]}}';
 begin
   insert into auth.users(id) values (player),(other_player);
   set local role authenticated;

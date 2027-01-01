@@ -7,7 +7,6 @@ import {
 } from "../standalone-geffen-dungeon.js";
 import { ANT_HELL_MONSTERS, ANT_HELL_TEXT } from "../standalone-ant-hell.js";
 import { SOGRAT_MONSTERS, SOGRAT_TEXT } from "../standalone-phreeoni.js";
-import { newYear } from "./new-year/index.js";
 import { XMAS_MONSTERS, XMAS_TRANSLATIONS, XMAS_GEAR_DROPS } from "../standalone-xmas.js";
 
 export const builtins = [
@@ -34,6 +33,4 @@ export const builtins = [
   { id: "sograt-desert", apiVersion: 1, monsters: SOGRAT_MONSTERS, translations: SOGRAT_TEXT },
   // Snow Festival (Lutie Field): monsters, their tier 4 (Biolab) gear drops, texts and zh-TW names.
   { id: "snow-festival", apiVersion: 1, monsters: XMAS_MONSTERS, translations: XMAS_TRANSLATIONS, gearDrops: XMAS_GEAR_DROPS },
-  // New Year Festival (Amatsu Field); the rest of the festival plugs in through standalone-festivals.js.
-  newYear,
 ];

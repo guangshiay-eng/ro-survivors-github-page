@@ -30,9 +30,8 @@ try {
       }
       function expectedAdvancedHp(hero) {
         const stats = startingStats(hero);
-        const vit = 1 + .02 * stats.vit;
-        const base = Math.floor(stats.baseMaxHp * vit * 1.25);
-        return Math.round((base + (stats.maxHp - stats.baseMaxHp) * vit) * (1 + stats.maxHpPct));
+        const base = Math.floor(stats.baseMaxHp * (1 + .02 * stats.vit) * 1.25);
+        return Math.round((base + stats.maxHp - stats.baseMaxHp) * (1 + stats.maxHpPct));
       }
       window.legacyAdvancedTest = {
         seed() {
