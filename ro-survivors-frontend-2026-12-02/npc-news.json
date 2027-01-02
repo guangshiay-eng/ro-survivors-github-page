@@ -1,108 +1,150 @@
 {
   "date": "2027-01-02",
-  "updatedAt": "2027-01-02T09:02:12.575753+08:00",
+  "updatedAt": "2027-01-02T12:52:27.427247+08:00",
   "articles": [
     {
-      "title": "荷莫茲海峽與核計畫談判陷僵局 美以時隔數月再襲伊朗",
+      "title": "伊朗最高領袖顧問賈立里命喪美以空襲 曾任核談判代表",
       "category": "國際",
-      "publishedAt": "2027-01-02T08:35:35+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202701020019.aspx"
+      "publishedAt": "2027-01-02T12:18:37+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202701020075.aspx"
     },
     {
-      "title": "以軍證實聯手美國空襲 伊朗領空關閉醫院高度警戒",
+      "title": "以色列稱為消滅化武再轟伊朗 川普有意炸鎬山核設施",
       "category": "國際",
-      "publishedAt": "2027-01-02T08:11:31+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202701020017.aspx"
+      "publishedAt": "2027-01-02T12:18:35+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202701020074.aspx"
     },
     {
-      "title": "川普：美國以飛彈、空襲與無人機攻擊伊朗",
+      "title": "美解密情報：伊朗持續精進化學與生物戰選項",
       "category": "國際",
-      "publishedAt": "2027-01-02T07:49:28+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202701020016.aspx"
+      "publishedAt": "2027-01-02T12:08:30+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202701020072.aspx"
     },
     {
-      "title": "德黑蘭等多地傳爆炸 美媒：美國以色列再襲伊朗",
+      "title": "魏平政謝票期間獲鄉親鼓勵 投入彰化立委補選",
+      "category": "地方",
+      "publishedAt": "2027-01-02T12:02:28+08:00",
+      "url": "https://www.cna.com.tw/news/aloc/202701020071.aspx"
+    },
+    {
+      "title": "美以恢復轟炸 伊朗媒體：福爾多核設施遭攻擊",
       "category": "國際",
-      "publishedAt": "2027-01-02T07:42:26+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202701020015.aspx"
+      "publishedAt": "2027-01-02T11:59:26+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202701020070.aspx"
     },
     {
-      "title": "美國老牌益智節目主持人大讚台灣美食 地瓜球加梅粉吃上癮",
-      "category": "娛樂",
-      "publishedAt": "2027-01-02T07:35:24+08:00",
-      "url": "https://www.cna.com.tw/news/amov/202701020014.aspx"
+      "title": "新自強號跳線螺栓鬆脫 台鐵：已完成全面特檢及加固",
+      "category": "生活",
+      "publishedAt": "2027-01-02T11:52:24+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202701020069.aspx"
     },
     {
-      "title": "Axios：以色列曾企圖暗殺伊朗最高領袖",
-      "category": "國際",
-      "publishedAt": "2027-01-02T07:33:22+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202701020013.aspx"
+      "title": "文策院2026第3季出版報告 臺灣漫遊錄6通路銷售榜首",
+      "category": "生活",
+      "publishedAt": "2027-01-02T11:46:22+08:00",
+      "url": "https://www.cna.com.tw/news/acul/202701020068.aspx"
     },
     {
-      "title": "國旗飄揚羅馬競技場 旅義台僑吃燒餅喝珍奶迎新年",
+      "title": "公益出租人地價稅房屋稅等3優惠 政院拍板再延長5年",
       "category": "政治",
-      "publishedAt": "2027-01-02T07:28:20+08:00",
-      "url": "https://www.cna.com.tw/news/aipl/202701020012.aspx"
+      "publishedAt": "2027-01-02T11:44:19+08:00",
+      "url": "https://www.cna.com.tw/news/aipl/202701020067.aspx"
     },
     {
-      "title": "Axios記者：美以再對伊朗發動攻擊",
-      "category": "國際",
-      "publishedAt": "2027-01-02T07:14:17+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202701020011.aspx"
-    },
-    {
-      "title": "捷藍航空班機降落佛州勞德岱堡機場 前起落架塌陷",
-      "category": "國際",
-      "publishedAt": "2027-01-02T07:08:15+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202701020010.aspx"
-    },
-    {
-      "title": "華府元旦升旗 駐美副代表：新年度高度期待與希望",
+      "title": "多倫多元旦升旗台味滿滿 逾百僑胞吃魯肉飯迎新年",
       "category": "政治",
-      "publishedAt": "2027-01-02T07:08:13+08:00",
-      "url": "https://www.cna.com.tw/news/aipl/202701020009.aspx"
+      "publishedAt": "2027-01-02T11:33:17+08:00",
+      "url": "https://www.cna.com.tw/news/aipl/202701020066.aspx"
     },
     {
-      "title": "伊朗國營媒體：第2大城麥什赫德傳至少3起爆炸",
-      "category": "國際",
-      "publishedAt": "2027-01-02T06:46:08+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202701020008.aspx"
+      "title": "新竹市住宅疑廚房起火 2女吸入濃煙送醫",
+      "category": "社會",
+      "publishedAt": "2027-01-02T11:29:56+08:00",
+      "url": "https://www.cna.com.tw/news/asoc/202701020056.aspx"
     },
     {
-      "title": "伊朗局勢升溫 英國基於安全考量暫時撤離外交人員",
-      "category": "國際",
-      "publishedAt": "2027-01-02T06:28:06+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202701020007.aspx"
+      "title": "輕航機迫降屏東高樹河床2輕傷 初步了解機械故障",
+      "category": "社會",
+      "publishedAt": "2027-01-02T11:27:54+08:00",
+      "url": "https://www.cna.com.tw/news/asoc/202701020055.aspx"
     },
     {
-      "title": "美眾院候任議長籲暫停先進AI模型開發 直到安全獲保障",
-      "category": "國際",
-      "publishedAt": "2027-01-02T05:33:03+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202701020006.aspx"
+      "title": "台股去年第4季劇烈震盪 2027年由基本面驅動新行情",
+      "category": "財經",
+      "publishedAt": "2027-01-02T11:25:52+08:00",
+      "url": "https://www.cna.com.tw/news/afe/202701020054.aspx"
     },
     {
-      "title": "紐約曼哈頓東村發生卡車爆炸事件 至少3人受傷送醫",
-      "category": "國際",
-      "publishedAt": "2027-01-02T03:59:00+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202701020005.aspx"
+      "title": "象限儀座流星雨4日極大期 金星西大距、年度最大滿月接力",
+      "category": "地方",
+      "publishedAt": "2027-01-02T11:23:50+08:00",
+      "url": "https://www.cna.com.tw/news/aloc/202701020053.aspx"
     },
     {
-      "title": "印度克什米爾雪崩死亡人數增至72人 另有10人失蹤",
+      "title": "伊朗遇空襲後反擊 中東多國傳爆炸聲美升高旅行警示",
       "category": "國際",
-      "publishedAt": "2027-01-02T03:31:57+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202701020004.aspx"
+      "publishedAt": "2027-01-02T11:22:48+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202701020052.aspx"
     },
     {
-      "title": "美國跨年慶祝活動變調 槍擊事件頻傳多人死傷",
+      "title": "沒興趣再談判 川普：高機率已擊斃伊朗最高領袖",
       "category": "國際",
-      "publishedAt": "2027-01-02T02:29:54+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202701020003.aspx"
+      "publishedAt": "2027-01-02T11:16:46+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202701020051.aspx"
     },
     {
-      "title": "古巴首度帶國際媒體查看空襲現場 稱無人機僅供防禦",
+      "title": "中國上海元旦結婚登記2918對 創30年來新高",
+      "category": "兩岸",
+      "publishedAt": "2027-01-02T11:12:43+08:00",
+      "url": "https://www.cna.com.tw/news/acn/202701020050.aspx"
+    },
+    {
+      "title": "以色列總理：襲擊伊朗鎖定核能力 盼取得長期戰略成果",
       "category": "國際",
-      "publishedAt": "2027-01-02T01:26:51+08:00",
-      "url": "https://www.cna.com.tw/news/aopl/202701020002.aspx"
+      "publishedAt": "2027-01-02T10:57:41+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202701020049.aspx"
+    },
+    {
+      "title": "國際觀測海王星特洛伊小行星掩星事件 台師大參與",
+      "category": "生活",
+      "publishedAt": "2027-01-02T10:54:39+08:00",
+      "url": "https://www.cna.com.tw/news/ahel/202701020048.aspx"
+    },
+    {
+      "title": "美情報指古巴仰賴中國發展軍用無人機 尼加拉瓜同步加強防禦",
+      "category": "國際",
+      "publishedAt": "2027-01-02T10:50:37+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202701020047.aspx"
+    },
+    {
+      "title": "台東油菜花海 把握10日前黃金賞花期",
+      "category": "地方",
+      "publishedAt": "2027-01-02T10:48:35+08:00",
+      "url": "https://www.cna.com.tw/news/aloc/202701020046.aspx"
+    },
+    {
+      "title": "美以恢復大舉空襲伊朗 鎖定新任最高領袖穆吉塔巴",
+      "category": "國際",
+      "publishedAt": "2027-01-02T10:47:32+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202701020045.aspx"
+    },
+    {
+      "title": "社區藥師也是救生教練 吳明慧跨國行善暖人心",
+      "category": "地方",
+      "publishedAt": "2027-01-02T10:39:30+08:00",
+      "url": "https://www.cna.com.tw/news/aloc/202701020044.aspx"
+    },
+    {
+      "title": "陳素月關懷街友發放禦寒衣物 寒冬傳遞溫暖",
+      "category": "地方",
+      "publishedAt": "2027-01-02T10:38:28+08:00",
+      "url": "https://www.cna.com.tw/news/aloc/202701020043.aspx"
+    },
+    {
+      "title": "地方民代女性當選比例創新高 內政部：女性參政增長",
+      "category": "政治",
+      "publishedAt": "2027-01-02T10:26:26+08:00",
+      "url": "https://www.cna.com.tw/news/aipl/202701020042.aspx"
     }
   ]
 }
