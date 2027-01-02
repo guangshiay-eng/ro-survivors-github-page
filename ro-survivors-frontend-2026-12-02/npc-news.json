@@ -1,7 +1,85 @@
 {
   "date": "2027-01-02",
-  "updatedAt": "2027-01-02T04:45:46.574183+08:00",
+  "updatedAt": "2027-01-02T09:02:12.575753+08:00",
   "articles": [
+    {
+      "title": "荷莫茲海峽與核計畫談判陷僵局 美以時隔數月再襲伊朗",
+      "category": "國際",
+      "publishedAt": "2027-01-02T08:35:35+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202701020019.aspx"
+    },
+    {
+      "title": "以軍證實聯手美國空襲 伊朗領空關閉醫院高度警戒",
+      "category": "國際",
+      "publishedAt": "2027-01-02T08:11:31+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202701020017.aspx"
+    },
+    {
+      "title": "川普：美國以飛彈、空襲與無人機攻擊伊朗",
+      "category": "國際",
+      "publishedAt": "2027-01-02T07:49:28+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202701020016.aspx"
+    },
+    {
+      "title": "德黑蘭等多地傳爆炸 美媒：美國以色列再襲伊朗",
+      "category": "國際",
+      "publishedAt": "2027-01-02T07:42:26+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202701020015.aspx"
+    },
+    {
+      "title": "美國老牌益智節目主持人大讚台灣美食 地瓜球加梅粉吃上癮",
+      "category": "娛樂",
+      "publishedAt": "2027-01-02T07:35:24+08:00",
+      "url": "https://www.cna.com.tw/news/amov/202701020014.aspx"
+    },
+    {
+      "title": "Axios：以色列曾企圖暗殺伊朗最高領袖",
+      "category": "國際",
+      "publishedAt": "2027-01-02T07:33:22+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202701020013.aspx"
+    },
+    {
+      "title": "國旗飄揚羅馬競技場 旅義台僑吃燒餅喝珍奶迎新年",
+      "category": "政治",
+      "publishedAt": "2027-01-02T07:28:20+08:00",
+      "url": "https://www.cna.com.tw/news/aipl/202701020012.aspx"
+    },
+    {
+      "title": "Axios記者：美以再對伊朗發動攻擊",
+      "category": "國際",
+      "publishedAt": "2027-01-02T07:14:17+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202701020011.aspx"
+    },
+    {
+      "title": "捷藍航空班機降落佛州勞德岱堡機場 前起落架塌陷",
+      "category": "國際",
+      "publishedAt": "2027-01-02T07:08:15+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202701020010.aspx"
+    },
+    {
+      "title": "華府元旦升旗 駐美副代表：新年度高度期待與希望",
+      "category": "政治",
+      "publishedAt": "2027-01-02T07:08:13+08:00",
+      "url": "https://www.cna.com.tw/news/aipl/202701020009.aspx"
+    },
+    {
+      "title": "伊朗國營媒體：第2大城麥什赫德傳至少3起爆炸",
+      "category": "國際",
+      "publishedAt": "2027-01-02T06:46:08+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202701020008.aspx"
+    },
+    {
+      "title": "伊朗局勢升溫 英國基於安全考量暫時撤離外交人員",
+      "category": "國際",
+      "publishedAt": "2027-01-02T06:28:06+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202701020007.aspx"
+    },
+    {
+      "title": "美眾院候任議長籲暫停先進AI模型開發 直到安全獲保障",
+      "category": "國際",
+      "publishedAt": "2027-01-02T05:33:03+08:00",
+      "url": "https://www.cna.com.tw/news/aopl/202701020006.aspx"
+    },
     {
       "title": "紐約曼哈頓東村發生卡車爆炸事件 至少3人受傷送醫",
       "category": "國際",
